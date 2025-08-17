@@ -172,15 +172,6 @@
 		</value>
 	</Operation>
 	
-	<Operation Class="PatchOperationAdd">
-		<xpath>/Defs/ThoughtDef[defName="EnvironmentDark"]</xpath>
-		<value>
-			<nullifyingHediffs>
-			    <li>Blacksight</li>
-			</nullifyingHediffs>
-		</value>
-	</Operation>
-	
 	<!--Revenant Vertebrae Implant-ification-->
 	
 	<Operation Class="PatchOperationRemove">
