@@ -1,0 +1,8 @@
+C:\Users\44745\Desktop\stuff\rimworld mods\mods storage\Implants\1.5\Mods\AthenaFramework\Assemblies\I_WithAthenaFramework\obj\Debug\I_WithAthenaFramework.csproj.AssemblyReference.cache
+C:\Users\44745\Desktop\stuff\rimworld mods\mods storage\Implants\1.5\Mods\AthenaFramework\Assemblies\I_WithAthenaFramework\obj\Debug\I_WithAthenaFramework.csproj.CoreCompileInputs.cache
+C:\Users\44745\Desktop\stuff\rimworld mods\mods storage\Implants\1.5\Mods\AthenaFramework\Assemblies\I_WithAthenaFramework\obj\Debug\I_WithAthenaFramework.dll
+C:\Users\44745\Desktop\stuff\rimworld mods\mods storage\Implants\1.5\Mods\AthenaFramework\Assemblies\I_WithAthenaFramework.dll
+C:\Users\44745\Desktop\stuff\rimworld stuff\mods storage\Integrated Implants\1.5\Mods\AthenaFramework\Assemblies\I_WithAthenaFramework\obj\Debug\I_WithAthenaFramework.csproj.AssemblyReference.cache
+C:\Users\44745\Desktop\stuff\rimworld stuff\mods storage\Integrated Implants\1.5\Mods\AthenaFramework\Assemblies\I_WithAthenaFramework\obj\Debug\I_WithAthenaFramework.csproj.CoreCompileInputs.cache
+C:\Users\44745\Desktop\stuff\rimworld stuff\mods storage\Integrated Implants\1.5\Mods\AthenaFramework\Assemblies\I_WithAthenaFramework\obj\Debug\I_WithAthenaFramework.dll
+C:\Users\44745\Desktop\stuff\rimworld stuff\mods storage\Integrated Implants\1.5\Mods\AthenaFramework\Assemblies\I_WithAthenaFramework.dll

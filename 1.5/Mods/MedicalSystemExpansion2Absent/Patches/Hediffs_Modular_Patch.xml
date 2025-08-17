@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+	<Operation Class="PatchOperationSequence">
+	  <operations>
+	    
+		<li Class="PatchOperationAdd" MayRequire="smartkar.athenaframework">
+		  <xpath>/Defs/HediffDef[defName="BionicEye"]</xpath>
+		  <value>
+			<hediffClass>AthenaFramework.Hediff_ModularAddedPart</hediffClass>
+			<comps>
+			  <li Class="AthenaFramework.HediffCompProperties_Modular">
+				<slots>
+					<li>
+						<slotID>LTS_EyeModuleSlot</slotID>
+						<slotName>eye module slot</slotName>
+						<capacity>-1</capacity>
+					</li>
+				</slots>
+			  </li>
+			</comps>
+		  </value>
+		</li>
+		
+		<li Class="PatchOperationAdd" MayRequire="smartkar.athenaframework">
+		  <xpath>/Defs/HediffDef[defName="ArchotechEye"]</xpath>
+		  <value>
+			<hediffClass>AthenaFramework.Hediff_ModularAddedPart</hediffClass>
+			<comps>
+			  <li Class="AthenaFramework.HediffCompProperties_Modular">
+				<slots>
+					<li>
+						<slotID>LTS_EyeModuleSlot</slotID>
+						<slotName>eye module slot</slotName>
+						<capacity>-1</capacity>
+					</li>
+				</slots>
+			  </li>
+			</comps>
+		  </value>
+		</li>
+		
+		<li Class="PatchOperationAdd" MayRequire="smartkar.athenaframework">
+		  <xpath>/Defs/HediffDef[defName="BionicArm"]</xpath>
+		  <value>
+			<hediffClass>AthenaFramework.Hediff_ModularAddedPart</hediffClass>
+		  </value>
+		</li>
+		
+		<li Class="PatchOperationAdd" MayRequire="smartkar.athenaframework">
+		  <xpath>/Defs/HediffDef[defName="BionicArm"]/comps</xpath>
+		  <value>
+		    <li Class="AthenaFramework.HediffCompProperties_Modular">
+			  <slots>
+				<li>
+					<slotID>LTS_ArmModuleSlot</slotID>
+					<slotName>arm module slot</slotName>
+					<capacity>-1</capacity>
+				</li>
+			  </slots>
+		    </li>
+		  </value>
+		</li>
+		
+		<li Class="PatchOperationAdd" MayRequire="smartkar.athenaframework">
+		  <xpath>/Defs/HediffDef[defName="ArchotechArm"]</xpath>
+		  <value>
+			<hediffClass>AthenaFramework.Hediff_ModularAddedPart</hediffClass>
+		  </value>
+		</li>
+		
+		<li Class="PatchOperationAdd" MayRequire="smartkar.athenaframework">
+		  <xpath>/Defs/HediffDef[defName="ArchotechArm"]/comps</xpath>
+		  <value>
+		    <li Class="AthenaFramework.HediffCompProperties_Modular">
+			  <slots>
+				<li>
+					<slotID>LTS_ArmModuleSlot</slotID>
+					<slotName>arm module slot</slotName>
+					<capacity>-1</capacity>
+				</li>
+			  </slots>
+		    </li>
+		  </value>
+		</li>
+		
+		<li Class="PatchOperationAdd" MayRequire="smartkar.athenaframework">
+		  <xpath>/Defs/HediffDef[defName="BionicLeg"]</xpath>
+		  <value>
+			<hediffClass>AthenaFramework.Hediff_ModularAddedPart</hediffClass>
+			<comps>
+			  <li Class="AthenaFramework.HediffCompProperties_Modular">
+				<slots>
+					<li>
+						<slotID>LTS_LegModuleSlot</slotID>
+						<slotName>leg module slot</slotName>
+						<capacity>-1</capacity>
+					</li>
+				</slots>
+			  </li>
+			</comps>
+		  </value>
+		</li>
+		
+		<li Class="PatchOperationAdd" MayRequire="smartkar.athenaframework">
+		  <xpath>/Defs/HediffDef[defName="ArchotechLeg"]</xpath>
+		  <value>
+			<hediffClass>AthenaFramework.Hediff_ModularAddedPart</hediffClass>
+			<comps>
+			  <li Class="AthenaFramework.HediffCompProperties_Modular">
+				<slots>
+					<li>
+						<slotID>LTS_LegModuleSlot</slotID>
+						<slotName>leg module slot</slotName>
+						<capacity>-1</capacity>
+					</li>
+				</slots>
+			  </li>
+			</comps>
+		  </value>
+		</li>
+		<!--
+		<li Class="PatchOperationAdd" MayRequire="smartkar.athenaframework">
+		  <xpath>/Defs/HediffDef[defName="BionicSpine"]</xpath>
+		  <value>
+			<hediffClass>AthenaFramework.Hediff_ModularAddedPart</hediffClass>
+			<comps>
+			  <li Class="AthenaFramework.HediffCompProperties_Modular">
+				<slots>
+					<li>
+						<slotID>LTS_SpineModuleSlot</slotID>
+						<slotName>spine module slot</slotName>
+						<capacity>-1</capacity>
+					</li>
+				</slots>
+			  </li>
+			</comps>
+		  </value>
+		</li>
+		-->
+		<!--SOS2-->
+		<!--
+		<li Class="PatchOperationAdd" MayRequire="smartkar.athenaframework,kentington.saveourship2">
+		  <xpath>/Defs/HediffDef[defName="SoSArchotechSpine"]</xpath>
+		  <value>
+			<hediffClass>AthenaFramework.Hediff_ModularAddedPart</hediffClass>
+			<comps>
+			  <li Class="AthenaFramework.HediffCompProperties_Modular">
+				<slots>
+					<li>
+						<slotID>LTS_SpineModuleSlot</slotID>
+						<slotName>spine module slot</slotName>
+						<capacity>-1</capacity>
+					</li>
+				</slots>
+			  </li>
+			</comps>
+		  </value>
+		</li>
+		-->
+		<!--FSFABE-->
+		
+		<li Class="PatchOperationAdd" MayRequire="smartkar.athenaframework,FrozenSnowFox.AdvancedBionicsExpansion">
+		  <xpath>/Defs/HediffDef[defName="FSFAdvBionicEye"]/comps</xpath>
+		  <value>
+			  <li Class="AthenaFramework.HediffCompProperties_Modular">
+				<slots>
+					<li>
+						<slotID>LTS_EyeModuleSlot</slotID>
+						<slotName>eye module slot</slotName>
+						<capacity>-1</capacity>
+					</li>
+				</slots>
+			  </li>
+		  </value>
+		</li>
+		
+		<li Class="PatchOperationAdd" MayRequire="smartkar.athenaframework,FrozenSnowFox.AdvancedBionicsExpansion">
+		  <xpath>/Defs/HediffDef[defName="FSFAdvBionicEye"]</xpath>
+		  <value>
+			<hediffClass>AthenaFramework.Hediff_ModularAddedPart</hediffClass>
+		  </value>
+		</li>
+		
+		<li Class="PatchOperationAdd" MayRequire="smartkar.athenaframework,FrozenSnowFox.AdvancedBionicsExpansion">
+		  <xpath>/Defs/HediffDef[defName="FSFAdvBionicArm"]/comps</xpath>
+		  <value>
+		    <li Class="AthenaFramework.HediffCompProperties_Modular">
+			  <slots>
+				<li>
+					<slotID>LTS_ArmModuleSlot</slotID>
+					<slotName>arm module slot</slotName>
+					<capacity>-1</capacity>
+				</li>
+			  </slots>
+		    </li>
+		  </value>
+		</li>
+		
+		<li Class="PatchOperationAdd" MayRequire="smartkar.athenaframework,FrozenSnowFox.AdvancedBionicsExpansion">
+		  <xpath>/Defs/HediffDef[defName="FSFAdvBionicArm"]</xpath>
+		  <value>
+			<hediffClass>AthenaFramework.Hediff_ModularAddedPart</hediffClass>
+		  </value>
+		</li>
+		
+		<li Class="PatchOperationAdd" MayRequire="smartkar.athenaframework,FrozenSnowFox.AdvancedBionicsExpansion">
+		  <xpath>/Defs/HediffDef[defName="FSFAdvBionicLeg"]/comps</xpath>
+		  <value>
+			  <li Class="AthenaFramework.HediffCompProperties_Modular">
+				<slots>
+					<li>
+						<slotID>LTS_LegModuleSlot</slotID>
+						<slotName>leg module slot</slotName>
+						<capacity>-1</capacity>
+					</li>
+				</slots>
+			  </li>
+		  </value>
+		</li>
+		
+		<li Class="PatchOperationAdd" MayRequire="smartkar.athenaframework,FrozenSnowFox.AdvancedBionicsExpansion">
+		  <xpath>/Defs/HediffDef[defName="FSFAdvBionicLeg"]</xpath>
+		  <value>
+			<hediffClass>AthenaFramework.Hediff_ModularAddedPart</hediffClass>
+		  </value>
+		</li>
+		
+		<!--placeholder anti-crash patches:-->
+		
+		<li Class="PatchOperationAdd" MayRequire="smartkar.athenaframework">
+		  <xpath>/Defs/ThingDef[defName="BionicEye"]</xpath>
+		  <value>
+			<techHediffsTags IsNull="True"/>
+		  </value>
+		</li>
+		
+		<li Class="PatchOperationAdd" MayRequire="smartkar.athenaframework">
+		  <xpath>/Defs/ThingDef[defName="BionicArm"]</xpath>
+		  <value>
+			<techHediffsTags IsNull="True"/>
+		  </value>
+		</li>
+		
+		<li Class="PatchOperationAdd" MayRequire="smartkar.athenaframework">
+		  <xpath>/Defs/ThingDef[defName="BionicLeg"]</xpath>
+		  <value>
+			<techHediffsTags IsNull="True"/>
+		  </value>
+		</li>
+		
+		<li Class="PatchOperationAdd" MayRequire="smartkar.athenaframework">
+		  <xpath>/Defs/ThingDef[defName="ArchotechEye"]</xpath>
+		  <value>
+			<techHediffsTags IsNull="True"/>
+		  </value>
+		</li>
+		
+		<li Class="PatchOperationAdd" MayRequire="smartkar.athenaframework">
+		  <xpath>/Defs/ThingDef[defName="ArchotechArm"]</xpath>
+		  <value>
+			<techHediffsTags IsNull="True"/>
+		  </value>
+		</li>
+		
+		<li Class="PatchOperationAdd" MayRequire="smartkar.athenaframework">
+		  <xpath>/Defs/ThingDef[defName="ArchotechLeg"]</xpath>
+		  <value>
+			<techHediffsTags IsNull="True"/>
+		  </value>
+		</li>
+		
+		<li Class="PatchOperationAdd" MayRequire="smartkar.athenaframework,FrozenSnowFox.AdvancedBionicsExpansion">
+		  <xpath>/Defs/ThingDef[defName="FSFAdvBionicEye"]</xpath>
+		  <value>
+			<techHediffsTags IsNull="True"/>
+		  </value>
+		</li>
+		
+		<li Class="PatchOperationAdd" MayRequire="smartkar.athenaframework,FrozenSnowFox.AdvancedBionicsExpansion">
+		  <xpath>/Defs/ThingDef[defName="FSFAdvBionicArm"]</xpath>
+		  <value>
+			<techHediffsTags IsNull="True"/>
+		  </value>
+		</li>
+		
+		<li Class="PatchOperationAdd" MayRequire="smartkar.athenaframework,FrozenSnowFox.AdvancedBionicsExpansion">
+		  <xpath>/Defs/ThingDef[defName="FSFAdvBionicLeg"]</xpath>
+		  <value>
+			<techHediffsTags IsNull="True"/>
+		  </value>
+		</li>
+		
+		<li Class="PatchOperationAdd" MayRequire="smartkar.athenaframework,vat.epoeforked">
+		  <xpath>/Defs/ThingDef[defName="AdvancedBionicEye"]</xpath>
+		  <value>
+			<techHediffsTags IsNull="True"/>
+		  </value>
+		</li>
+		
+		<li Class="PatchOperationAdd" MayRequire="smartkar.athenaframework,vat.epoeforked">
+		  <xpath>/Defs/ThingDef[defName="AdvancedBionicArm"]</xpath>
+		  <value>
+			<techHediffsTags IsNull="True"/>
+		  </value>
+		</li>
+		
+		<li Class="PatchOperationAdd" MayRequire="smartkar.athenaframework,vat.epoeforked">
+		  <xpath>/Defs/ThingDef[defName="AdvancedBionicLeg"]</xpath>
+		  <value>
+			<techHediffsTags IsNull="True"/>
+		  </value>
+		</li>
+
+	  </operations>
+	</Operation>
+</Patch>

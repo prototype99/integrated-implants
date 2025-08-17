@@ -1,0 +1,718 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  
+  <ResearchTabDef> <!--I don't know why, but putting this in a seperate file breaks it. So don't.--> <!--In fact, putting anything in a seperate file breaks it, so don't.-->
+    <defName>LTS</defName>
+    <label>LTS</label>
+    <generalTitle>LTS research projects</generalTitle>
+    <generalDescription>Unlock new technologies by researching at a research bench. You can only have one active project at a time.</generalDescription>
+  </ResearchTabDef>
+  
+  <ResearchProjectDef>
+    <defName>I_BasicImplants</defName>
+    <label>basic mechanical implants</label>
+    <description>Craft specialised implants that enhance the body through mechanical means.</description>
+	<tab>LTS</tab>
+	<techLevel>Industrial</techLevel>
+	<baseCost>1200</baseCost>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <prerequisites>
+      <li>Machining</li>
+    </prerequisites>
+    <hiddenPrerequisites>
+      <li>Prosthetics</li>
+    </hiddenPrerequisites>
+    <researchViewX>0.10</researchViewX>
+    <researchViewY>0.10</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->mechanical implants</li>
+
+		<li>subject_story->survived a vicious nuclear winter only due to their implanted internal climate control</li>
+        
+        <li>subject_story->fought alongside a rebel cyborg who picked up an entire hover-fighter</li>
+
+        <li>subject_gerund->crafting implants</li>
+
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef>
+    <defName>I_BasicHormonalImplants</defName>
+    <label>basic hormonal implants</label>
+    <description>Craft specialised implants that enhance the body through hormonal means.</description>
+	<tab>LTS</tab>
+	<techLevel>Industrial</techLevel>
+	<baseCost>1200</baseCost>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <prerequisites>
+      <li>Machining</li>
+    </prerequisites>
+    <hiddenPrerequisites>
+      <li>Prosthetics</li>
+    </hiddenPrerequisites>
+    <researchViewX>0.10</researchViewX>
+    <researchViewY>0.70</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->basic implants</li>
+
+		
+        <li>subject_story->was chased off by a squad of ancient soldiers who woke much faster than expected, due to their cryptowake implants</li>
+        
+
+        <li>subject_gerund->crafting implants</li>
+
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef  MayRequire="ludeon.rimworld.biotech">
+    <defName>I_SanguophageImplants</defName>
+    <label>sanguophage implants</label>
+    <description>Craft and install bionic organs that can boost a sanguophage's unnatural traits.</description>
+	<tab>LTS</tab>
+    <techLevel>Spacer</techLevel>
+    <baseCost>2000</baseCost>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <prerequisites>
+      <li>Fabrication</li>
+    </prerequisites>
+    <hiddenPrerequisites>
+      <li>Bionics</li>
+    </hiddenPrerequisites>
+	
+	<researchViewX>2.10</researchViewX>
+    <researchViewY>1.30</researchViewY>
+	
+    <generalRules>
+      <rulesStrings>
+        <li>subject->deathrest acceleration</li>
+        <li>subject->hemogen metabolisation</li>
+		
+		<li>subject_story->was known for ripping out the throats of any who displeased them with their fangs</li>
+        <li>subject_story->was kidnapped and forced to work in a jet black secret lab</li>
+        <li>subject_story->wanted to help those with incurable blood diseases</li>
+
+        <li>subject_gerund->metabolising hemogen</li>
+        <li>subject_gerund->crafting sanguophage organs</li>
+
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>I_ExtraArms</defName>
+    <label>extra limbs</label>
+    <description>Use nerve-gel split-links to install an extra pair of artificial limbs. Archotech arms are always perfectly controllable but human-made limbs require some adjustment time.</description>
+	<tab>LTS</tab>
+	<baseCost>3000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+	<requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <prerequisites>
+      <li>Fabrication</li>
+    </prerequisites>
+    <hiddenPrerequisites>
+      <li>Bionics</li>
+    </hiddenPrerequisites>
+    <researchViewX>1.10</researchViewX>
+    <researchViewY>5.40</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->extra limbs</li>
+
+		<li>subject_story->meditated with the 4 armed monks of Lutuni</li>
+        <li>subject_story->barely escaped, as a deformed super-soldier with 4 power claws tore through their lab staff</li>
+        <li>subject_story->was saved from certain death by a legendary 4 armed surgeon who could perform faster than any unaugmented doctor</li>
+
+        <li>subject_gerund->utilising nerve-gel split-links</li>
+		<li>subject_gerund->using extra arms</li>
+
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef>
+    <defName>I_ImplantedExplosives</defName>
+    <label>implanted explosives</label>
+    <description>Implant explosive shells that can be detonated at will.</description>
+	<tab>LTS</tab>
+	<baseCost>400</baseCost>
+    <techLevel>Industrial</techLevel>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+	<requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <prerequisites>
+      <li>Machining</li>
+    </prerequisites>
+    <hiddenPrerequisites>
+      <li>Prosthetics</li>
+    </hiddenPrerequisites>
+    <researchViewX>0.10</researchViewX>
+    <researchViewY>5.40</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->implanted explosives</li>
+
+		<li>subject_story->saw the flayed corpses of their comrades, hung from trees, and decided the savages wouldn't get him alive</li>
+        <li>subject_story->took a course in bionic design at a prestigeous glitterworld university, and failed</li>
+        <li>subject_story->listened to an urbworld SWAT officer's jarring tales of bomb-stuffed death cultists</li>
+
+        <li>subject_gerund->implanting explosives</li>
+		<li>subject_gerund->implanting suicide bombs</li>
+
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef>
+    <defName>I_SubdermalArmour</defName>
+    <label>subdermal armour</label>
+    <description>Craft subdermal armor, a super-light implanted power armor suit used by diplomats who need concealed protection.</description>
+	<tab>LTS</tab>
+	<baseCost>6000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+	<requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <prerequisites>
+      <li>ReconArmor</li>
+    </prerequisites>
+    <hiddenPrerequisites>
+      <li>Bionics</li>
+    </hiddenPrerequisites>
+    <researchViewX>2.10</researchViewX>
+    <researchViewY>0.10</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->subdermal armour</li>
+
+		<li>subject_story->sought a solution to the rampant assassinations of politicians on their urbworld</li>
+        <li>subject_story->was to deliver terms to a general famous for executing messangers</li>
+        <li>subject_story->lost their liver in a random knife attack</li>
+
+        <li>subject_gerund->subdermal armour</li>
+		<li>subject_gerund->implanted armour</li>
+		<li>subject_gerund->concealed armour</li>
+
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef>
+    <defName>I_ShoulderTurrets</defName>
+    <label>implanted turrets</label>
+    <description>Craft miniature, implantable bionic weapons.</description>
+	<tab>LTS</tab>
+	<baseCost>1200</baseCost>
+    <techLevel>Industrial</techLevel>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <prerequisites>
+      <li>MicroelectronicsBasics</li>
+    </prerequisites>
+    <hiddenPrerequisites>
+      <li>Prosthetics</li>
+	  <li>GunTurrets</li>
+    </hiddenPrerequisites>
+    <researchViewX>0.10</researchViewX>
+    <researchViewY>1.30</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->bionic turrets</li>
+
+		<li>subject_story->was comissioned by a space navy to miniaturise weapons</li>
+        <li>subject_story->needed a perfectly concealable gun for the assassination of their urbworld's ceo</li>
+        <li>subject_story->was inspired by the giant snakes of Lutuni, that could shoot venom up to 70 ft.</li>
+
+        <li>subject_gerund->crafting bionic turrets</li>
+		<li>subject_gerund->implanting bionic turrets</li>
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef>
+    <defName>I_CranialInsulation</defName>
+    <label>electromagnetic insulation</label>
+    <description>Craft and install electromagnetic insulation that can, through a combination of special shielding and shock-dissipation filaments, defends other implants from EMP shock.</description>
+	<tab>LTS</tab>
+    <techLevel>Spacer</techLevel>
+    <baseCost>2000</baseCost>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <prerequisites>
+      <li>Fabrication</li>
+    </prerequisites>
+    <hiddenPrerequisites>
+      <li>Bionics</li>
+    </hiddenPrerequisites>
+	
+	<researchViewX>1.10</researchViewX>
+    <researchViewY>1.30</researchViewY>
+	
+    <generalRules>
+      <rulesStrings>
+        <li>subject->cranial insulation</li>
+		
+		<li>subject_story->saw, with their own eyes, one of the 'poltergeists' haunting a dead glitterworld</li>
+        <li>subject_story->conducted their research in order to improve habitability on worlds bombarded with electromagnetic pulses</li>
+        <li>subject_story->watched in horror as the mechanoids slowly learned to use their own EMP weaponry against them</li>
+
+        <li>subject_gerund->defending against electro-magnetic pulses</li>
+
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef>
+    <defName>I_BionicTails</defName>
+    <label>bionic tails</label>
+    <description>Use biogel nerve-extensions spliced into the base of the vertebral column to install an artificial tail.</description>
+	<tab>LTS</tab>
+	<baseCost>2000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+	<requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <prerequisites>
+      <li>Fabrication</li>
+    </prerequisites>
+    <hiddenPrerequisites>
+      <li>Bionics</li>
+    </hiddenPrerequisites>
+    <researchViewX>1.10</researchViewX>
+    <researchViewY>0.10</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->extra limbs</li>
+
+		<li>subject_story->spent a great deal of time in a community of tailed xenohumans, and suffered many inconveniences due to their lack of one</li>
+        <li>subject_story->spent decades clearing out the unending infestations of the sorne geneline, and exterminating it's ever evolving warriors</li>
+        <li>subject_story->became stranded upon an animal world who's intended colony ship had crashed centuries ago</li>
+
+        <li>subject_gerund->utilising biogel nerve-extensions</li>
+
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef>
+    <defName>I_EltexAugmentation</defName>
+    <label>eltex augmentation</label>
+    <description>Craft special, eltex enhanced implants to assist with psycasting.</description>
+	<tab>LTS</tab>
+	<baseCost>4000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+	<requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <prerequisites>
+      <li>Fabrication</li>
+    </prerequisites>
+    <hiddenPrerequisites>
+      <li>Bionics</li>
+    </hiddenPrerequisites>
+    <researchViewX>2.10</researchViewX>
+    <researchViewY>1.90</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->eltex enhanced</li>
+
+		<li>subject_story->frequently attended parties where the rich and famous whould proudly display their austentatious and post-human modifications</li>
+        <li>subject_story->fell in love with an aspiring psychic priest, only for them to mysteriously and suddenly flee the planet</li>
+        <li>subject_story->observed the glowing meteorite that landed in a well near their home, and the strange effects it had on it's surroundings</li>
+
+        <li>subject_gerund->using eltex to enhance psychic capabilities</li>
+
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef>
+    <defName>I_CaptiveControl</defName>
+    <label>remote activation</label>
+    <description>Craft implants that can be activated against the users' will.</description>
+	<tab>LTS</tab>
+	<baseCost>1000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <prerequisites>
+      <li>MicroelectronicsBasics</li>
+    </prerequisites>
+    <hiddenPrerequisites>
+      <li>Prosthetics</li>
+    </hiddenPrerequisites>
+    <researchViewX>0.10</researchViewX>
+    <researchViewY>1.90</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->captive control</li>
+
+		<li>subject_story->became friends with the warden of a maximum security prison, where some of the worlds most dangerous criminals were kept under lock and key</li>
+        <li>subject_story->spent many years in a lunar penal colony, paying off their debts by excavating explosive minerals</li>
+        <li>subject_story->found employment in an assassin guild based on an orbital city. Their job was to decide when an operative was at risk of capture, and remotely detonate their brain implants</li>
+
+        <li>subject_gerund->installing compliance devices</li>
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>I_Biomimicry</defName>
+    <label>cellular manipulation</label>
+    <description>Craft implants able to change a person at the cellular level.</description>
+	<tab>LTS</tab>
+	<baseCost>4000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+	<requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <prerequisites>
+      <li>Fabrication</li>
+    </prerequisites>
+    <hiddenPrerequisites>
+      <li>Bionics</li>
+    </hiddenPrerequisites>
+    <researchViewX>2.10</researchViewX>
+    <researchViewY>0.70</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->cellular manipulation</li>
+
+		<li>subject_story->was saved from certain death when they shot their would-be assassin with their own gun</li>
+        <li>subject_story->was tasked with discovering how a master thief kept pulling off seemingly impossible heists</li>
+        <li>subject_story->learnt that their lover had been imprisoned on clearly falsified charges</li>
+
+        <li>subject_gerund->changing people on the cellular level</li>
+
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+    <defName>I_SkillChipPort</defName>
+    <label>skill chips</label>
+    <description>Craft skill chips and skill chip ports to flexibly augment skills.</description>
+	<tab>LTS</tab>
+	<baseCost>3000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+	<requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <prerequisites>
+      <li>Fabrication</li>
+    </prerequisites>
+    <hiddenPrerequisites>
+      <li>Bionics</li>
+    </hiddenPrerequisites>
+    <researchViewX>3.10</researchViewX>
+    <researchViewY>0.10</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->skill chips</li>
+
+		<!--<li>subject_story-></li>
+        <li>subject_story-></li>
+        <li>subject_story-></li>-->
+
+        <li>subject_gerund->digitizing skills</li>
+
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef MayRequire="smartkar.athenaframework">
+    <defName>LTS_ModularBionics</defName>
+    <label>modular bionics</label>
+    <description>Craft modules to augment standard bionic and archotech limbs and eyes.</description>
+	<tab>LTS</tab>
+	<baseCost>2000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+	<requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <prerequisites>
+      <li>Fabrication</li>
+    </prerequisites>
+    <hiddenPrerequisites>
+      <li>Bionics</li>
+    </hiddenPrerequisites>
+    <researchViewX>3.10</researchViewX>
+    <researchViewY>0.70</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->bionic modules</li>
+
+		<!--<li>subject_story-></li>
+        <li>subject_story-></li>
+        <li>subject_story-></li>-->
+
+        <li>subject_gerund->augmenting bionics</li>
+
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <!--<ResearchProjectDef MayRequire="smartkar.athenaframework">
+    <defName>LTS_ModularBionicWeaponry</defName>
+    <label>modular bionic weaponry</label>
+    <description>Craft weapon modules to augment standard bionic and archotech limbs.</description>
+	<tab>LTS</tab>
+	<baseCost>4500</baseCost>
+    <techLevel>Spacer</techLevel>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+	<requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <prerequisites>
+      <li>LTS_ModularBionicArms</li>
+    </prerequisites>
+    <researchViewX>5.10</researchViewX>
+    <researchViewY>0.70</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->bionic weaponry modules</li>
+
+		
+
+        <li>subject_gerund->augmenting bionics with weaponry</li>
+
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>-->
+  
+  <ResearchProjectDef MayRequire="smartkar.athenaframework,Ludeon.RimWorld.Royalty">
+    <defName>LTS_ModularBionicWeaponryUltra</defName>
+    <label>ultratech bionic modules</label>
+    <description>Craft ultratech weapon modules to augment standard bionic and archotech limbs.</description>
+	<tab>LTS</tab>
+	<baseCost>6000</baseCost>
+    <techLevel>Ultra</techLevel>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+	<requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <prerequisites>
+      <li>LTS_ModularBionicArms</li>
+    </prerequisites>
+    <researchViewX>5.10</researchViewX>
+    <researchViewY>0.70</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->bionic weaponry modules</li>
+
+		<!--<li>subject_story-></li>
+        <li>subject_story-></li>
+        <li>subject_story-></li>-->
+
+        <li>subject_gerund->augmenting bionics with ultratech weaponry</li>
+
+      </rulesStrings>
+    </generalRules>
+	<techprintCount MayRequire="Ludeon.RimWorld.Royalty">1</techprintCount>
+    <techprintCommonality MayRequire="Ludeon.RimWorld.Royalty">1</techprintCommonality>
+    <techprintMarketValue MayRequire="Ludeon.RimWorld.Royalty">1000</techprintMarketValue>
+    <heldByFactionCategoryTags><li MayRequire="Ludeon.RimWorld.Royalty">Empire</li></heldByFactionCategoryTags>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef MayRequire="smartkar.athenaframework">
+    <defName>LTS_ModularBionicOptics</defName>
+    <label>modular eye augmentation</label>
+    <description>Craft bionic optics to augment standard bionic and archotech eyes.</description>
+	<tab>LTS</tab>
+	<baseCost>3000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+	<requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <prerequisites>
+      <li>LTS_ModularBionics</li>
+    </prerequisites>
+    <researchViewX>4.10</researchViewX>
+    <researchViewY>0.10</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->bionic optic modules</li>
+
+		<!--<li>subject_story-></li>
+        <li>subject_story-></li>
+        <li>subject_story-></li>-->
+
+        <li>subject_gerund->augmenting bionic eyes</li>
+
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef MayRequire="smartkar.athenaframework">
+    <defName>LTS_ModularBionicArms</defName>
+    <label>modular arm augmentation</label>
+    <description>Craft bionic modules to augment standard bionic and archotech arms.</description>
+	<tab>LTS</tab>
+	<baseCost>3000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+	<requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <prerequisites>
+      <li>LTS_ModularBionics</li>
+    </prerequisites>
+    <researchViewX>4.10</researchViewX>
+    <researchViewY>0.70</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->bionic arm modules</li>
+
+		<!--<li>subject_story-></li>
+        <li>subject_story-></li>
+        <li>subject_story-></li>-->
+
+        <li>subject_gerund->augmenting bionic arms</li>
+
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef MayRequire="smartkar.athenaframework">
+    <defName>LTS_ModularBionicLegs</defName>
+    <label>modular leg augmentation</label>
+    <description>Craft optic modules to augment standard bionic and archotech legs.</description>
+	<tab>LTS</tab>
+	<baseCost>3000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+	<requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <prerequisites>
+      <li>LTS_ModularBionics</li>
+    </prerequisites>
+    <researchViewX>4.10</researchViewX>
+    <researchViewY>1.30</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->bionic leg modules</li>
+
+		<!--<li>subject_story-></li>
+        <li>subject_story-></li>
+        <li>subject_story-></li>-->
+
+        <li>subject_gerund->augmenting bionic legs</li>
+
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef>
+    <defName>LTS_BionicFaceplates</defName>
+    <label>bionic faceplates</label>
+    <description>Use advanced sensory and optical computing technology attached to the optic nerves with nerve-gel split-links to utilise bionic faceplates.</description>
+	<tab>LTS</tab>
+	<baseCost>2000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+	<requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <prerequisites>
+      <li>Fabrication</li>
+    </prerequisites>
+    <hiddenPrerequisites>
+      <li>Bionics</li>
+    </hiddenPrerequisites>
+    <researchViewX>1.10</researchViewX>
+    <researchViewY>1.90</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->bionic faceplates</li>
+
+		<!--<li>subject_story-></li>
+        <li>subject_story-></li>
+        <li>subject_story-></li>-->
+
+        <li>subject_gerund->crafting enhanced bionic faces</li>
+
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef>
+    <defName>LTS_NeuralHyperacceleration</defName>
+    <label>neural hyperacceleration</label>
+    <description>Craft implants that push the user's nervous system far past its natural limits.</description>
+	<tab>LTS</tab>
+	<baseCost>5000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+	<requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <prerequisites>
+      <li>Fabrication</li>
+    </prerequisites>
+    <hiddenPrerequisites>
+      <li>Bionics</li>
+    </hiddenPrerequisites>
+    <researchViewX>3.10</researchViewX>
+    <researchViewY>1.30</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->neural hyperacceleration</li>
+
+		
+
+        <li>subject_gerund->pushing nervous systems past their natural limits</li>
+
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef>
+    <defName>LTS_EmergencyImplants</defName>
+    <label>emergency implants</label>
+    <description>Craft implants that can be activated in specific emergency situations to save a person's life.</description>
+	<tab>LTS</tab>
+	<baseCost>1500</baseCost>
+    <techLevel>Spacer</techLevel>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+	<requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <prerequisites>
+      <li>Fabrication</li>
+    </prerequisites>
+    <hiddenPrerequisites>
+      <li>Bionics</li>
+    </hiddenPrerequisites>
+    <researchViewX>1.10</researchViewX>
+    <researchViewY>0.70</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->emergency implants</li>
+
+		
+
+        <li>subject_gerund->crafting implants for emergency situations</li>
+
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+</Defs>

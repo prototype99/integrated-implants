@@ -1,0 +1,4 @@
+C:\Users\44745\Desktop\stuff\rimworld mods\mods storage\Implants\1.5\Mods\VanillaFactionsExpandedDeserters\Assemblies\I_Deserters\obj\Debug\I_Deserters.csproj.AssemblyReference.cache
+C:\Users\44745\Desktop\stuff\rimworld mods\mods storage\Implants\1.5\Mods\VanillaFactionsExpandedDeserters\Assemblies\I_Deserters\obj\Debug\I_Deserters.csproj.CoreCompileInputs.cache
+C:\Users\44745\Desktop\stuff\rimworld mods\mods storage\Implants\1.5\Mods\VanillaFactionsExpandedDeserters\Assemblies\I_Deserters\obj\Debug\I_Deserters.dll
+C:\Users\44745\Desktop\stuff\rimworld mods\mods storage\Implants\1.5\Mods\VanillaFactionsExpandedDeserters\Assemblies\I_Deserters.dll

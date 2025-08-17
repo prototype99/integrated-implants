@@ -1,0 +1,638 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+<!-- Rah's Bionics and Surgery Expansion (RBSE)--> 
+<!-- Bionic -->
+<!-- powerArm (left)-->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequireAnyOf="Rah.RBSE,Rah.RBSEHC">
+    <defName>RBSE_LeftExtraPowerArm</defName>
+    <label>extra PowerArm (left)</label>
+    <labelNoun>an extra PowerArm (left)</labelNoun>
+    <description>An installed extra PowerArm. \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>PowerArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PowerArm</spawnThingOnRemoved>
+	 <comps>
+         <li Class="HediffCompProperties_VerbGiver">
+            <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Cut</li>
+            </capacities>
+            <power>22</power>
+            <cooldownTime>1.6</cooldownTime>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+          </li>
+        </tools>
+         </li>
+      </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.15</MeleeCooldownFactor>
+		</statFactors>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.05</MeleeCooldownFactor>
+		</statFactors>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+		  <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+		</statFactors>
+      </li>
+    </stages>
+	<tags><li>ExtraLeftArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequireAnyOf="Rah.RBSE,Rah.RBSEHC">
+    <defName>RBSE_InstallLeftExtraPowerArm</defName>
+    <label>install extra PowerArm (left)</label>
+    <description>Install an extra PowerArm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>PowerArm</ThingDef>
+      <HediffDef>RBSE_LeftExtraPowerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Install an extra PowerArm (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PowerArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PowerArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RBSE_LeftExtraPowerArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraLeftArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequireAnyOf="Rah.RBSE,Rah.RBSEHC">
+    <defName>RBSE_RemoveLeftExtraPowerArm</defName>
+    <label>remove extra PowerArm (left)</label>
+    <description>Remove extra PowerArm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>PowerArm</ThingDef>
+      <HediffDef>RBSE_LeftExtraPowerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra PowerArm (left).</jobString>
+    <removesHediff>RBSE_LeftExtraPowerArm</removesHediff>
+  </RecipeDef>
+  
+  <!-- right -->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequireAnyOf="Rah.RBSE,Rah.RBSEHC">
+    <defName>RBSE_RightExtraPowerArm</defName>
+    <label>extra PowerArm (right)</label>
+    <labelNoun>an extra PowerArm (right)</labelNoun>
+    <description>An installed extra PowerArm \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>PowerArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PowerArm</spawnThingOnRemoved>
+	 <comps>
+         <li Class="HediffCompProperties_VerbGiver">
+            <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Cut</li>
+            </capacities>
+            <power>22</power>
+            <cooldownTime>1.6</cooldownTime>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+          </li>
+        </tools>
+         </li>
+      </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.15</MeleeCooldownFactor>
+		</statFactors>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.05</MeleeCooldownFactor>
+		</statFactors>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+		  <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+		</statFactors>
+      </li>
+    </stages>
+	<tags><li>ExtraRightArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequireAnyOf="Rah.RBSE,Rah.RBSEHC">
+    <defName>RBSE_InstallRightExtraPowerArm</defName>
+    <label>install extra PowerArm (right)</label>
+    <description>Install an extra PowerArm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>PowerArm</ThingDef>
+      <HediffDef>RBSE_RightExtraPowerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra PowerArm (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PowerArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PowerArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RBSE_RightExtraPowerArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraRightArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequireAnyOf="Rah.RBSE,Rah.RBSEHC">
+    <defName>RBSE_RemoveRightExtraPowerArm</defName>
+    <label>remove extra PowerArm (right)</label>
+    <description>Remove extra PowerArm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>PowerArm</ThingDef>
+      <HediffDef>RBSE_RightExtraPowerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra PowerArm (right).</jobString>
+    <removesHediff>RBSE_RightExtraPowerArm</removesHediff>
+  </RecipeDef>
+
+<!-- advpowerArm (left)-->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequireAnyOf="Rah.RBSE,Rah.RBSEHC">
+    <defName>RBSE_LeftExtraAdvancedPowerArm</defName>
+    <label>extra Advanced PowerArm (left)</label>
+    <labelNoun>an extra Advanced PowerArm (left)</labelNoun>
+    <description>An installed extra Advanced PowerArm. \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>AdvancedPowerArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>AdvancedPowerArm</spawnThingOnRemoved>
+	 <comps>
+         <li Class="HediffCompProperties_VerbGiver">
+            <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Cut</li>
+            </capacities>
+            <power>30</power>
+            <cooldownTime>1.6</cooldownTime>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+          </li>
+        </tools>
+         </li>
+      </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.15</MeleeCooldownFactor>
+		</statFactors>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.05</MeleeCooldownFactor>
+		</statFactors>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+		  <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+		</statFactors>
+      </li>
+    </stages>
+	<tags><li>ExtraLeftArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequireAnyOf="Rah.RBSE,Rah.RBSEHC">
+    <defName>RBSE_InstallLeftExtraAdvancedPowerArm</defName>
+    <label>install extra Advanced PowerArm (left)</label>
+    <description>Install an extra Advanced PowerArm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>AdvancedPowerArm</ThingDef>
+      <HediffDef>RBSE_LeftExtraAdvancedPowerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Install an extra Advanced PowerArm (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>AdvancedPowerArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>AdvancedPowerArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RBSE_LeftExtraAdvancedPowerArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraLeftArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequireAnyOf="Rah.RBSE,Rah.RBSEHC">
+    <defName>RBSE_RemoveLeftExtraAdvancedPowerArm</defName>
+    <label>remove extra Advanced PowerArm (left)</label>
+    <description>Remove extra Advanced PowerArm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>AdvancedPowerArm</ThingDef>
+      <HediffDef>RBSE_LeftExtraAdvancedPowerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Advanced PowerArm (left).</jobString>
+    <removesHediff>RBSE_LeftExtraAdvancedPowerArm</removesHediff>
+  </RecipeDef>
+  
+  <!-- right -->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequireAnyOf="Rah.RBSE,Rah.RBSEHC">
+    <defName>RBSE_RightExtraAdvancedPowerArm</defName>
+    <label>extra Advanced PowerArm (right)</label>
+    <labelNoun>an extra Advanced PowerArm (right)</labelNoun>
+    <description>An installed extra Advanced PowerArm \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>AdvancedPowerArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>AdvancedPowerArm</spawnThingOnRemoved>
+	 <comps>
+         <li Class="HediffCompProperties_VerbGiver">
+            <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Cut</li>
+            </capacities>
+            <power>30</power>
+            <cooldownTime>1.6</cooldownTime>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+          </li>
+        </tools>
+         </li>
+      </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.15</MeleeCooldownFactor>
+		</statFactors>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.05</MeleeCooldownFactor>
+		</statFactors>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+		  <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+		</statFactors>
+      </li>
+    </stages>
+	<tags><li>ExtraRightArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequireAnyOf="Rah.RBSE,Rah.RBSEHC">
+    <defName>RBSE_InstallRightExtraAdvancedPowerArm</defName>
+    <label>install extra Advanced PowerArm (right)</label>
+    <description>Install an extra Advanced PowerArm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>AdvancedPowerArm</ThingDef>
+      <HediffDef>RBSE_RightExtraAdvancedPowerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra Advanced PowerArm (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>AdvancedPowerArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>AdvancedPowerArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RBSE_RightExtraAdvancedPowerArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraRightArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequireAnyOf="Rah.RBSE,Rah.RBSEHC">
+    <defName>RBSE_RemoveRightExtraAdvancedPowerArm</defName>
+    <label>remove extra Advanced PowerArm (right)</label>
+    <description>Remove extra Advanced PowerArm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>AdvancedPowerArm</ThingDef>
+      <HediffDef>RBSE_RightExtraAdvancedPowerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Advanced PowerArm (right).</jobString>
+    <removesHediff>RBSE_RightExtraAdvancedPowerArm</removesHediff>
+  </RecipeDef>
+
+<!-- advbionicArm (left)-->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequireAnyOf="Rah.RBSE,Rah.RBSEHC">
+    <defName>RBSE_LeftExtraAdvancedBionicArm</defName>
+    <label>extra Advanced bionic Arm (left)</label>
+    <labelNoun>an extra Advanced bionic Arm (left)</labelNoun>
+    <description>An installed extra Advanced bionic Arm. \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>AdvancedBionicArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>AdvancedBionicArm</spawnThingOnRemoved>
+	 <comps>
+         <li Class="HediffCompProperties_VerbGiver">
+            <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>14</power>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+          </li>
+        </tools>
+         </li>
+      </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.15</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.3</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.05</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.2</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+		  <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.4</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+	<tags><li>ExtraLeftArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequireAnyOf="Rah.RBSE,Rah.RBSEHC">
+    <defName>RBSE_InstallLeftExtraAdvancedBionicArm</defName>
+    <label>install extra Advanced bionic Arm (left)</label>
+    <description>Install an extra Advanced bionic Arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>AdvancedBionicArm</ThingDef>
+      <HediffDef>RBSE_LeftExtraAdvancedBionicArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Install an extra Advanced bionic Arm (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>AdvancedBionicArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>AdvancedBionicArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RBSE_LeftExtraAdvancedBionicArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraLeftArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequireAnyOf="Rah.RBSE,Rah.RBSEHC">
+    <defName>RBSE_RemoveLeftExtraAdvancedBionicArm</defName>
+    <label>remove extra Advanced bionic Arm (left)</label>
+    <description>Remove extra Advanced bionic Arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>AdvancedBionicArm</ThingDef>
+      <HediffDef>RBSE_LeftExtraAdvancedBionicArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Advanced bionic Arm (left).</jobString>
+    <removesHediff>RBSE_LeftExtraAdvancedBionicArm</removesHediff>
+  </RecipeDef>
+  
+  <!-- right -->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequireAnyOf="Rah.RBSE,Rah.RBSEHC">
+    <defName>RBSE_RightExtraAdvancedBionicArm</defName>
+    <label>extra Advanced bionic Arm (right)</label>
+    <labelNoun>an extra Advanced bionic Arm (right)</labelNoun>
+    <description>An installed extra Advanced bionic Arm \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>AdvancedBionicArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>AdvancedBionicArm</spawnThingOnRemoved>
+	 <comps>
+         <li Class="HediffCompProperties_VerbGiver">
+            <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>14</power>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+          </li>
+        </tools>
+         </li>
+      </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.15</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.3</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.05</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.2</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+		  <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.4</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+	<tags><li>ExtraRightArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequireAnyOf="Rah.RBSE,Rah.RBSEHC">
+    <defName>RBSE_InstallRightExtraAdvancedBionicArm</defName>
+    <label>install extra Advanced bionic Arm (right)</label>
+    <description>Install an extra Advanced bionic Arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>AdvancedBionicArm</ThingDef>
+      <HediffDef>RBSE_RightExtraAdvancedBionicArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra Advanced bionic Arm (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>AdvancedBionicArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>AdvancedBionicArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RBSE_RightExtraAdvancedBionicArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraRightArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequireAnyOf="Rah.RBSE,Rah.RBSEHC">
+    <defName>RBSE_RemoveRightExtraAdvancedBionicArm</defName>
+    <label>remove extra Advanced bionic Arm (right)</label>
+    <description>Remove extra Advanced bionic Arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>AdvancedBionicArm</ThingDef>
+      <HediffDef>RBSE_RightExtraAdvancedBionicArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Advanced bionic Arm (right).</jobString>
+    <removesHediff>RBSE_RightExtraAdvancedBionicArm</removesHediff>
+  </RecipeDef>
+
+</Defs>

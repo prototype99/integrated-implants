@@ -1,0 +1,1314 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  
+  <!--advanced bionic arm (epoe-forked)-->
+  
+  <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="vat.epoeforked">
+    <defName>LeftExtraAdvancedBionicArm</defName>
+    <label>extra advanced bionic arm (left)</label>
+    <labelNoun>an extra advanced bionic arm (left)</labelNoun>
+    <description>An installed extra advanced bionic arm. Silenced mini-servos give great strength, while the biogel nerve-link gives exquisite control. A lattice-dust healing system allows it to recover from damage. It is better than a biological arm in almost every way.\n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>AdvancedBionicArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>AdvancedBionicArm</spawnThingOnRemoved>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.15</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.2</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.05</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.05</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statFactors>
+		  <MeleeCooldownFactor>0.90</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.05</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+		  <MeleeCooldownFactor>0.75</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.35</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+	<comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>13</power>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<tags><li>ExtraLeftArm</li></tags>
+  </HediffDef>
+  
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="vat.epoeforked">
+    <defName>InstallLeftExtraAdvancedBionicArm</defName>
+    <label>install extra advanced bionic arm (left)</label>
+    <description>Install an extra advanced bionic arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>AdvancedBionicArm</ThingDef>
+      <HediffDef>LeftExtraAdvancedBionicArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra advanced bionic arm (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>AdvancedBionicArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>AdvancedBionicArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraAdvancedBionicArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraLeftArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="vat.epoeforked">
+    <defName>RemoveLeftExtraAdvancedBionicArm</defName>
+    <label>remove extra advanced bionic arm (left)</label>
+    <description>Remove extra advanced bionic arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>AdvancedBionicArm</ThingDef>
+      <HediffDef>LeftExtraAdvancedBionicArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra advanced bionic arm (left).</jobString>
+    <removesHediff>LeftExtraAdvancedBionicArm</removesHediff>
+  </RecipeDef>
+  
+  <!--right-->
+  
+  <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="vat.epoeforked">
+    <defName>RightExtraAdvancedBionicArm</defName>
+    <label>extra advanced bionic arm (right)</label>
+    <labelNoun>an extra advanced bionic arm (right)</labelNoun>
+    <description>An installed extra advanced bionic arm. Silenced mini-servos give great strength, while the biogel nerve-link gives exquisite control. A lattice-dust healing system allows it to recover from damage. It is better than a biological arm in almost every way.\n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>AdvancedBionicArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>AdvancedBionicArm</spawnThingOnRemoved>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.15</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.2</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.05</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.05</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statFactors>
+		  <MeleeCooldownFactor>0.90</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.05</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+		  <MeleeCooldownFactor>0.75</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.35</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+	<comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>13</power>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<tags><li>ExtraRightArm</li></tags>
+  </HediffDef>
+  
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="vat.epoeforked">
+    <defName>InstallRightExtraAdvancedBionicArm</defName>
+    <label>install extra advanced bionic arm (right)</label>
+    <description>Install an extra advanced bionic arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>AdvancedBionicArm</ThingDef>
+      <HediffDef>RightExtraAdvancedBionicArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra advanced bionic arm (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>AdvancedBionicArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>AdvancedBionicArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraAdvancedBionicArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraRightArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="vat.epoeforked">
+    <defName>RemoveRightExtraAdvancedBionicArm</defName>
+    <label>remove extra advanced bionic arm (right)</label>
+    <description>Remove extra advanced bionic arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>AdvancedBionicArm</ThingDef>
+      <HediffDef>RightExtraAdvancedBionicArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra advanced bionic arm (right).</jobString>
+    <removesHediff>RightExtraAdvancedBionicArm</removesHediff>
+  </RecipeDef>
+
+  <!-- power arm (epoe-forked) -->
+
+ <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="vat.epoeforked">
+    <defName>LeftExtraPowerArm</defName>
+    <label>extra power arm (left)</label>
+    <labelNoun>an extra power arm (left)</labelNoun>
+    <description>A combat-oriented arm replacement consisting of a mechanical hand with a hooked claw on each finger. It cuts deep, and it is strong enough to crush a skull like a hand crushes an egg. The claws can be retracted, making it as useful as a natural hand for non-combat tasks.\n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>PowerArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PowerArm</spawnThingOnRemoved>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.15</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.2</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.05</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.05</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statFactors>
+		  <MeleeCooldownFactor>0.95</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.10</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+		  <MeleeCooldownFactor>0.85</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.15</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+	<comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>claw</label>
+            <capacities>
+              <li>Scratch</li>
+            </capacities>
+            <power>22</power>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>Pawn_Melee_PowerClaw_Hit</soundMeleeHit>
+            <soundMeleeMiss>Pawn_Melee_PowerClaw_Miss</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<tags><li>ExtraLeftArm</li></tags>
+  </HediffDef>
+  
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="vat.epoeforked">
+    <defName>InstallLeftExtraPowerArm</defName>
+    <label>install extra power arm (left)</label>
+    <description>Install an extra power arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>PowerArm</ThingDef>
+      <HediffDef>LeftExtraPowerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra power arm (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PowerArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PowerArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraPowerArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraLeftArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="vat.epoeforked">
+    <defName>RemoveLeftExtraPowerArm</defName>
+    <label>remove extra power arm (left)</label>
+    <description>Remove extra power arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>PowerArm</ThingDef>
+      <HediffDef>LeftExtraPowerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra power arm (left).</jobString>
+    <removesHediff>LeftExtraPowerArm</removesHediff>
+  </RecipeDef>
+  
+  <!--right-->
+  
+ <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="vat.epoeforked">
+    <defName>RightExtraPowerArm</defName>
+    <label>extra power arm (right)</label>
+    <labelNoun>an extra power arm (right)</labelNoun>
+    <description>A combat-oriented arm replacement consisting of a mechanical hand with a hooked claw on each finger. It cuts deep, and it is strong enough to crush a skull like a hand crushes an egg. The claws can be retracted, making it as useful as a natural hand for non-combat tasks.\n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>PowerArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PowerArm</spawnThingOnRemoved>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.15</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.2</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.05</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.05</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statFactors>
+		  <MeleeCooldownFactor>0.95</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.10</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+		  <MeleeCooldownFactor>0.85</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.15</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+	<comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>claw</label>
+            <capacities>
+              <li>Scratch</li>
+            </capacities>
+            <power>22</power>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>Pawn_Melee_PowerClaw_Hit</soundMeleeHit>
+            <soundMeleeMiss>Pawn_Melee_PowerClaw_Miss</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<tags><li>ExtraRightArm</li></tags>
+  </HediffDef>
+  
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="vat.epoeforked">
+    <defName>InstallRightExtraPowerArm</defName>
+    <label>install extra power arm (right)</label>
+    <description>Install an extra power arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>PowerArm</ThingDef>
+      <HediffDef>RightExtraPowerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra power arm (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PowerArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PowerArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraPowerArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraRightArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="vat.epoeforked">
+    <defName>RemoveRightExtraPowerArm</defName>
+    <label>remove extra power arm (right)</label>
+    <description>Remove extra power arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>PowerArm</ThingDef>
+      <HediffDef>RightExtraPowerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra power arm (right).</jobString>
+    <removesHediff>RightExtraPowerArm</removesHediff>
+  </RecipeDef>
+
+  <!-- advanced power arm (epoe-forked) -->
+
+ <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="vat.epoeforked">
+    <defName>LeftExtraAdvancedPowerArm</defName>
+    <label>extra advanced power arm (left)</label>
+    <labelNoun>an extra advanced power arm (left)</labelNoun>
+    <description>An ultra advanced combat-oriented arm replacement consisting of a mechanical hand with a hooked claw on each finger. It cuts deep, and it is strong enough to crush a skull like a hand crushes an egg. The claws can be retracted, making it as useful as a natural hand for non-combat tasks.\n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>AdvancedPowerArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>AdvancedPowerArm</spawnThingOnRemoved>
+  <stages>
+	  <li>
+        <label>unwieldy</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.15</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.2</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.05</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.05</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statFactors>
+		  <MeleeCooldownFactor>0.90</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.05</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+		  <MeleeCooldownFactor>0.75</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.25</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+	<comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>claw</label>
+            <capacities>
+              <li>Scratch</li>
+            </capacities>
+            <power>25</power>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>Pawn_Melee_PowerClaw_Hit</soundMeleeHit>
+            <soundMeleeMiss>Pawn_Melee_PowerClaw_Miss</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<tags><li>ExtraLeftArm</li></tags>
+  </HediffDef>
+  
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="vat.epoeforked">
+    <defName>InstallLeftExtraAdvancedPowerArm</defName>
+    <label>install extra advanced power arm (left)</label>
+    <description>Install an extra advanced power arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>AdvancedPowerArm</ThingDef>
+      <HediffDef>LeftExtraAdvancedPowerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra advanced power arm (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>AdvancedPowerArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>AdvancedPowerArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraAdvancedPowerArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraLeftArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="vat.epoeforked">
+    <defName>RemoveLeftExtraAdvancedPowerArm</defName>
+    <label>remove extra advanced power arm (left)</label>
+    <description>Remove extra advanced power arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>AdvancedPowerArm</ThingDef>
+      <HediffDef>LeftExtraAdvancedPowerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra advanced power arm (left).</jobString>
+    <removesHediff>LeftExtraAdvancedPowerArm</removesHediff>
+  </RecipeDef>
+  
+  <!--right-->
+  
+ <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="vat.epoeforked">
+    <defName>RightExtraAdvancedPowerArm</defName>
+    <label>extra advanced power arm (right)</label>
+    <labelNoun>an extra advanced power arm (right)</labelNoun>
+    <description>An ultra advanced combat-oriented arm replacement consisting of a mechanical hand with a hooked claw on each finger. It cuts deep, and it is strong enough to crush a skull like a hand crushes an egg. The claws can be retracted, making it as useful as a natural hand for non-combat tasks.\n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>AdvancedPowerArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>AdvancedPowerArm</spawnThingOnRemoved>
+  <stages>
+	  <li>
+        <label>unwieldy</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.15</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.2</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.05</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.05</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statFactors>
+		  <MeleeCooldownFactor>0.90</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.05</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+		  <MeleeCooldownFactor>0.75</MeleeCooldownFactor>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.25</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+	<comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>claw</label>
+            <capacities>
+              <li>Scratch</li>
+            </capacities>
+            <power>25</power>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>Pawn_Melee_PowerClaw_Hit</soundMeleeHit>
+            <soundMeleeMiss>Pawn_Melee_PowerClaw_Miss</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<tags><li>ExtraRightArm</li></tags>
+  </HediffDef>
+  
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="vat.epoeforked">
+    <defName>InstallRightExtraAdvancedPowerArm</defName>
+    <label>install extra advanced power arm (right)</label>
+    <description>Install an extra advanced power arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>AdvancedPowerArm</ThingDef>
+      <HediffDef>RightExtraAdvancedPowerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra advanced power arm (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>AdvancedPowerArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>AdvancedPowerArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraAdvancedPowerArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraRightArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="vat.epoeforked">
+    <defName>RemoveRightExtraAdvancedPowerArm</defName>
+    <label>remove extra advanced power arm (right)</label>
+    <description>Remove extra advanced power arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>AdvancedPowerArm</ThingDef>
+      <HediffDef>RightExtraAdvancedPowerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra advanced power arm (right).</jobString>
+    <removesHediff>RightExtraAdvancedPowerArm</removesHediff>
+  </RecipeDef>
+
+  <!-- advanced drill arm (epoe-forked royalty) -->
+
+  <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="ludeon.rimworld.royalty,vat.epoeforkedroyalty">
+    <defName>LeftExtraAdvancedDrillArm</defName>
+    <label>extra advanced drill arm (left)</label>
+    <labelNoun>an extra advanced drill arm (left)</labelNoun>
+    <description>An upgraded mechanical arm replacement for speeding up mining. It has a built-in snake drill, which allows the miner to rapidly find and exploit weak lines in the rock. It also has a general-purpose manipulator. Capable of packing itself into a manageable compact form when not drilling, no longer as ungainly and slowing down movement like its original model.\n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>EPOE_AdvancedDrillArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>EPOE_AdvancedDrillArm</spawnThingOnRemoved>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.2</MeleeCooldownFactor>
+		</statFactors>
+		<statOffsets>
+          <MiningSpeed>1.25</MiningSpeed>
+          <DeepDrillingSpeed>0.75</DeepDrillingSpeed>
+        </statOffsets>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.25</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.1</MeleeCooldownFactor>
+		</statFactors>
+		<statOffsets>
+          <MiningSpeed>1.50</MiningSpeed>
+          <DeepDrillingSpeed>0.75</DeepDrillingSpeed>
+        </statOffsets>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1</MeleeCooldownFactor>
+		</statFactors>
+		<statOffsets>
+          <MiningSpeed>1.70</MiningSpeed>
+          <DeepDrillingSpeed>0.75</DeepDrillingSpeed>
+        </statOffsets>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.05</offset>
+          </li>
+		    </capMods>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+		  <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+		</statFactors>
+		<statOffsets>
+          <MiningSpeed>1.70</MiningSpeed>
+          <DeepDrillingSpeed>0.75</DeepDrillingSpeed>
+        </statOffsets>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.20</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+	<comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>drill</label>
+            <capacities>
+              <li>Stab</li>
+            </capacities>
+            <power>15</power>
+            <cooldownTime>2</cooldownTime>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+            <soundMeleeHit>MeleeHit_DrillArm</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_DrillArm</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<tags><li>ExtraLeftArm</li></tags>
+  </HediffDef>
+  
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ludeon.rimworld.royalty,vat.epoeforkedroyalty">
+    <defName>InstallLeftAdvancedExtraDrillArm</defName>
+    <label>install extra advanced drill arm (left)</label>
+    <description>Install an extra advanced drill arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>EPOE_AdvancedDrillArm</ThingDef>
+      <HediffDef>LeftExtraAdvancedDrillArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra advanced drill arm (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>EPOE_AdvancedDrillArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>EPOE_AdvancedDrillArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraAdvancedDrillArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraLeftArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ludeon.rimworld.royalty,vat.epoeforkedroyalty">
+    <defName>RemoveLeftExtraAdvancedDrillArm</defName>
+    <label>remove extra advanced drill arm (left)</label>
+    <description>Remove extra advanced drill arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>EPOE_AdvancedDrillArm</ThingDef>
+      <HediffDef>LeftExtraAdvancedDrillArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra advanced drill arm (left).</jobString>
+    <removesHediff>LeftExtraAdvancedDrillArm</removesHediff>
+  </RecipeDef>
+  
+  <!--Right-->
+  
+  <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="ludeon.rimworld.royalty,vat.epoeforkedroyalty">
+    <defName>RightExtraAdvancedDrillArm</defName>
+    <label>extra advanced drill arm (right)</label>
+    <labelNoun>an extra advanced drill arm (right)</labelNoun>
+    <description>An upgraded mechanical arm replacement for speeding up mining. It has a built-in snake drill, which allows the miner to rapidly find and exploit weak lines in the rock. It also has a general-purpose manipulator. Capable of packing itself into a manageable compact form when not drilling, no longer as ungainly and slowing down movement like its original model.\n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>EPOE_AdvancedDrillArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>EPOE_AdvancedDrillArm</spawnThingOnRemoved>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.2</MeleeCooldownFactor>
+		</statFactors>
+		<statOffsets>
+          <MiningSpeed>1.25</MiningSpeed>
+          <DeepDrillingSpeed>0.75</DeepDrillingSpeed>
+        </statOffsets>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.25</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.1</MeleeCooldownFactor>
+		</statFactors>
+		<statOffsets>
+          <MiningSpeed>1.50</MiningSpeed>
+          <DeepDrillingSpeed>0.75</DeepDrillingSpeed>
+        </statOffsets>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1</MeleeCooldownFactor>
+		</statFactors>
+		<statOffsets>
+          <MiningSpeed>1.70</MiningSpeed>
+          <DeepDrillingSpeed>0.75</DeepDrillingSpeed>
+        </statOffsets>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.05</offset>
+          </li>
+		    </capMods>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+		  <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+		</statFactors>
+		<statOffsets>
+          <MiningSpeed>1.70</MiningSpeed>
+          <DeepDrillingSpeed>0.75</DeepDrillingSpeed>
+        </statOffsets>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.20</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+	<comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>drill</label>
+            <capacities>
+              <li>Stab</li>
+            </capacities>
+            <power>15</power>
+            <cooldownTime>2</cooldownTime>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+            <soundMeleeHit>MeleeHit_DrillArm</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_DrillArm</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<tags><li>ExtraRightArm</li></tags>
+  </HediffDef>
+  
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ludeon.rimworld.royalty,vat.epoeforkedroyalty">
+    <defName>InstallRightAdvancedExtraDrillArm</defName>
+    <label>install extra advanced drill arm (right)</label>
+    <description>Install an extra advanced drill arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>EPOE_AdvancedDrillArm</ThingDef>
+      <HediffDef>RightExtraAdvancedDrillArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra advanced drill arm (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>EPOE_AdvancedDrillArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>EPOE_AdvancedDrillArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraAdvancedDrillArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraRightArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ludeon.rimworld.royalty,vat.epoeforkedroyalty">
+    <defName>RemoveRightExtraAdvancedDrillArm</defName>
+    <label>remove extra advanced drill arm (right)</label>
+    <description>Remove extra advanced drill arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>EPOE_AdvancedDrillArm</ThingDef>
+      <HediffDef>RightExtraAdvancedDrillArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra advanced drill arm (right).</jobString>
+    <removesHediff>RightExtraAdvancedDrillArm</removesHediff>
+  </RecipeDef>
+  
+  <!-- advanced field hand (epoe-forked royalty) -->
+  
+  <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="ludeon.rimworld.royalty,vat.epoeforkedroyalty">
+    <defName>LeftExtraAdvancedFieldHand</defName>
+    <label>extra advanced field hand (left)</label>
+    <labelNoun>an extra advanced field hand (left)</labelNoun>
+    <description>This upgraded mechanical hand replacement is made to speed up the sowing and harvesting tasks of a farmer. Multiple telescoping finger-like protrusions can simultaneously harvest from several points on the same plant, or precisely sow several holes at once. It also has a general-purpose manipulator. Capable of packing itself into a manageable compact form when not doing plant work, no longer as ungainly and slowing down movement like its original model.\n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>EPOE_AdvancedFieldHand</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>EPOE_AdvancedFieldHand</spawnThingOnRemoved>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.2</MeleeCooldownFactor>
+		</statFactors>
+		<statOffsets>
+          <PlantWorkSpeed>1.25</PlantWorkSpeed>
+        </statOffsets>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.25</offset>
+          </li>
+		    </capMods>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.1</MeleeCooldownFactor>
+		</statFactors>
+		<statOffsets>
+          <PlantWorkSpeed>1.50</PlantWorkSpeed>
+        </statOffsets>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.1</offset>
+          </li>
+		    </capMods>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1</MeleeCooldownFactor>
+		</statFactors>
+		<statOffsets>
+          <PlantWorkSpeed>1.70</PlantWorkSpeed>
+        </statOffsets>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.05</offset>
+          </li>
+		    </capMods>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+		  <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+		</statFactors>
+		<statOffsets>
+          <PlantWorkSpeed>1.70</PlantWorkSpeed>
+        </statOffsets>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.25</offset>
+          </li>
+	  </capMods>
+    </li>
+  </stages>
+	<comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>knuckle</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>9</power>
+            <cooldownTime>2</cooldownTime>
+            <alwaysTreatAsWeapon>false</alwaysTreatAsWeapon>
+            <soundMeleeHit>MeleeHit_FieldHand</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_FieldHand</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<tags><li>ExtraLeftArm</li></tags>
+  </HediffDef>
+  
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ludeon.rimworld.royalty,vat.epoeforkedroyalty">
+    <defName>InstallLeftExtraAdvancedFieldHand</defName>
+    <label>install extra advanced field hand (left)</label>
+    <description>Install an extra advanced field hand (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>EPOE_AdvancedFieldHand</ThingDef>
+      <HediffDef>LeftExtraAdvancedFieldHand</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra advanced field hand (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>EPOE_AdvancedFieldHand</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>EPOE_AdvancedFieldHand</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraAdvancedFieldHand</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraLeftArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ludeon.rimworld.royalty,vat.epoeforkedroyalty">
+    <defName>RemoveLeftExtraAdvancedFieldHand</defName>
+    <label>remove extra advanced field hand (left)</label>
+    <description>Remove extra advanced field hand (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>EPOE_AdvancedFieldHand</ThingDef>
+      <HediffDef>LeftExtraAdvancedFieldHand</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra advanced field hand (left).</jobString>
+    <removesHediff>LeftExtraAdvancedFieldHand</removesHediff>
+  </RecipeDef>
+  
+  <!--Right-->
+  
+  <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="ludeon.rimworld.royalty,vat.epoeforkedroyalty">
+    <defName>RightExtraAdvancedFieldHand</defName>
+    <label>extra advanced field hand (right)</label>
+    <labelNoun>an extra advanced field hand (right)</labelNoun>
+    <description>This upgraded mechanical hand replacement is made to speed up the sowing and harvesting tasks of a farmer. Multiple telescoping finger-like protrusions can simultaneously harvest from several points on the same plant, or precisely sow several holes at once. It also has a general-purpose manipulator. Capable of packing itself into a manageable compact form when not doing plant work, no longer as ungainly and slowing down movement like its original model.\n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>EPOE_AdvancedFieldHand</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>EPOE_AdvancedFieldHand</spawnThingOnRemoved>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.2</MeleeCooldownFactor>
+		</statFactors>
+		<statOffsets>
+          <PlantWorkSpeed>1.25</PlantWorkSpeed>
+        </statOffsets>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.25</offset>
+          </li>
+		    </capMods>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.1</MeleeCooldownFactor>
+		</statFactors>
+		<statOffsets>
+          <PlantWorkSpeed>1.50</PlantWorkSpeed>
+        </statOffsets>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.1</offset>
+          </li>
+		    </capMods>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1</MeleeCooldownFactor>
+		</statFactors>
+		<statOffsets>
+          <PlantWorkSpeed>1.70</PlantWorkSpeed>
+        </statOffsets>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.05</offset>
+          </li>
+		    </capMods>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+		  <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+		</statFactors>
+		<statOffsets>
+          <PlantWorkSpeed>1.70</PlantWorkSpeed>
+        </statOffsets>
+		<capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.25</offset>
+          </li>
+	  </capMods>
+    </li>
+  </stages>
+	<comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>knuckle</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>9</power>
+            <cooldownTime>2</cooldownTime>
+            <alwaysTreatAsWeapon>false</alwaysTreatAsWeapon>
+            <soundMeleeHit>MeleeHit_FieldHand</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_FieldHand</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<tags><li>ExtraRightArm</li></tags>
+  </HediffDef>
+  
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ludeon.rimworld.royalty,vat.epoeforkedroyalty">
+    <defName>InstallRightExtraAdvancedFieldHand</defName>
+    <label>install extra advanced field hand (right)</label>
+    <description>Install an extra advanced field hand (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>EPOE_AdvancedFieldHand</ThingDef>
+      <HediffDef>RightExtraAdvancedFieldHand</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra advanced field hand (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>EPOE_AdvancedFieldHand</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>EPOE_AdvancedFieldHand</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraAdvancedFieldHand</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraRightArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ludeon.rimworld.royalty,vat.epoeforkedroyalty">
+    <defName>RemoveRightExtraAdvancedFieldHand</defName>
+    <label>remove extra advanced field hand (right)</label>
+    <description>Remove extra advanced field hand (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>EPOE_AdvancedFieldHand</ThingDef>
+      <HediffDef>RightExtraAdvancedFieldHand</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra advanced field hand (right).</jobString>
+    <removesHediff>RightExtraAdvancedFieldHand</removesHediff>
+  </RecipeDef>
+  
+</Defs>

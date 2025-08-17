@@ -1,0 +1,2765 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!--Advanced Bionics Expansion - Advanced Bionic Arm-->
+ 
+  <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>LeftExtraFSFAdvBionicArm</defName>
+    <label>extra advanced bionic arm (left)</label>
+    <labelNoun>an extra advanced bionic arm (left)</labelNoun>
+    <description>An additional advanced bionic arm, attached to the torso.</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicArm</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>FSFAdvBionicArm</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <label>unwieldy</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.2</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.25</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statFactors>
+          <MeleeCooldownFactor>1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.2</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+          <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.37</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>16</power>
+            <armorPenetration>0.5</armorPenetration>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <tags>
+      <li>ExtraLeftArm</li>
+    </tags>
+  </HediffDef>
+ 
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>InstallLeftExtraFSFAdvBionicArm</defName>
+    <label>install extra advanced bionic arm (left)</label>
+    <description>Install an extra Advanced Bionic Arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicArm</ThingDef>
+      <HediffDef>LeftExtraFSFAdvBionicArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra Advanced Bionic Arm (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>FSFAdvBionicArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>FSFAdvBionicArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraFSFAdvBionicArm</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>ExtraLeftArm</li>
+    </incompatibleWithHediffTags>
+    <researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+ 
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>RemoveLeftExtraFSFAdvBionicArm</defName>
+    <label>remove extra advanced bionic arm (left)</label>
+    <description>Remove extra Advanced Bionic Arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicArm</ThingDef>
+      <HediffDef>LeftExtraFSFAdvBionicArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Advanced Bionic Arm (left).</jobString>
+    <removesHediff>LeftExtraFSFAdvBionicArm</removesHediff>
+  </RecipeDef>
+ 
+  <!--Right-->
+ 
+  <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>RightExtraFSFAdvBionicArm</defName>
+    <label>extra advanced bionic arm (right)</label>
+    <labelNoun>an extra advanced bionic arm (right)</labelNoun>
+    <description>An additional advanced bionic arm, attached to the torso.</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicArm</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>FSFAdvBionicArm</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <label>unwieldy</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.2</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.25</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statFactors>
+          <MeleeCooldownFactor>1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.2</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+          <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.37</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>16</power>
+            <armorPenetration>0.5</armorPenetration>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <tags>
+      <li>ExtraRightArm</li>
+    </tags>
+  </HediffDef>
+ 
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>InstallRightExtraFSFAdvBionicArm</defName>
+    <label>install extra advanced bionic arm (right)</label>
+    <description>Install an extra Advanced Bionic Arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicArm</ThingDef>
+      <HediffDef>RightExtraFSFAdvBionicArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra Advanced Bionic Arm (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>FSFAdvBionicArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>FSFAdvBionicArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraFSFAdvBionicArm</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>ExtraRightArm</li>
+    </incompatibleWithHediffTags>
+    <researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+ 
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>RemoveRightExtraFSFAdvBionicArm</defName>
+    <label>remove extra advanced bionic arm (right)</label>
+    <description>Remove extra Advanced Bionic Arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicArm</ThingDef>
+      <HediffDef>RightExtraFSFAdvBionicArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Advanced Bionic Arm (right).</jobString>
+    <removesHediff>RightExtraFSFAdvBionicArm</removesHediff>
+  </RecipeDef>
+  <!--Advanced Bionics Expansion - Advanced Bionic Power Arm-->
+ 
+  <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>LeftExtraFSFAdvBionicPowerArm</defName>
+    <label>extra advanced power arm (left)</label>
+    <labelNoun>an extra advanced power arm (left)</labelNoun>
+    <description>An additional advanced bionic power arm, attached to the torso.</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicPowerArm</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>FSFAdvBionicPowerArm</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <label>unwieldy</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.2</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.25</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statFactors>
+          <MeleeCooldownFactor>1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.2</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+          <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.37</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>32</power>
+            <armorPenetration>0.75</armorPenetration>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+          </li>
+          <li>
+            <label>edge</label>
+            <capacities>
+              <li>Cut</li>
+            </capacities>
+            <power>32</power>
+            <armorPenetration>1.0</armorPenetration>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+          </li>
+          <li>
+            <label>point</label>
+            <capacities>
+              <li>Stab</li>
+            </capacities>
+            <power>32</power>
+            <armorPenetration>1.0</armorPenetration>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <tags>
+      <li>ExtraLeftArm</li>
+    </tags>
+  </HediffDef>
+ 
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>InstallLeftExtraFSFAdvBionicPowerArm</defName>
+    <label>install extra advanced power arm (left)</label>
+    <description>Install an extra Advanced Power Arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicPowerArm</ThingDef>
+      <HediffDef>LeftExtraFSFAdvBionicPowerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra Advanced Power Arm (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>FSFAdvBionicPowerArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>FSFAdvBionicPowerArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraFSFAdvBionicPowerArm</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>ExtraLeftArm</li>
+    </incompatibleWithHediffTags>
+    <researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+ 
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>RemoveLeftExtraFSFAdvBionicPowerArm</defName>
+    <label>remove extra advanced power arm (left)</label>
+    <description>Remove extra Advanced Power Arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicPowerArm</ThingDef>
+      <HediffDef>LeftExtraFSFAdvBionicPowerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Advanced Power Arm (left).</jobString>
+    <removesHediff>LeftExtraFSFAdvBionicPowerArm</removesHediff>
+  </RecipeDef>
+ 
+  <!--Right-->
+ 
+  <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>RightExtraFSFAdvBionicPowerArm</defName>
+    <label>extra advanced power arm (right)</label>
+    <labelNoun>an extra advanced power arm (right)</labelNoun>
+    <description>An additional advanced bionic power arm, attached to the torso.</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicPowerArm</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>FSFAdvBionicPowerArm</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <label>unwieldy</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.2</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.25</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statFactors>
+          <MeleeCooldownFactor>1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.2</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+          <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.37</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>32</power>
+            <armorPenetration>0.75</armorPenetration>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+          </li>
+          <li>
+            <label>edge</label>
+            <capacities>
+              <li>Cut</li>
+            </capacities>
+            <power>32</power>
+            <armorPenetration>1.0</armorPenetration>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+          </li>
+          <li>
+            <label>point</label>
+            <capacities>
+              <li>Stab</li>
+            </capacities>
+            <power>32</power>
+            <armorPenetration>1.0</armorPenetration>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <tags>
+      <li>ExtraRightArm</li>
+    </tags>
+  </HediffDef>
+ 
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>InstallRightExtraFSFAdvBionicPowerArm</defName>
+    <label>install extra advanced power arm (right)</label>
+    <description>Install an extra Advanced Power Arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicPowerArm</ThingDef>
+      <HediffDef>RightExtraFSFAdvBionicPowerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra Advanced Power Arm (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>FSFAdvBionicPowerArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>FSFAdvBionicPowerArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraFSFAdvBionicPowerArm</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>ExtraRightArm</li>
+    </incompatibleWithHediffTags>
+    <researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+ 
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>RemoveRightExtraFSFAdvBionicPowerArm</defName>
+    <label>remove extra advanced power arm (right)</label>
+    <description>Remove extra Advanced Power Arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicPowerArm</ThingDef>
+      <HediffDef>RightExtraFSFAdvBionicPowerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Advanced Power Arm (right).</jobString>
+    <removesHediff>RightExtraFSFAdvBionicPowerArm</removesHediff>
+  </RecipeDef>
+  <!--Advanced Bionics Expansion - Advanced Bionic Breaching Arm-->
+ 
+  <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>LeftExtraFSFAdvBionicBreachArm</defName>
+    <label>extra advanced breaching arm (left)</label>
+    <labelNoun>an extra advanced breaching arm (left)</labelNoun>
+    <description>An additional advanced bionic breaching arm, attached to the torso.</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicBreachArm</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>FSFAdvBionicBreachArm</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <label>unwieldy</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.2</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.25</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statFactors>
+          <MeleeCooldownFactor>1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.2</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+          <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.37</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Demolish</li>
+            </capacities>
+            <power>32</power>
+            <armorPenetration>0.25</armorPenetration>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <tags>
+      <li>ExtraLeftArm</li>
+    </tags>
+  </HediffDef>
+ 
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>InstallLeftExtraFSFAdvBionicBreachArm</defName>
+    <label>install extra advanced breaching arm (left)</label>
+    <description>Install an extra Advanced Breaching Arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicBreachArm</ThingDef>
+      <HediffDef>LeftExtraFSFAdvBionicBreachArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra Advanced Breaching Arm (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>FSFAdvBionicBreachArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>FSFAdvBionicBreachArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraFSFAdvBionicBreachArm</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>ExtraLeftArm</li>
+    </incompatibleWithHediffTags>
+    <researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+ 
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>RemoveLeftExtraFSFAdvBionicBreachArm</defName>
+    <label>remove extra advanced breaching arm (left)</label>
+    <description>Remove extra Advanced Breaching Arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicBreachArm</ThingDef>
+      <HediffDef>LeftExtraFSFAdvBionicBreachArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Advanced Breaching Arm (left).</jobString>
+    <removesHediff>LeftExtraFSFAdvBionicBreachArm</removesHediff>
+  </RecipeDef>
+ 
+  <!--Right-->
+ 
+  <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>RightExtraFSFAdvBionicBreachArm</defName>
+    <label>extra advanced breaching arm (right)</label>
+    <labelNoun>an extra advanced breaching arm (right)</labelNoun>
+    <description>An additional advanced bionic breaching arm, attached to the torso.</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicBreachArm</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>FSFAdvBionicBreachArm</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <label>unwieldy</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.2</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.25</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statFactors>
+          <MeleeCooldownFactor>1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.2</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+          <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.37</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Demolish</li>
+            </capacities>
+            <power>32</power>
+            <armorPenetration>0.25</armorPenetration>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <tags>
+      <li>ExtraRightArm</li>
+    </tags>
+  </HediffDef>
+ 
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>InstallRightExtraFSFAdvBionicBreachArm</defName>
+    <label>install extra advanced breaching arm (right)</label>
+    <description>Install an extra Advanced Breaching Arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicBreachArm</ThingDef>
+      <HediffDef>RightExtraFSFAdvBionicBreachArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra Advanced Breaching Arm (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>FSFAdvBionicBreachArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>FSFAdvBionicBreachArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraFSFAdvBionicBreachArm</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>ExtraRightArm</li>
+    </incompatibleWithHediffTags>
+    <researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+ 
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>RemoveRightExtraFSFAdvBionicBreachArm</defName>
+    <label>remove extra advanced breaching arm (right)</label>
+    <description>Remove extra Advanced Breaching Arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicBreachArm</ThingDef>
+      <HediffDef>RightExtraFSFAdvBionicBreachArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Advanced Breaching Arm (right).</jobString>
+    <removesHediff>RightExtraFSFAdvBionicBreachArm</removesHediff>
+  </RecipeDef>
+  <!--Advanced Bionics Expansion - Advanced Bionic Shocker Arm-->
+ 
+  <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>LeftExtraFSFAdvBionicTaserArm</defName>
+    <label>extra advanced shocker arm (left)</label>
+    <labelNoun>an extra advanced shocker arm (left)</labelNoun>
+    <description>An additional advanced bionic shocker arm, attached to the torso.</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicTaserArm</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>FSFAdvBionicTaserArm</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <label>unwieldy</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.2</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.25</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statFactors>
+          <MeleeCooldownFactor>1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.2</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+          <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.37</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <abilities>
+      <li>FSFAdvBionicTaser</li>
+    </abilities>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>16</power>
+            <armorPenetration>0.75</armorPenetration>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+            <extraMeleeDamages>
+              <li>
+                <amount>50</amount>
+                <def>EMP</def>
+              </li>
+            </extraMeleeDamages>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <tags>
+      <li>ExtraLeftArm</li>
+    </tags>
+  </HediffDef>
+ 
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>InstallLeftExtraFSFAdvBionicTaserArm</defName>
+    <label>install extra advanced shocker arm (left)</label>
+    <description>Install an extra Advanced Shocker Arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicTaserArm</ThingDef>
+      <HediffDef>LeftExtraFSFAdvBionicTaserArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra Advanced Shocker Arm (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>FSFAdvBionicTaserArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>FSFAdvBionicTaserArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraFSFAdvBionicTaserArm</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>ExtraLeftArm</li>
+    </incompatibleWithHediffTags>
+    <researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+ 
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>RemoveLeftExtraFSFAdvBionicTaserArm</defName>
+    <label>remove extra advanced shocker arm (left)</label>
+    <description>Remove extra Advanced Shocker Arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicTaserArm</ThingDef>
+      <HediffDef>LeftExtraFSFAdvBionicTaserArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Advanced Shocker Arm (left).</jobString>
+    <removesHediff>LeftExtraFSFAdvBionicTaserArm</removesHediff>
+  </RecipeDef>
+ 
+  <!--Right-->
+ 
+  <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>RightExtraFSFAdvBionicTaserArm</defName>
+    <label>extra advanced shocker arm (right)</label>
+    <labelNoun>an extra advanced shocker arm (right)</labelNoun>
+    <description>An additional advanced bionic shocker arm, attached to the torso.</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicTaserArm</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>FSFAdvBionicTaserArm</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <label>unwieldy</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.2</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.25</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statFactors>
+          <MeleeCooldownFactor>1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.2</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+          <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.37</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <abilities>
+      <li>FSFAdvBionicTaser</li>
+    </abilities>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>16</power>
+            <armorPenetration>0.75</armorPenetration>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+            <extraMeleeDamages>
+              <li>
+                <amount>50</amount>
+                <def>EMP</def>
+              </li>
+            </extraMeleeDamages>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <tags>
+      <li>ExtraRightArm</li>
+    </tags>
+  </HediffDef>
+ 
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>InstallRightExtraFSFAdvBionicTaserArm</defName>
+    <label>install extra advanced shocker arm (right)</label>
+    <description>Install an extra Advanced Shocker Arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicTaserArm</ThingDef>
+      <HediffDef>RightExtraFSFAdvBionicTaserArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra Advanced Shocker Arm (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>FSFAdvBionicTaserArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>FSFAdvBionicTaserArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraFSFAdvBionicTaserArm</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>ExtraRightArm</li>
+    </incompatibleWithHediffTags>
+    <researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+ 
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>RemoveRightExtraFSFAdvBionicTaserArm</defName>
+    <label>remove extra advanced shocker arm (right)</label>
+    <description>Remove extra Advanced Shocker Arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicTaserArm</ThingDef>
+      <HediffDef>RightExtraFSFAdvBionicTaserArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Advanced Shocker Arm (right).</jobString>
+    <removesHediff>RightExtraFSFAdvBionicTaserArm</removesHediff>
+  </RecipeDef>
+  <!--Advanced Bionics Expansion - Advanced Bionic Construction Arm-->
+ 
+  <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>LeftExtraFSFAdvBionicConstructionArm</defName>
+    <label>extra advanced construction arm (left)</label>
+    <labelNoun>an extra advanced construction arm (left)</labelNoun>
+    <description>An additional advanced bionic construction arm, attached to the torso.</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicConstructionArm</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>FSFAdvBionicConstructionArm</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <label>unwieldy</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.2</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <ConstructionSpeed>-0.2</ConstructionSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.25</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <ConstructionSpeed>0.2</ConstructionSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statFactors>
+          <MeleeCooldownFactor>1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <ConstructionSpeed>0.6</ConstructionSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.2</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+          <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <ConstructionSpeed>1.2</ConstructionSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.37</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>16</power>
+            <armorPenetration>0.5</armorPenetration>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+            <alwaysTreatAsWeapon>false</alwaysTreatAsWeapon>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <tags>
+      <li>ExtraLeftArm</li>
+    </tags>
+  </HediffDef>
+ 
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>InstallLeftExtraFSFAdvBionicConstructionArm</defName>
+    <label>install extra advanced construction arm (left)</label>
+    <description>Install an extra Advanced Construction Arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicConstructionArm</ThingDef>
+      <HediffDef>LeftExtraFSFAdvBionicConstructionArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra Advanced Construction Arm (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>FSFAdvBionicConstructionArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>FSFAdvBionicConstructionArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraFSFAdvBionicConstructionArm</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>ExtraLeftArm</li>
+    </incompatibleWithHediffTags>
+    <researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+ 
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>RemoveLeftExtraFSFAdvBionicConstructionArm</defName>
+    <label>remove extra advanced construction arm (left)</label>
+    <description>Remove extra Advanced Construction Arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicConstructionArm</ThingDef>
+      <HediffDef>LeftExtraFSFAdvBionicConstructionArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Advanced Construction Arm (left).</jobString>
+    <removesHediff>LeftExtraFSFAdvBionicConstructionArm</removesHediff>
+  </RecipeDef>
+ 
+  <!--Right-->
+ 
+  <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>RightExtraFSFAdvBionicConstructionArm</defName>
+    <label>extra advanced construction arm (right)</label>
+    <labelNoun>an extra advanced construction arm (right)</labelNoun>
+    <description>An additional advanced bionic construction arm, attached to the torso.</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicConstructionArm</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>FSFAdvBionicConstructionArm</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <label>unwieldy</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.2</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <ConstructionSpeed>-0.2</ConstructionSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.25</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <ConstructionSpeed>0.2</ConstructionSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statFactors>
+          <MeleeCooldownFactor>1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <ConstructionSpeed>0.6</ConstructionSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.2</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+          <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <ConstructionSpeed>1.2</ConstructionSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.37</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>16</power>
+            <armorPenetration>0.5</armorPenetration>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+            <alwaysTreatAsWeapon>false</alwaysTreatAsWeapon>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <tags>
+      <li>ExtraRightArm</li>
+    </tags>
+  </HediffDef>
+ 
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>InstallRightExtraFSFAdvBionicConstructionArm</defName>
+    <label>install extra advanced construction arm (right)</label>
+    <description>Install an extra Advanced Construction Arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicConstructionArm</ThingDef>
+      <HediffDef>RightExtraFSFAdvBionicConstructionArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra Advanced Construction Arm (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>FSFAdvBionicConstructionArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>FSFAdvBionicConstructionArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraFSFAdvBionicConstructionArm</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>ExtraRightArm</li>
+    </incompatibleWithHediffTags>
+    <researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+ 
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>RemoveRightExtraFSFAdvBionicConstructionArm</defName>
+    <label>remove extra advanced construction arm (right)</label>
+    <description>Remove extra Advanced Construction Arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicConstructionArm</ThingDef>
+      <HediffDef>RightExtraFSFAdvBionicConstructionArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Advanced Construction Arm (right).</jobString>
+    <removesHediff>RightExtraFSFAdvBionicConstructionArm</removesHediff>
+  </RecipeDef>
+  <!--Advanced Bionics Expansion - Advanced Bionic Drill Arm-->
+ 
+  <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion,ludeon.rimworld.royalty">
+    <defName>LeftExtraFSFAdvBionicDrillArm</defName>
+    <label>extra advanced drill arm (left)</label>
+    <labelNoun>an extra advanced drill arm (left)</labelNoun>
+    <description>An additional advanced bionic drill arm, attached to the torso.</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicDrillArm</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>FSFAdvBionicDrillArm</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <label>unwieldy</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.2</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <MiningSpeed>-0.2</MiningSpeed>
+          <DeepDrillingSpeed>-0.1</DeepDrillingSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.25</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <MiningSpeed>-0.1</MiningSpeed>
+          <DeepDrillingSpeed>-0.05</DeepDrillingSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statFactors>
+          <MeleeCooldownFactor>1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <MiningSpeed>0.6</MiningSpeed>
+          <DeepDrillingSpeed>0.25</DeepDrillingSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.2</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+          <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <MiningSpeed>1.2</MiningSpeed>
+          <DeepDrillingSpeed>0.5</DeepDrillingSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.37</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>drill</label>
+            <capacities>
+              <li>Stab</li>
+            </capacities>
+            <power>20</power>
+            <armorPenetration>0.75</armorPenetration>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_DrillArm</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_DrillArm</soundMeleeMiss>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <tags>
+      <li>ExtraLeftArm</li>
+    </tags>
+  </HediffDef>
+ 
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion,ludeon.rimworld.royalty">
+    <defName>InstallLeftExtraFSFAdvBionicDrillArm</defName>
+    <label>install extra advanced drill arm (left)</label>
+    <description>Install an extra Advanced Drill Arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicDrillArm</ThingDef>
+      <HediffDef>LeftExtraFSFAdvBionicDrillArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra Advanced Drill Arm (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>FSFAdvBionicDrillArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>FSFAdvBionicDrillArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraFSFAdvBionicDrillArm</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>ExtraLeftArm</li>
+    </incompatibleWithHediffTags>
+    <researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+ 
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion,ludeon.rimworld.royalty">
+    <defName>RemoveLeftExtraFSFAdvBionicDrillArm</defName>
+    <label>remove extra advanced drill arm (left)</label>
+    <description>Remove extra Advanced Drill Arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicDrillArm</ThingDef>
+      <HediffDef>LeftExtraFSFAdvBionicDrillArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Advanced Drill Arm (left).</jobString>
+    <removesHediff>LeftExtraFSFAdvBionicDrillArm</removesHediff>
+  </RecipeDef>
+ 
+  <!--Right-->
+ 
+  <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion,ludeon.rimworld.royalty">
+    <defName>RightExtraFSFAdvBionicDrillArm</defName>
+    <label>extra advanced drill arm (right)</label>
+    <labelNoun>an extra advanced drill arm (right)</labelNoun>
+    <description>An additional advanced bionic drill arm, attached to the torso.</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicDrillArm</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>FSFAdvBionicDrillArm</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <label>unwieldy</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.2</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <MiningSpeed>-0.2</MiningSpeed>
+          <DeepDrillingSpeed>-0.1</DeepDrillingSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.25</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <MiningSpeed>-0.1</MiningSpeed>
+          <DeepDrillingSpeed>-0.05</DeepDrillingSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statFactors>
+          <MeleeCooldownFactor>1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <MiningSpeed>0.6</MiningSpeed>
+          <DeepDrillingSpeed>0.25</DeepDrillingSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.2</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+          <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <MiningSpeed>1.2</MiningSpeed>
+          <DeepDrillingSpeed>0.5</DeepDrillingSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.37</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>drill</label>
+            <capacities>
+              <li>Stab</li>
+            </capacities>
+            <power>20</power>
+            <armorPenetration>0.75</armorPenetration>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_DrillArm</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_DrillArm</soundMeleeMiss>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <tags>
+      <li>ExtraRightArm</li>
+    </tags>
+  </HediffDef>
+ 
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion,ludeon.rimworld.royalty">
+    <defName>InstallRightExtraFSFAdvBionicDrillArm</defName>
+    <label>install extra advanced drill arm (right)</label>
+    <description>Install an extra Advanced Drill Arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicDrillArm</ThingDef>
+      <HediffDef>RightExtraFSFAdvBionicDrillArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra Advanced Drill Arm (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>FSFAdvBionicDrillArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>FSFAdvBionicDrillArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraFSFAdvBionicDrillArm</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>ExtraRightArm</li>
+    </incompatibleWithHediffTags>
+    <researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+ 
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion,ludeon.rimworld.royalty">
+    <defName>RemoveRightExtraFSFAdvBionicDrillArm</defName>
+    <label>remove extra advanced drill arm (right)</label>
+    <description>Remove extra Advanced Drill Arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicDrillArm</ThingDef>
+      <HediffDef>RightExtraFSFAdvBionicDrillArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Advanced Drill Arm (right).</jobString>
+    <removesHediff>RightExtraFSFAdvBionicDrillArm</removesHediff>
+  </RecipeDef>
+  <!--Advanced Bionics Expansion - Advanced Bionic Field Arm-->
+ 
+  <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion,ludeon.rimworld.royalty">
+    <defName>LeftExtraFSFAdvBionicFieldArm</defName>
+    <label>extra advanced field arm (left)</label>
+    <labelNoun>an extra advanced field arm (left)</labelNoun>
+    <description>An additional advanced bionic field arm, attached to the torso.</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicFieldArm</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>FSFAdvBionicFieldArm</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <label>unwieldy</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.2</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <PlantWorkSpeed>-0.2</PlantWorkSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.25</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <PlantWorkSpeed>-0.1</PlantWorkSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statFactors>
+          <MeleeCooldownFactor>1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <PlantWorkSpeed>0.6</PlantWorkSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.2</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+          <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <PlantWorkSpeed>1.2</PlantWorkSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.37</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>16</power>
+            <armorPenetration>0.5</armorPenetration>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_FieldHand</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_FieldHand</soundMeleeMiss>
+            <alwaysTreatAsWeapon>false</alwaysTreatAsWeapon>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <tags>
+      <li>ExtraLeftArm</li>
+    </tags>
+  </HediffDef>
+ 
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion,ludeon.rimworld.royalty">
+    <defName>InstallLeftExtraFSFAdvBionicFieldArm</defName>
+    <label>install extra advanced field arm (left)</label>
+    <description>Install an extra Advanced Field Arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicFieldArm</ThingDef>
+      <HediffDef>LeftExtraFSFAdvBionicFieldArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra Advanced Field Arm (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>FSFAdvBionicFieldArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>FSFAdvBionicFieldArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraFSFAdvBionicFieldArm</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>ExtraLeftArm</li>
+    </incompatibleWithHediffTags>
+    <researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+ 
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion,ludeon.rimworld.royalty">
+    <defName>RemoveLeftExtraFSFAdvBionicFieldArm</defName>
+    <label>remove extra advanced field arm (left)</label>
+    <description>Remove extra Advanced Field Arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicFieldArm</ThingDef>
+      <HediffDef>LeftExtraFSFAdvBionicFieldArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Advanced Field Arm (left).</jobString>
+    <removesHediff>LeftExtraFSFAdvBionicFieldArm</removesHediff>
+  </RecipeDef>
+ 
+  <!--Right-->
+ 
+  <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion,ludeon.rimworld.royalty">
+    <defName>RightExtraFSFAdvBionicFieldArm</defName>
+    <label>extra advanced field arm (right)</label>
+    <labelNoun>an extra advanced field arm (right)</labelNoun>
+    <description>An additional advanced bionic field arm, attached to the torso.</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicFieldArm</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>FSFAdvBionicFieldArm</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <label>unwieldy</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.2</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <PlantWorkSpeed>-0.2</PlantWorkSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.25</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <PlantWorkSpeed>-0.1</PlantWorkSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statFactors>
+          <MeleeCooldownFactor>1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <PlantWorkSpeed>0.6</PlantWorkSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.2</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+          <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <PlantWorkSpeed>1.2</PlantWorkSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.37</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>16</power>
+            <armorPenetration>0.5</armorPenetration>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_FieldHand</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_FieldHand</soundMeleeMiss>
+            <alwaysTreatAsWeapon>false</alwaysTreatAsWeapon>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <tags>
+      <li>ExtraRightArm</li>
+    </tags>
+  </HediffDef>
+ 
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion,ludeon.rimworld.royalty">
+    <defName>InstallRightExtraFSFAdvBionicFieldArm</defName>
+    <label>install extra advanced field arm (right)</label>
+    <description>Install an extra Advanced Field Arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicFieldArm</ThingDef>
+      <HediffDef>RightExtraFSFAdvBionicFieldArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra Advanced Field Arm (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>FSFAdvBionicFieldArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>FSFAdvBionicFieldArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraFSFAdvBionicFieldArm</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>ExtraRightArm</li>
+    </incompatibleWithHediffTags>
+    <researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+ 
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion,ludeon.rimworld.royalty">
+    <defName>RemoveRightExtraFSFAdvBionicFieldArm</defName>
+    <label>remove extra advanced field arm (right)</label>
+    <description>Remove extra Advanced Field Arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicFieldArm</ThingDef>
+      <HediffDef>RightExtraFSFAdvBionicFieldArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Advanced Field Arm (right).</jobString>
+    <removesHediff>RightExtraFSFAdvBionicFieldArm</removesHediff>
+  </RecipeDef>
+  <!--Advanced Bionics Expansion - Advanced Bionic Medic Arm-->
+ 
+  <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>LeftExtraFSFAdvBionicMedicArm</defName>
+    <label>extra advanced medic arm (left)</label>
+    <labelNoun>an extra advanced medic arm (left)</labelNoun>
+    <description>An additional advanced bionic medic arm, attached to the torso.</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicMedicArm</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>FSFAdvBionicMedicArm</spawnThingOnRemoved>
+    <abilities>
+      <li>FSFAdvBionicMedic</li>
+    </abilities>
+    <stages>
+      <li>
+        <label>unwieldy</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.2</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <MedicalOperationSpeed>-0.1</MedicalOperationSpeed>
+          <MedicalTendSpeed>-0.1</MedicalTendSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.25</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <MedicalOperationSpeed>0.1</MedicalOperationSpeed>
+          <MedicalTendSpeed>0.1</MedicalTendSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statFactors>
+          <MeleeCooldownFactor>1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <MedicalOperationSpeed>0.3</MedicalOperationSpeed>
+          <MedicalTendSpeed>0.3</MedicalTendSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.2</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+          <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <MedicalOperationSpeed>0.6</MedicalOperationSpeed>
+          <MedicalTendSpeed>0.6</MedicalTendSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.37</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>16</power>
+            <armorPenetration>0.5</armorPenetration>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeHit_BionicPunch</soundMeleeMiss>
+            <alwaysTreatAsWeapon>false</alwaysTreatAsWeapon>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <tags>
+      <li>ExtraLeftArm</li>
+    </tags>
+  </HediffDef>
+ 
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>InstallLeftExtraFSFAdvBionicMedicArm</defName>
+    <label>install extra advanced medic arm (left)</label>
+    <description>Install an extra Advanced Medic Arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicMedicArm</ThingDef>
+      <HediffDef>LeftExtraFSFAdvBionicMedicArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra Advanced Medic Arm (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>FSFAdvBionicMedicArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>FSFAdvBionicMedicArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraFSFAdvBionicMedicArm</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>ExtraLeftArm</li>
+    </incompatibleWithHediffTags>
+    <researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+ 
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>RemoveLeftExtraFSFAdvBionicMedicArm</defName>
+    <label>remove extra advanced medic arm (left)</label>
+    <description>Remove extra Advanced Medic Arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicMedicArm</ThingDef>
+      <HediffDef>LeftExtraFSFAdvBionicMedicArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Advanced Medic Arm (left).</jobString>
+    <removesHediff>LeftExtraFSFAdvBionicMedicArm</removesHediff>
+  </RecipeDef>
+ 
+  <!--Right-->
+ 
+  <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>RightExtraFSFAdvBionicMedicArm</defName>
+    <label>extra advanced medic arm (right)</label>
+    <labelNoun>an extra advanced medic arm (right)</labelNoun>
+    <description>An additional advanced bionic medic arm, attached to the torso.</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicMedicArm</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>FSFAdvBionicMedicArm</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <label>unwieldy</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.2</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <MedicalOperationSpeed>-0.1</MedicalOperationSpeed>
+          <MedicalTendSpeed>-0.1</MedicalTendSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.25</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+          <MeleeCooldownFactor>1.1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <MedicalOperationSpeed>0.1</MedicalOperationSpeed>
+          <MedicalTendSpeed>0.1</MedicalTendSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statFactors>
+          <MeleeCooldownFactor>1</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <MedicalOperationSpeed>0.3</MedicalOperationSpeed>
+          <MedicalTendSpeed>0.3</MedicalTendSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.2</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+          <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <MedicalOperationSpeed>0.6</MedicalOperationSpeed>
+          <MedicalTendSpeed>0.6</MedicalTendSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.37</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>16</power>
+            <armorPenetration>0.5</armorPenetration>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeHit_BionicPunch</soundMeleeMiss>
+            <alwaysTreatAsWeapon>false</alwaysTreatAsWeapon>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <tags>
+      <li>ExtraRightArm</li>
+    </tags>
+  </HediffDef>
+ 
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>InstallRightExtraFSFAdvBionicMedicArm</defName>
+    <label>install extra advanced medic arm (right)</label>
+    <description>Install an extra Advanced Medic Arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicMedicArm</ThingDef>
+      <HediffDef>RightExtraFSFAdvBionicMedicArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra Advanced Medic Arm (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>FSFAdvBionicMedicArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>FSFAdvBionicMedicArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraFSFAdvBionicMedicArm</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>ExtraRightArm</li>
+    </incompatibleWithHediffTags>
+    <researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+ 
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>RemoveRightExtraFSFAdvBionicMedicArm</defName>
+    <label>remove extra advanced medic arm (right)</label>
+    <description>Remove extra Advanced Medic Arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFAdvBionicMedicArm</ThingDef>
+      <HediffDef>RightExtraFSFAdvBionicMedicArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Advanced Medic Arm (right).</jobString>
+    <removesHediff>RightExtraFSFAdvBionicMedicArm</removesHediff>
+  </RecipeDef>
+  <!--Advanced Bionics Expansion - Archotech Medic Arm-->
+ 
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>LeftExtraFSFArchotechMedicArm</defName>
+    <label>extra archotech medic arm (left)</label>
+    <labelNoun>an extra archotech medic arm (left)</labelNoun>
+    <description>An additional archotech medic arm, attached to the torso.</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFArchotechMedicArm</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>FSFArchotechMedicArm</spawnThingOnRemoved>
+    <abilities>
+      <li>FSFArchotechMedic</li>
+      <li>FSFArchotechHealSerum</li>
+    </abilities>
+    <stages>
+      <li>
+        <statFactors>
+          <MeleeCooldownFactor>0.8</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <MedicalOperationSpeed>0.8</MedicalOperationSpeed>
+          <MedicalTendSpeed>0.8</MedicalTendSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.5</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>24</power>
+            <armorPenetration>1.0</armorPenetration>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeHit_BionicPunch</soundMeleeMiss>
+            <alwaysTreatAsWeapon>false</alwaysTreatAsWeapon>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <tags>
+      <li>ExtraLeftArm</li>
+    </tags>
+  </HediffDef>
+ 
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>InstallLeftExtraFSFArchotechMedicArm</defName>
+    <label>install extra archotech medic arm (left)</label>
+    <description>Install an extra Archotech Medic Arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFArchotechMedicArm</ThingDef>
+      <HediffDef>LeftExtraFSFArchotechMedicArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra Archotech Medic Arm (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>FSFArchotechMedicArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>FSFArchotechMedicArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraFSFArchotechMedicArm</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>ExtraLeftArm</li>
+    </incompatibleWithHediffTags>
+    <researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+ 
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>RemoveLeftExtraFSFArchotechMedicArm</defName>
+    <label>remove extra archotech medic arm (left)</label>
+    <description>Remove extra Archotech Medic Arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFArchotechMedicArm</ThingDef>
+      <HediffDef>LeftExtraFSFArchotechMedicArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Archotech Medic Arm (left).</jobString>
+    <removesHediff>LeftExtraFSFArchotechMedicArm</removesHediff>
+  </RecipeDef>
+ 
+  <!--Right-->
+ 
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>RightExtraFSFArchotechMedicArm</defName>
+    <label>extra archotech medic arm (right)</label>
+    <labelNoun>an extra archotech medic arm (right)</labelNoun>
+    <description>An additional archotech medic arm, attached to the torso.</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFArchotechMedicArm</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>FSFArchotechMedicArm</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <statFactors>
+          <MeleeCooldownFactor>0.8</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.5</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>24</power>
+            <armorPenetration>1.0</armorPenetration>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeHit_BionicPunch</soundMeleeMiss>
+            <alwaysTreatAsWeapon>false</alwaysTreatAsWeapon>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <tags>
+      <li>ExtraRightArm</li>
+    </tags>
+  </HediffDef>
+ 
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>InstallRightExtraFSFArchotechMedicArm</defName>
+    <label>install extra archotech medic arm (right)</label>
+    <description>Install an extra Archotech Medic Arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFArchotechMedicArm</ThingDef>
+      <HediffDef>RightExtraFSFArchotechMedicArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra Archotech Medic Arm (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>FSFArchotechMedicArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>FSFArchotechMedicArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraFSFArchotechMedicArm</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>ExtraRightArm</li>
+    </incompatibleWithHediffTags>
+    <researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+ 
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>RemoveRightExtraFSFArchotechMedicArm</defName>
+    <label>remove extra archotech medic arm (right)</label>
+    <description>Remove extra Archotech Medic Arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFArchotechMedicArm</ThingDef>
+      <HediffDef>RightExtraFSFArchotechMedicArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Archotech Medic Arm (right).</jobString>
+    <removesHediff>RightExtraFSFArchotechMedicArm</removesHediff>
+  </RecipeDef>  <!--Advanced Bionics Expansion - Archotech Power Arm-->
+ 
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>LeftExtraFSFArchotechPowerArm</defName>
+    <label>extra archotech power arm (left)</label>
+    <labelNoun>an extra archotech power arm (left)</labelNoun>
+    <description>An additional archotech power arm, attached to the torso.</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFArchotechPowerArm</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>FSFArchotechPowerArm</spawnThingOnRemoved>
+ 
+    <stages>
+      <li>
+        <statFactors>
+          <MeleeCooldownFactor>0.8</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.5</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>48</power>
+            <armorPenetration>1.5</armorPenetration>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeHit_BionicPunch</soundMeleeMiss>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+          </li>
+          <li>
+            <label>edge</label>
+            <capacities>
+              <li>Cut</li>
+            </capacities>
+            <power>48</power>
+            <armorPenetration>2.0</armorPenetration>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeHit_BionicPunch</soundMeleeMiss>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+          </li>
+          <li>
+            <label>point</label>
+            <capacities>
+              <li>Stab</li>
+            </capacities>
+            <power>48</power>
+            <armorPenetration>2.0</armorPenetration>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeHit_BionicPunch</soundMeleeMiss>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <tags>
+      <li>ExtraLeftArm</li>
+    </tags>
+  </HediffDef>
+ 
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>InstallLeftExtraFSFArchotechPowerArm</defName>
+    <label>install extra archotech power arm (left)</label>
+    <description>Install an extra Archotech Power Arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFArchotechPowerArm</ThingDef>
+      <HediffDef>LeftExtraFSFArchotechPowerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra Archotech Power Arm (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>FSFArchotechPowerArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>FSFArchotechPowerArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraFSFArchotechPowerArm</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>ExtraLeftArm</li>
+    </incompatibleWithHediffTags>
+    <researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+ 
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>RemoveLeftExtraFSFArchotechPowerArm</defName>
+    <label>remove extra archotech power arm (left)</label>
+    <description>Remove extra Archotech Power Arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFArchotechPowerArm</ThingDef>
+      <HediffDef>LeftExtraFSFArchotechPowerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Archotech Power Arm (left).</jobString>
+    <removesHediff>LeftExtraFSFArchotechPowerArm</removesHediff>
+  </RecipeDef>
+ 
+  <!--Right-->
+ 
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>RightExtraFSFArchotechPowerArm</defName>
+    <label>extra archotech power arm (right)</label>
+    <labelNoun>an extra archotech power arm (right)</labelNoun>
+    <description>An additional archotech power arm, attached to the torso.</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFArchotechPowerArm</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>FSFArchotechPowerArm</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <statFactors>
+          <MeleeCooldownFactor>0.8</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets></statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.5</offset>
+          </li>
+        </capMods>
+ 
+ 
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>48</power>
+            <armorPenetration>1.5</armorPenetration>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeHit_BionicPunch</soundMeleeMiss>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+          </li>
+          <li>
+            <label>edge</label>
+            <capacities>
+              <li>Cut</li>
+            </capacities>
+            <power>48</power>
+            <armorPenetration>2.0</armorPenetration>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeHit_BionicPunch</soundMeleeMiss>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+          </li>
+          <li>
+            <label>point</label>
+            <capacities>
+              <li>Stab</li>
+            </capacities>
+            <power>48</power>
+            <armorPenetration>2.0</armorPenetration>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeHit_BionicPunch</soundMeleeMiss>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <tags>
+      <li>ExtraRightArm</li>
+    </tags>
+  </HediffDef>
+ 
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>InstallRightExtraFSFArchotechPowerArm</defName>
+    <label>install extra archotech power arm (right)</label>
+    <description>Install an extra Archotech Power Arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFArchotechPowerArm</ThingDef>
+      <HediffDef>RightExtraFSFArchotechPowerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra Archotech Power Arm (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>FSFArchotechPowerArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>FSFArchotechPowerArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraFSFArchotechPowerArm</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>ExtraRightArm</li>
+    </incompatibleWithHediffTags>
+    <researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+ 
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="FrozenSnowFox.AdvancedBionicsExpansion">
+    <defName>RemoveRightExtraFSFArchotechPowerArm</defName>
+    <label>remove extra archotech power arm (right)</label>
+    <description>Remove extra Archotech Power Arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>FSFArchotechPowerArm</ThingDef>
+      <HediffDef>RightExtraFSFArchotechPowerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Archotech Power Arm (right).</jobString>
+    <removesHediff>RightExtraFSFArchotechPowerArm</removesHediff>
+  </RecipeDef>
+ 
+ 
+</Defs>

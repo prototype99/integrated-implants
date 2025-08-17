@@ -1,0 +1,1882 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--Base Modules-->
+  
+    <HediffDef Name="LTS_BaseModuleHediff" Abstract="true" MayRequire="smartkar.athenaframework">
+		<hediffClass>HediffWithComps</hediffClass>
+		<description>An inserted module</description>
+		<!--<defaultLabelColor>(7,172,255)</defaultLabelColor>
+		<defaultLabelColor>(118,209,255)</defaultLabelColor>-->
+		<defaultLabelColor>(120,164,186)</defaultLabelColor>
+		<!--<stages>
+		  <li>
+			<becomeVisible>true</becomeVisible>
+		  </li>
+		</stages>-->
+		<isBad>false</isBad>
+	</HediffDef>
+	
+	<ThingDef Name="LTS_BaseModuleItem" ParentName="ResourceBase" Abstract="true" MayRequire="smartkar.athenaframework">
+		<techLevel>Spacer</techLevel>
+		<techHediffsTags>
+		  <li>Advanced</li>
+		</techHediffsTags>
+		<graphicData>
+		  <texPath>Things/Item/ModuleCase</texPath>
+		  <graphicClass>Graphic_Single</graphicClass>
+		  <drawSize>0.80</drawSize>
+		  <color>(189,169,118)</color>
+		</graphicData>
+		<statBases>
+		  <MaxHitPoints>50</MaxHitPoints>
+		  <Mass>0.2</Mass>
+		  <WorkToMake>15000</WorkToMake>
+		  <Flammability>0.6</Flammability>
+		  <DeteriorationRate>2.0</DeteriorationRate>
+		</statBases>
+		<recipeMaker>
+		  <researchPrerequisite>LTS_ModularBionics</researchPrerequisite>
+		  
+		  <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		  <workSkill>Crafting</workSkill>
+		  <effectWorking>Smith</effectWorking>
+		  <soundWorking>Recipe_Smith</soundWorking>
+		  <skillRequirements>
+			<Crafting>8</Crafting>
+		  </skillRequirements>
+		  <recipeUsers>
+			<li>FabricationBench</li>
+		  </recipeUsers>
+		  <displayPriority>1001</displayPriority>
+		</recipeMaker>
+		<costList Inherit="False">
+			<ComponentSpacer>4</ComponentSpacer>
+			<Plasteel>10</Plasteel>
+		</costList>
+		<stackLimit>1</stackLimit>
+		<comps>
+			<li Class="CompProperties_Usable">
+				<compClass>AthenaFramework.CompUsable_HediffModule</compClass>
+				<useJob>Athena_InstallModule</useJob>
+			</li>
+		</comps>
+		<tradeTags>
+		  <!--<li>ExoticMisc</li>-->
+		  <li>Bionic</li>
+		</tradeTags>
+		<thingCategories>
+		    <li>LTS_Modules</li>
+		</thingCategories>
+	</ThingDef>
+	
+	<ThingDef Name="LTS_WeaponModuleItem" ParentName="LTS_BaseModuleItem" Abstract="true" MayRequire="smartkar.athenaframework">
+		
+		<recipeMaker>
+		    <researchPrerequisite>LTS_ModularBionicArms</researchPrerequisite>
+		</recipeMaker>
+	</ThingDef>
+	
+	<ThingDef Name="LTS_TechNeedingWeaponModuleItem" ParentName="LTS_BaseModuleItem" Abstract="true" MayRequire="smartkar.athenaframework">
+		
+		<recipeMaker>
+		    <researchPrerequisites Inherit="False"><li>LTS_ModularBionicArms</li></researchPrerequisites>
+		    <researchPrerequisite Inherit="False"></researchPrerequisite>
+		</recipeMaker>
+	</ThingDef>
+	
+	<ThingDef Name="LTS_UltraWeaponModuleItem" ParentName="LTS_BaseModuleItem" Abstract="true" MayRequire="smartkar.athenaframework">
+		
+		<recipeMaker>
+		  <researchPrerequisite>LTS_ModularBionicWeaponryUltra</researchPrerequisite>
+		</recipeMaker>
+	</ThingDef>
+	
+	<ThingDef Name="LTS_EyeModuleItem" ParentName="LTS_BaseModuleItem" Abstract="true" MayRequire="smartkar.athenaframework">
+		
+		<recipeMaker>
+		  <researchPrerequisite>LTS_ModularBionicOptics</researchPrerequisite>
+		</recipeMaker>
+	</ThingDef>
+	
+	<ThingDef Name="LTS_ArmModuleItem" ParentName="LTS_BaseModuleItem" Abstract="true" MayRequire="smartkar.athenaframework">
+		
+		<recipeMaker>
+		  <researchPrerequisite>LTS_ModularBionicArms</researchPrerequisite>
+		</recipeMaker>
+	</ThingDef>
+	
+	<ThingDef Name="LTS_LegModuleItem" ParentName="LTS_BaseModuleItem" Abstract="true" MayRequire="smartkar.athenaframework">
+		
+		<recipeMaker>
+		  <researchPrerequisite>LTS_ModularBionicLegs</researchPrerequisite>
+		</recipeMaker>
+	</ThingDef>
+    
+	<ThingCategoryDef MayRequire="smartkar.athenaframework">
+		<defName>LTS_Modules</defName>
+		<label>modules</label>
+		<parent>BodyParts</parent>
+	</ThingCategoryDef>
+	
+  <!--Basic Modules-->
+  
+    <HediffDef ParentName="LTS_BaseModuleHediff" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleEye_LocalArmour</defName>
+		<label>ballistic lense module</label>
+		<descriptionHyperlinks><ThingDef>LTS_ModuleEye_LocalArmour</ThingDef></descriptionHyperlinks>
+		<comps>
+			<li Class="AthenaFramework.HediffCompProperties_Armored">
+				<metallicBlock>false</metallicBlock>
+				<armorStats>
+					<ArmorRating_Sharp>0.5</ArmorRating_Sharp>
+					<ArmorRating_Blunt>0.2</ArmorRating_Blunt>
+					<ArmorRating_Heat>0.2</ArmorRating_Heat>
+				</armorStats>
+			</li>
+		</comps>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_BaseModuleItem" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleEye_LocalArmour</defName>
+		<label>ballistic lense module</label>
+		<descriptionHyperlinks><HediffDef>LTS_ModuleEye_LocalArmour</HediffDef></descriptionHyperlinks>
+		<description>A bionic module that adds a retractable, sunglass-like ballistic lense to protect the user's eye.\n\nModules can be directly installed into bionic or archotech parts, but can only be ejected by removing the part.</description>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				
+				<installSound>Standard_Reload</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_EyeModuleSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_ModuleEye_LocalArmour</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_ModuleEye_LocalArmour</li>
+				</excludeIDs>
+			</li>
+		</comps>
+		<recipeMaker>
+			<recipeUsers Inherit="false">
+				<li>TableMachining</li>
+			</recipeUsers>
+		</recipeMaker>
+		<graphicData>
+		  <color>(154,124,104)</color>
+		</graphicData>
+		<costList Inherit="False">
+			<ComponentIndustrial>2</ComponentIndustrial>
+			<Plasteel>5</Plasteel>
+		</costList>
+	</ThingDef>
+	
+	
+	<HediffDef ParentName="LTS_BaseModuleHediff" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleArm_LocalArmour</defName>
+		<label>arm plating module</label><descriptionHyperlinks><ThingDef>LTS_ModuleArm_LocalArmour</ThingDef></descriptionHyperlinks>
+		<comps>
+			<li Class="AthenaFramework.HediffCompProperties_Armored">
+				<metallicBlock>true</metallicBlock>
+				<armorStats>
+					<ArmorRating_Sharp>0.5</ArmorRating_Sharp>
+					<ArmorRating_Blunt>0.2</ArmorRating_Blunt>
+					<ArmorRating_Heat>0.2</ArmorRating_Heat>
+				</armorStats>
+			</li>
+		</comps>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_BaseModuleItem" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleArm_LocalArmour</defName>
+		<label>arm plating module</label><descriptionHyperlinks><HediffDef>LTS_ModuleArm_LocalArmour</HediffDef></descriptionHyperlinks>
+		<description>A bionic module that adds additional strategic plating to the user's artificial arm.\n\nModules can be directly installed into bionic or archotech parts, but can only be ejected by removing the part.</description>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				
+				<installSound>Standard_Reload</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_ArmModuleSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_ModuleArm_LocalArmour</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_ModuleArm_LocalArmour</li>
+				</excludeIDs>
+			</li>
+		</comps>
+		<recipeMaker>
+			<recipeUsers Inherit="false">
+				<li>TableMachining</li>
+			</recipeUsers>
+		</recipeMaker>
+		<graphicData>
+		  <color>(154,124,104)</color>
+		</graphicData>
+		<costList Inherit="False">
+			<ComponentIndustrial>2</ComponentIndustrial>
+			<Plasteel>30</Plasteel>
+		</costList>
+	</ThingDef>
+	
+	
+	<HediffDef ParentName="LTS_BaseModuleHediff" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleLeg_LocalArmour</defName>
+		<label>leg plating module</label><descriptionHyperlinks><ThingDef>LTS_ModuleLeg_LocalArmour</ThingDef></descriptionHyperlinks>
+		<comps>
+			<li Class="AthenaFramework.HediffCompProperties_Armored">
+				<metallicBlock>true</metallicBlock>
+				<armorStats>
+					<ArmorRating_Sharp>0.5</ArmorRating_Sharp>
+					<ArmorRating_Blunt>0.2</ArmorRating_Blunt>
+					<ArmorRating_Heat>0.2</ArmorRating_Heat>
+				</armorStats>
+			</li>
+		</comps>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_BaseModuleItem" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleLeg_LocalArmour</defName>
+		<label>leg plating module</label><descriptionHyperlinks><HediffDef>LTS_ModuleLeg_LocalArmour</HediffDef></descriptionHyperlinks>
+		<description>A bionic module that adds additional strategic plating to the user's artificial arm.\n\nModules can be directly installed into bionic or archotech parts, but can only be ejected by removing the part.</description>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				
+				<installSound>Standard_Reload</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_LegModuleSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_ModuleLeg_LocalArmour</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_ModuleLeg_LocalArmour</li>
+				</excludeIDs>
+			</li>
+		</comps>
+		<recipeMaker>
+			<recipeUsers Inherit="false">
+				<li>TableMachining</li>
+			</recipeUsers>
+		</recipeMaker>
+		<graphicData>
+		  <color>(154,124,104)</color>
+		</graphicData>
+		<costList Inherit="False">
+			<ComponentIndustrial>2</ComponentIndustrial>
+			<Plasteel>30</Plasteel>
+		</costList>
+	</ThingDef>
+	
+  <!--Eye Modules-->
+  
+    <HediffDef ParentName="LTS_BaseModuleHediff" MayRequire="smartkar.athenaframework,oskarpotocki.vanillafactionsexpanded.core">
+		<defName>LTS_ModuleEye_Telescopic</defName>
+		<label>telescopic sight module</label>
+		<descriptionHyperlinks><ThingDef>LTS_ModuleEye_Telescopic</ThingDef></descriptionHyperlinks>
+		<stages>
+		  <li>
+			<statFactors>
+				<VEF_VerbRangeFactor>1.2</VEF_VerbRangeFactor>
+			</statFactors>
+			<statOffsets>
+				<ShootingAccuracyFactor_Long>0.25</ShootingAccuracyFactor_Long>
+			</statOffsets>
+		  </li>
+		</stages>
+		<!--<spawnThingOnRemoved>LTS_ModuleEye</spawnThingOnRemoved>-->
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_EyeModuleItem" MayRequire="smartkar.athenaframework,oskarpotocki.vanillafactionsexpanded.core">
+		<defName>LTS_ModuleEye_Telescopic</defName>
+		<label>telescopic sight module</label>
+		<descriptionHyperlinks><HediffDef>LTS_ModuleEye_Telescopic</HediffDef></descriptionHyperlinks>
+		<description>A bionic module that allows the user to zoom their vision, allowing them to aquire more distant targets.\n\nModules can be directly installed into bionic or archotech parts, but can only be ejected by removing the part.</description>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				
+				<installSound>Standard_Reload</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_EyeModuleSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_ModuleEye_Telescopic</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_ModuleEye_Telescopic</li>
+				</excludeIDs>
+			</li>
+		</comps>
+		<costList Inherit="False">
+			<ComponentSpacer>4</ComponentSpacer>
+			<Plasteel>5</Plasteel>
+		</costList>
+	</ThingDef>
+	
+	
+	<HediffDef ParentName="LTS_BaseModuleHediff" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleEye_Targeting</defName>
+		<label>targeting module</label>
+		<descriptionHyperlinks><ThingDef>LTS_ModuleEye_Targeting</ThingDef></descriptionHyperlinks>
+		<stages>
+		  <li>
+			<statFactors>
+				<AimingDelayFactor>0.8</AimingDelayFactor>
+			</statFactors>
+			<statOffsets>
+				<ShootingAccuracyPawn>1</ShootingAccuracyPawn>
+			</statOffsets>
+		  </li>
+		</stages>
+		<!--<spawnThingOnRemoved>LTS_ModuleEye</spawnThingOnRemoved>-->
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_EyeModuleItem" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleEye_Targeting</defName>
+		<label>targeting module</label>
+		<descriptionHyperlinks><HediffDef>LTS_ModuleEye_Targeting</HediffDef></descriptionHyperlinks>
+		<description>A bionic module that uses a targeting computer to stream target data and a firing HUD directly into the optic nerve.\n\nModules can be directly installed into bionic or archotech parts, but can only be ejected by removing the part.</description>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				
+				<installSound>Standard_Reload</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_EyeModuleSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_ModuleEye_Targeting</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_ModuleEye_Targeting</li>
+				</excludeIDs>
+			</li>
+		</comps>
+		<costList Inherit="False">
+			<ComponentSpacer>4</ComponentSpacer>
+			<Plasteel>5</Plasteel>
+		</costList>
+	</ThingDef>
+	
+	
+	<HediffDef ParentName="LTS_BaseModuleHediff" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleEye_NightVision</defName>
+		<label>night vision module</label><descriptionHyperlinks><ThingDef>LTS_ModuleEye_NightVision</ThingDef></descriptionHyperlinks>
+		<stages>
+		  <li>
+			<statOffsets>
+				<LTS_DarkVision>1</LTS_DarkVision>
+			</statOffsets>
+		  </li>
+		</stages>
+		<!--<spawnThingOnRemoved>LTS_ModuleEye</spawnThingOnRemoved>-->
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_EyeModuleItem" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleEye_NightVision</defName>
+		<label>night vision module</label><descriptionHyperlinks><HediffDef>LTS_ModuleEye_NightVision</HediffDef></descriptionHyperlinks>
+		<description>A bionic module that uses digital light intensification and an infrared sensor to provide enhanced low light vision.\n\nModules can be directly installed into bionic or archotech parts, but can only be ejected by removing the part.</description>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				
+				<installSound>Standard_Reload</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_EyeModuleSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_ModuleEye_NightVision</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_ModuleEye_NightVision</li>
+				</excludeIDs>
+			</li>
+		</comps>
+		<costList Inherit="False">
+			<ComponentSpacer>4</ComponentSpacer>
+			<Plasteel>5</Plasteel>
+		</costList>
+	</ThingDef>
+	
+	
+	<HediffDef ParentName="LTS_BaseModuleHediff" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleEye_EyeColour</defName>
+		<label>eye colour module</label><descriptionHyperlinks><ThingDef>LTS_ModuleEye_EyeColour</ThingDef></descriptionHyperlinks>
+		<stages>
+		  <li>
+			<statOffsets>
+			  <SocialImpact>0.05</SocialImpact>
+			  <PawnBeauty>0.5</PawnBeauty>
+			</statOffsets>
+		  </li>
+		</stages>
+		<!--<spawnThingOnRemoved>LTS_ModuleEye</spawnThingOnRemoved>-->
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_EyeModuleItem" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleEye_EyeColour</defName>
+		<label>eye colour module</label><descriptionHyperlinks><HediffDef>LTS_ModuleEye_EyeColour</HediffDef></descriptionHyperlinks>
+		<description>A bionic module that allows the user to control the appearence of their eye at will. At the most basic level, this can simply alter the hue of the iris, though it can also change the colour of the scalera and pupil, form patterns or symbols, or even change depending on the uses's mood.\n\nModules can be directly installed into bionic or archotech parts, but can only be ejected by removing the part.</description>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				
+				<installSound>Standard_Reload</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_EyeModuleSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_ModuleEye_EyeColour</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_ModuleEye_EyeColour</li>
+				</excludeIDs>
+			</li>
+		</comps>
+		<costList Inherit="False">
+			<ComponentSpacer>1</ComponentSpacer>
+		</costList>
+	</ThingDef>
+	
+	
+  <!--Arm Modules-->
+  
+  
+    <HediffDef ParentName="LTS_BaseModuleHediff" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleArm_VibroModule</defName>
+		<label>vibro-module</label><descriptionHyperlinks><ThingDef>LTS_ModuleArm_VibroModule</ThingDef></descriptionHyperlinks>
+		<stages>
+		  <li>
+			<statOffsets>
+				<MeleeArmorPenetration>0.1</MeleeArmorPenetration>
+			</statOffsets>
+		  </li>
+		</stages>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_ArmModuleItem" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleArm_VibroModule</defName>
+		<label>vibro-module</label><descriptionHyperlinks><HediffDef>LTS_ModuleArm_VibroModule</HediffDef></descriptionHyperlinks>
+		<description>A bionic module that allows the user to vibrate their arms and weapons at a frequency that aids in penetrating armour.\n\nModules can be directly installed into bionic or archotech parts, but can only be ejected by removing the part.</description>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				
+				<installSound>Standard_Reload</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_ArmModuleSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_ModuleArm_VibroModule</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_ModuleArm_VibroModule</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	
+	<HediffDef ParentName="LTS_BaseModuleHediff" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleArm_DeathGrip</defName>
+		<label>death grip module</label><descriptionHyperlinks><ThingDef>LTS_ModuleArm_DeathGrip</ThingDef></descriptionHyperlinks>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_ArmModuleItem" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleArm_DeathGrip</defName>
+		<label>death grip module</label><descriptionHyperlinks><HediffDef>LTS_ModuleArm_DeathGrip</HediffDef></descriptionHyperlinks>
+		<description>A bionic module that locks the fingers in place when mobility is no longer detected, helping injured soldiers retain their weaponry.\n\nModules can be directly installed into bionic or archotech parts, but can only be ejected by removing the part.</description>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				
+				<installSound>Standard_Reload</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_ArmModuleSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_ModuleArm_DeathGrip</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_ModuleArm_DeathGrip</li>
+				</excludeIDs>
+			</li>
+		</comps>
+		<costList Inherit="False">
+			<ComponentSpacer>1</ComponentSpacer>
+			<Plasteel>5</Plasteel>
+		</costList>
+	</ThingDef>
+	
+	
+	<HediffDef ParentName="LTS_BaseModuleHediff" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleArm_RecoilSuppression</defName>
+		<label>recoil suppression module</label>
+		<descriptionHyperlinks><ThingDef>LTS_ModuleArm_RecoilSuppression</ThingDef></descriptionHyperlinks>
+		<stages>
+		  <li>
+			<statFactors>
+				<RangedCooldownFactor>0.8</RangedCooldownFactor>
+			</statFactors>
+		  </li>
+		</stages>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_ArmModuleItem" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleArm_RecoilSuppression</defName>
+		<label>recoil suppression module</label><descriptionHyperlinks>
+		<HediffDef>LTS_ModuleArm_RecoilSuppression</HediffDef></descriptionHyperlinks>
+		<description>A bionic module that uses hydraulic stabilisers to reduce the effects of recoil, shortening the user's recovery period after firing.\n\nModules can be directly installed into bionic or archotech parts, but can only be ejected by removing the part.</description>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				
+				<installSound>Standard_Reload</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_ArmModuleSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_ModuleArm_RecoilSuppression</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_ModuleArm_RecoilSuppression</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+  
+  
+  <!--Arm Melee Weapon Modules-->
+	
+	
+	<HediffDef ParentName="LTS_BaseModuleHediff" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleArm_ArmBlade</defName>
+		<label>arm blade module</label><descriptionHyperlinks><ThingDef>LTS_ModuleArm_ArmBlade</ThingDef></descriptionHyperlinks>
+		<comps>
+		  <li Class="HediffCompProperties_VerbGiver">
+			<tools>
+			  <li>
+				<label>arm blade</label>
+				<capacities>
+				  <li>Cut</li>
+				</capacities>
+				<power>18</power>
+				<cooldownTime>2</cooldownTime>
+				<alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+				<soundMeleeHit>MeleeHit_BionicSlash</soundMeleeHit>
+				<soundMeleeMiss>MeleeMiss_BionicSlash</soundMeleeMiss>
+			  </li>
+			</tools>
+		  </li>
+		</comps>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_WeaponModuleItem" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleArm_ArmBlade</defName>
+		<label>arm blade module</label><descriptionHyperlinks><HediffDef>LTS_ModuleArm_ArmBlade</HediffDef></descriptionHyperlinks>
+		<description>A bionic module that allows the user to extend a concealed blade from within their forearm.\n\nModules can be directly installed into bionic or archotech parts, but can only be ejected by removing the part.</description>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				
+				<installSound>Standard_Reload</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_ArmModuleSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_ModuleArm_ArmBlade</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_ModuleArm_ArmBlade</li>
+					<li>LTS_ModuleArm_BionicClaw</li>
+					<li>LTS_ModuleArm_Monowire</li>
+					<li>LTS_ModuleArm_ZeusKnuckles</li>
+					<li>LTS_ModuleArm_PlasmaClaw</li>
+					<li>LTS_ModuleArm_LaserArmBlade</li><li>LTS_ModuleArm_FieldHand</li><li>LTS_ModuleArm_DrillHand</li>
+				</excludeIDs>
+			</li>
+		</comps>
+		<recipeMaker>
+			<recipeUsers Inherit="false">
+				<li>TableMachining</li>
+			</recipeUsers>
+		</recipeMaker>
+		<graphicData>
+		  <color>(154,124,104)</color>
+		</graphicData>
+		<costList Inherit="False">
+			<ComponentIndustrial>2</ComponentIndustrial>
+			<Steel>30</Steel>
+		</costList>
+	</ThingDef>
+	
+	
+	<HediffDef ParentName="LTS_BaseModuleHediff" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleArm_BionicClaw</defName>
+		<label>bionic claw module</label><descriptionHyperlinks><ThingDef>LTS_ModuleArm_BionicClaw</ThingDef></descriptionHyperlinks>
+		<comps>
+		  <li Class="HediffCompProperties_VerbGiver">
+			<tools>
+			  <li>
+				<label>bionic claw</label>
+				<capacities>
+				  <li>Scratch</li>
+				</capacities>
+				<power>22</power>
+				<cooldownTime>2</cooldownTime>
+				<alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+				<soundMeleeHit>Pawn_Melee_PowerClaw_Hit</soundMeleeHit>
+				<soundMeleeMiss>Pawn_Melee_PowerClaw_Miss</soundMeleeMiss>
+			  </li>
+			</tools>
+		  </li>
+		</comps>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_WeaponModuleItem" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleArm_BionicClaw</defName>
+		<label>bionic claw module</label><descriptionHyperlinks><HediffDef>LTS_ModuleArm_BionicClaw</HediffDef></descriptionHyperlinks>
+		<description>A bionic module that allows the user to extend retractable plasteel claws from each of their digits and grants their hand enough grip strength to crush skulls like eggshells.\n\nModules can be directly installed into bionic or archotech parts, but can only be ejected by removing the part.</description>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				
+				<installSound>Standard_Reload</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_ArmModuleSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_ModuleArm_BionicClaw</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_ModuleArm_ArmBlade</li>
+					<li>LTS_ModuleArm_BionicClaw</li>
+					<li>LTS_ModuleArm_Monowire</li>
+					<li>LTS_ModuleArm_ZeusKnuckles</li>
+					<li>LTS_ModuleArm_PlasmaClaw</li>
+					<li>LTS_ModuleArm_LaserArmBlade</li><li>LTS_ModuleArm_FieldHand</li><li>LTS_ModuleArm_DrillHand</li>
+				</excludeIDs>
+			</li>
+		</comps>
+		<recipeMaker>
+		    <researchPrerequisites Inherit="False"><li>LTS_ModularBionicArms</li><li MayRequire="Ludeon.RimWorld.Royalty">SpecializedLimbs</li></researchPrerequisites>
+		    <researchPrerequisite Inherit="False"></researchPrerequisite>
+		</recipeMaker>
+	</ThingDef>
+	
+	
+	<HediffDef ParentName="LTS_BaseModuleHediff" MayRequire="smartkar.athenaframework,Ludeon.RimWorld.Royalty">
+		<defName>LTS_ModuleArm_Monowire</defName>
+		<label>monowire whip module</label><descriptionHyperlinks><ThingDef>LTS_ModuleArm_Monowire</ThingDef></descriptionHyperlinks>
+		<comps>
+		  <li Class="HediffCompProperties_VerbGiver">
+			<tools>
+			  <li>
+				<label>monowire</label>
+				<capacities>
+				  <li>Cut</li>
+				</capacities>
+				<power>18</power>
+				<cooldownTime>1.5</cooldownTime>
+				<alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+				<soundMeleeHit>MeleeHit_MonoSword</soundMeleeHit>
+				<soundMeleeMiss>MeleeMiss_BionicSlash</soundMeleeMiss>
+				<armorPenetration>0.9</armorPenetration>
+			  </li>
+			</tools>
+		  </li>
+		</comps>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_UltraWeaponModuleItem" MayRequire="smartkar.athenaframework,Ludeon.RimWorld.Royalty">
+		<defName>LTS_ModuleArm_Monowire</defName>
+		<label>monowire whip module</label><descriptionHyperlinks><HediffDef>LTS_ModuleArm_Monowire</HediffDef></descriptionHyperlinks>
+		<description>A bionic module that allows the user to extend an impossibly thin and sharp crystal-metallic fillament whip.\n\nModules can be directly installed into bionic or archotech parts, but can only be ejected by removing the part.</description>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				
+				<installSound>Standard_Reload</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_ArmModuleSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_ModuleArm_Monowire</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_ModuleArm_ArmBlade</li>
+					<li>LTS_ModuleArm_BionicClaw</li>
+					<li>LTS_ModuleArm_Monowire</li>
+					<li>LTS_ModuleArm_ZeusKnuckles</li>
+					<li>LTS_ModuleArm_PlasmaClaw</li>
+					<li>LTS_ModuleArm_LaserArmBlade</li><li>LTS_ModuleArm_FieldHand</li><li>LTS_ModuleArm_DrillHand</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	
+	<HediffDef ParentName="LTS_BaseModuleHediff" MayRequire="smartkar.athenaframework,Ludeon.RimWorld.Royalty">
+		<defName>LTS_ModuleArm_ZeusKnuckles</defName>
+		<label>zeusknuckles module</label><descriptionHyperlinks><ThingDef>LTS_ModuleArm_ZeusKnuckles</ThingDef></descriptionHyperlinks>
+		<comps>
+		  <li Class="HediffCompProperties_VerbGiver">
+			<tools>
+			  <li>
+				<label>zeusknuckles</label>
+				<capacities>
+				  <li>Blunt</li>
+				</capacities>
+				<power>24</power>
+				<cooldownTime>2</cooldownTime>
+				<extraMeleeDamages>
+				  <li>
+					<def>EMP</def>
+					<amount>6</amount>
+				  </li>
+				</extraMeleeDamages>
+				<alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+				<soundMeleeHit>MeleeHit_ZeusHammer</soundMeleeHit>
+			  </li>
+			</tools>
+		  </li>
+		</comps>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_UltraWeaponModuleItem" MayRequire="smartkar.athenaframework,Ludeon.RimWorld.Royalty">
+		<defName>LTS_ModuleArm_ZeusKnuckles</defName>
+		<label>zeusknuckles module</label><descriptionHyperlinks><HediffDef>LTS_ModuleArm_ZeusKnuckles</HediffDef></descriptionHyperlinks>
+		<description>A set of hardened bionic knuckles with an embedded EMP capacitor. Upon impact, it blasts the target with an EMP burst in addition to the physical damage.\n\nModules can be directly installed into bionic or archotech parts, but can only be ejected by removing the part.</description>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				
+				<installSound>Standard_Reload</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_ArmModuleSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_ModuleArm_ZeusKnuckles</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_ModuleArm_ArmBlade</li>
+					<li>LTS_ModuleArm_BionicClaw</li>
+					<li>LTS_ModuleArm_Monowire</li>
+					<li>LTS_ModuleArm_ZeusKnuckles</li>
+					<li>LTS_ModuleArm_PlasmaClaw</li>
+					<li>LTS_ModuleArm_LaserArmBlade</li><li>LTS_ModuleArm_FieldHand</li><li>LTS_ModuleArm_DrillHand</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	
+	<HediffDef ParentName="LTS_BaseModuleHediff" MayRequire="smartkar.athenaframework,Ludeon.RimWorld.Royalty">
+		<defName>LTS_ModuleArm_PlasmaClaw</defName>
+		<label>plasma claw module</label><descriptionHyperlinks><ThingDef>LTS_ModuleArm_PlasmaClaw</ThingDef></descriptionHyperlinks>
+		<comps>
+		  <li Class="HediffCompProperties_VerbGiver">
+			<tools>
+			  <li>
+				<label>plasma claw</label>
+				<capacities>
+				  <li>Scratch</li>
+				</capacities>
+				<power>16</power>
+				<cooldownTime>2</cooldownTime>
+				<alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+				<soundMeleeHit>MeleeHit_PlasmaSword</soundMeleeHit>
+				<soundMeleeMiss>Pawn_Melee_PowerClaw_Miss</soundMeleeMiss>
+				<extraMeleeDamages>
+				  <li>
+					<def>Flame</def>
+					<amount>6</amount>
+					<chance>0.5</chance>
+				  </li>
+				</extraMeleeDamages>
+				
+			  </li>
+			</tools>
+		  </li>
+		</comps>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_UltraWeaponModuleItem" MayRequire="smartkar.athenaframework,Ludeon.RimWorld.Royalty">
+		<defName>LTS_ModuleArm_PlasmaClaw</defName>
+		<label>plasma claw module</label><descriptionHyperlinks><HediffDef>LTS_ModuleArm_PlasmaClaw</HediffDef></descriptionHyperlinks>
+		<description>A bionic module that allows the user to extend retractable metal-cored claws from each of their digits. Plasma is wrapped around each of the cores, held in place by an energy field. Targets are both sliced by the metal core, as well as burned or ignited by the plasma sheath.\n\nModules can be directly installed into bionic or archotech parts, but can only be ejected by removing the part.</description>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				
+				<installSound>Standard_Reload</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_ArmModuleSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_ModuleArm_PlasmaClaw</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_ModuleArm_ArmBlade</li>
+					<li>LTS_ModuleArm_BionicClaw</li>
+					<li>LTS_ModuleArm_Monowire</li>
+					<li>LTS_ModuleArm_ZeusKnuckles</li>
+					<li>LTS_ModuleArm_PlasmaClaw</li>
+					<li>LTS_ModuleArm_LaserArmBlade</li><li>LTS_ModuleArm_FieldHand</li><li>LTS_ModuleArm_DrillHand</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	
+	<HediffDef ParentName="LTS_BaseModuleHediff" MayRequire="smartkar.athenaframework,VanillaExpanded.VWEL,Ludeon.RimWorld.Royalty">
+		<defName>LTS_ModuleArm_LaserArmBlade</defName>
+		<label>laser arm blade module</label><descriptionHyperlinks><ThingDef>LTS_ModuleArm_LaserArmBlade</ThingDef></descriptionHyperlinks>
+		<comps>
+		  <li Class="HediffCompProperties_VerbGiver">
+			<tools>
+			  <li>
+				<label>laser arm blade</label>
+				<capacities>
+				  <li>Cut</li>
+				</capacities>
+				<power>31</power>
+				<armorPenetration>1</armorPenetration>
+				<cooldownTime>2.6</cooldownTime>
+				<alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+				<soundMeleeHit>MeleeHit_MonoSword</soundMeleeHit>
+				<soundMeleeMiss>MeleeMiss_BionicSlash</soundMeleeMiss>
+			  </li>
+			</tools>
+		  </li>
+		</comps>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_UltraWeaponModuleItem" MayRequire="smartkar.athenaframework,VanillaExpanded.VWEL,Ludeon.RimWorld.Royalty">
+		<defName>LTS_ModuleArm_LaserArmBlade</defName>
+		<label>laser arm blade module</label><descriptionHyperlinks><HediffDef>LTS_ModuleArm_LaserArmBlade</HediffDef></descriptionHyperlinks>
+		<description>A bionic module that allows the user to extend a laser sword from an emitter within their forearm.\n\nModules can be directly installed into bionic or archotech parts, but can only be ejected by removing the part.</description>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				
+				<installSound>Standard_Reload</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_ArmModuleSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_ModuleArm_LaserArmBlade</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_ModuleArm_ArmBlade</li>
+					<li>LTS_ModuleArm_BionicClaw</li>
+					<li>LTS_ModuleArm_Monowire</li>
+					<li>LTS_ModuleArm_ZeusKnuckles</li>
+					<li>LTS_ModuleArm_PlasmaClaw</li>
+					<li>LTS_ModuleArm_LaserArmBlade</li><li>LTS_ModuleArm_FieldHand</li><li>LTS_ModuleArm_DrillHand</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	<HediffDef ParentName="LTS_BaseModuleHediff" MayRequire="smartkar.athenaframework,Ludeon.RimWorld.Royalty">
+		<defName>LTS_ModuleArm_FieldHand</defName>
+		<label>field hand module</label><descriptionHyperlinks><ThingDef>LTS_ModuleArm_FieldHand</ThingDef></descriptionHyperlinks>
+		<stages>
+		  <li>
+			<statOffsets>
+			  <PlantWorkSpeed>1.60</PlantWorkSpeed>
+			</statOffsets>
+		  </li>
+		</stages>
+		<comps>
+		  <li Class="HediffCompProperties_VerbGiver">
+			<tools>
+			  <li>
+				<label>knuckle</label>
+				<capacities>
+				  <li>Blunt</li>
+				</capacities>
+				<power>9</power>
+				<cooldownTime>2</cooldownTime>
+				<alwaysTreatAsWeapon>false</alwaysTreatAsWeapon>
+				<soundMeleeHit>MeleeHit_FieldHand</soundMeleeHit>
+				<soundMeleeMiss>MeleeMiss_FieldHand</soundMeleeMiss>
+			  </li>
+			</tools>
+		  </li>
+		</comps>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_WeaponModuleItem" MayRequire="smartkar.athenaframework,Ludeon.RimWorld.Royalty">
+		<defName>LTS_ModuleArm_FieldHand</defName>
+		<label>field hand module</label><descriptionHyperlinks><HediffDef>LTS_ModuleArm_FieldHand</HediffDef></descriptionHyperlinks>
+		<description>A bionic module made to speed up the sowing and harvesting tasks of a farmer. Multiple telescoping finger-like protrusions can simultaneously harvest from several points on the same plant, or precisely sow several holes at once. It also has a general-purpose manipulator.\n\nModules can be directly installed into bionic or archotech parts, but can only be ejected by removing the part.</description>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				
+				<installSound>Standard_Reload</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_ArmModuleSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_ModuleArm_FieldHand</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_ModuleArm_ArmBlade</li>
+					<li>LTS_ModuleArm_BionicClaw</li>
+					<li>LTS_ModuleArm_Monowire</li>
+					<li>LTS_ModuleArm_ZeusKnuckles</li>
+					<li>LTS_ModuleArm_PlasmaClaw</li>
+					<li>LTS_ModuleArm_LaserArmBlade</li><li>LTS_ModuleArm_FieldHand</li><li>LTS_ModuleArm_DrillHand</li>
+				</excludeIDs>
+			</li>
+		</comps>
+		<recipeMaker>
+		    <researchPrerequisites Inherit="False"><li>LTS_ModularBionicArms</li><li MayRequire="Ludeon.RimWorld.Royalty">SpecializedLimbs</li></researchPrerequisites>
+		    <researchPrerequisite Inherit="False"></researchPrerequisite>
+		</recipeMaker>
+	</ThingDef>
+	
+	<HediffDef ParentName="LTS_BaseModuleHediff" MayRequire="smartkar.athenaframework,Ludeon.RimWorld.Royalty">
+		<defName>LTS_ModuleArm_DrillHand</defName>
+		<label>drill hand module</label><descriptionHyperlinks><ThingDef>LTS_ModuleArm_DrillHand</ThingDef></descriptionHyperlinks>
+		<stages>
+		  <li>
+			<statOffsets>
+			  <MiningSpeed>1.60</MiningSpeed>
+			  <DeepDrillingSpeed>0.7</DeepDrillingSpeed>
+			</statOffsets>
+		  </li>
+		</stages>
+		<comps>
+		  <li Class="HediffCompProperties_VerbGiver">
+			<tools>
+			  <li>
+				<label>knuckle</label>
+				<capacities>
+				  <li>Blunt</li>
+				</capacities>
+				<power>9</power>
+				<cooldownTime>2</cooldownTime>
+				<alwaysTreatAsWeapon>false</alwaysTreatAsWeapon>
+				<soundMeleeHit>MeleeHit_FieldHand</soundMeleeHit>
+				<soundMeleeMiss>MeleeMiss_FieldHand</soundMeleeMiss>
+			  </li>
+			</tools>
+		  </li>
+		</comps>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_WeaponModuleItem" MayRequire="smartkar.athenaframework,Ludeon.RimWorld.Royalty">
+		<defName>LTS_ModuleArm_DrillHand</defName>
+		<label>drill hand module</label><descriptionHyperlinks><HediffDef>LTS_ModuleArm_DrillHand</HediffDef></descriptionHyperlinks>
+		<description>A bionic module for speeding up mining. It has a built-in snake drill, which allows the miner to rapidly find and exploit weak lines in the rock. It also has a general-purpose manipulator.\n\nModules can be directly installed into bionic or archotech parts, but can only be ejected by removing the part.</description>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				
+				<installSound>Standard_Reload</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_ArmModuleSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_ModuleArm_DrillHand</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_ModuleArm_ArmBlade</li>
+					<li>LTS_ModuleArm_BionicClaw</li>
+					<li>LTS_ModuleArm_Monowire</li>
+					<li>LTS_ModuleArm_ZeusKnuckles</li>
+					<li>LTS_ModuleArm_PlasmaClaw</li>
+					<li>LTS_ModuleArm_LaserArmBlade</li><li>LTS_ModuleArm_FieldHand</li><li>LTS_ModuleArm_DrillHand</li>
+				</excludeIDs>
+			</li>
+		</comps>
+		<recipeMaker>
+		    <researchPrerequisites Inherit="False"><li>LTS_ModularBionicArms</li><li MayRequire="Ludeon.RimWorld.Royalty">SpecializedLimbs</li></researchPrerequisites>
+		    <researchPrerequisite Inherit="False"></researchPrerequisite>
+		</recipeMaker>
+	</ThingDef>
+	
+  <!--Arm Ranged Weapon Modules-->
+	
+	<HediffDef ParentName="LTS_BaseModuleHediff" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleArm_Shotgun</defName>
+		<label>arm shotgun module</label><descriptionHyperlinks><ThingDef>LTS_ModuleArm_Shotgun</ThingDef></descriptionHyperlinks>
+		<abilities>
+		  <li>LTS_ModuleArm_Shotgun</li>
+		</abilities>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_TechNeedingWeaponModuleItem" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleArm_Shotgun</defName>
+		<label>arm shotgun module</label><descriptionHyperlinks><HediffDef>LTS_ModuleArm_Shotgun</HediffDef></descriptionHyperlinks>
+		<description>A bionic module that allows the user to extend a high gauge, double barrel shotgun from their forearm. An internal autoloader slowly but autonomously reloads the weapon.\n\nModules can be directly installed into bionic or archotech parts, but can only be ejected by removing the part.</description>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				
+				<installSound>Standard_Reload</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_ArmModuleSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_ModuleArm_Shotgun</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_ModuleArm_Shotgun</li>
+					<li>LTS_ModuleArm_SMG</li>
+					<li>LTS_ModuleArm_Gauss</li>
+					<li>LTS_ModuleArm_Incinerator</li>
+					<li>LTS_ModuleArm_DartGun</li><li>LTS_ModuleArm_Fletcher</li><li>LTS_ModuleArm_GrapplingHook</li>
+				</excludeIDs>
+			</li>
+		</comps>
+		<recipeMaker>
+		    <researchPrerequisites><li>Gunsmithing</li></researchPrerequisites>
+			<recipeUsers Inherit="false">
+				<li>TableMachining</li>
+			</recipeUsers>
+		</recipeMaker>
+		<graphicData>
+		  <color>(154,124,104)</color>
+		</graphicData>
+		<costList Inherit="False">
+			<ComponentIndustrial>4</ComponentIndustrial>
+			<Steel>40</Steel>
+		</costList>
+	</ThingDef>
+	
+	<AbilityDef MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleArm_Shotgun</defName>
+		<label>arm shotgun</label><descriptionHyperlinks><HediffDef>LTS_ModuleArm_Shotgun</HediffDef></descriptionHyperlinks>
+		<description>Extend and fire an internal weapon.</description>
+		<iconPath>UI/ArmGunShotgun</iconPath>
+		<hostile>true</hostile>
+		<casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+		<verbProperties>
+		  
+		  <verbClass>Verb_CastAbility</verbClass>
+		  <defaultProjectile>LTS_Bullet_ArmShotgun</defaultProjectile>
+		  <range>9.9</range>
+		  <burstShotCount>2</burstShotCount>
+		  <ticksBetweenBurstShots>7</ticksBetweenBurstShots>
+		  <soundCast>Shot_Shotgun</soundCast>
+		  <soundCastTail>GunTail_Heavy</soundCastTail>
+		  <muzzleFlashScale>9</muzzleFlashScale>
+		  <warmupTime>0.5</warmupTime>
+		  <ai_IsWeapon>true</ai_IsWeapon>
+		  <targetParams>
+			<canTargetSelf>False</canTargetSelf>
+			<canTargetPawns>true</canTargetPawns>
+			<canTargetLocations>false</canTargetLocations>
+			<canTargetBuildings>true</canTargetBuildings>
+		  </targetParams>
+		  
+		</verbProperties>
+		<comps>
+		  <li Class="AthenaFramework.CompProperties_AbilityLaunchProjectileBurst">
+			<projectileDef>LTS_Bullet_ArmShotgun</projectileDef>
+			<burstCount>2</burstCount>
+			<ticksBetweenShots>10</ticksBetweenShots>
+			<firingSound>Shot_Shotgun</firingSound>
+		  </li>
+		</comps>
+		<cooldownTicksRange>5000</cooldownTicksRange>
+		<uiOrder>6</uiOrder>
+		<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+		<disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+		<showWhenDrafted>true</showWhenDrafted>
+    </AbilityDef>
+	
+    <ThingDef ParentName="BaseBullet" MayRequire="smartkar.athenaframework">
+		<defName>LTS_Bullet_ArmShotgun</defName>
+		<label>shotgun blast</label>
+		<graphicData>
+		  <texPath>Things/Projectile/Bullet_Shotgun</texPath>
+		  <graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<projectile>
+		  <damageDef>Bullet</damageDef>
+		  <damageAmountBase>27</damageAmountBase>
+		  <stoppingPower>3</stoppingPower>
+		  <armorPenetrationBase>0.14</armorPenetrationBase>
+		  <speed>55</speed>
+		</projectile>
+    </ThingDef>
+	
+	
+	<HediffDef ParentName="LTS_BaseModuleHediff" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleArm_SMG</defName>
+		<label>arm SMG module</label><descriptionHyperlinks><ThingDef>LTS_ModuleArm_SMG</ThingDef></descriptionHyperlinks>
+		<abilities>
+		  <li>LTS_ModuleArm_SMG</li>
+		</abilities>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_TechNeedingWeaponModuleItem" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleArm_SMG</defName>
+		<label>arm SMG module</label><descriptionHyperlinks><HediffDef>LTS_ModuleArm_SMG</HediffDef></descriptionHyperlinks>
+		<description>A bionic module that allows the user to extend a high capacity submachinegun from their forearm. An internal autoloader slowly but autonomously reloads the weapon.\n\nModules can be directly installed into bionic or archotech parts, but can only be ejected by removing the part.</description>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				
+				<installSound>Standard_Reload</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_ArmModuleSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_ModuleArm_SMG</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_ModuleArm_Shotgun</li>
+					<li>LTS_ModuleArm_SMG</li>
+					<li>LTS_ModuleArm_Gauss</li>
+					<li>LTS_ModuleArm_Incinerator</li>
+					<li>LTS_ModuleArm_DartGun</li><li>LTS_ModuleArm_Fletcher</li><li>LTS_ModuleArm_GrapplingHook</li>
+				</excludeIDs>
+			</li>
+		</comps>
+		<recipeMaker>
+		    <researchPrerequisites><li>BlowbackOperation</li></researchPrerequisites>
+			<recipeUsers Inherit="false">
+				<li>TableMachining</li>
+			</recipeUsers>
+		</recipeMaker>
+		<graphicData>
+		  <color>(154,124,104)</color>
+		</graphicData>
+		<costList Inherit="False">
+			<ComponentIndustrial>4</ComponentIndustrial>
+			<Steel>40</Steel>
+		</costList>
+	</ThingDef>
+	
+	<AbilityDef MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleArm_SMG</defName>
+		<label>arm SMG</label><descriptionHyperlinks><HediffDef>LTS_ModuleArm_SMG</HediffDef></descriptionHyperlinks>
+		<description>Extend and fire an internal weapon.</description>
+		<iconPath>UI/ArmGunSMG</iconPath>
+		<hostile>true</hostile>
+		<casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+		<verbProperties>
+		  
+		  <verbClass>Verb_CastAbility</verbClass>
+		  <defaultProjectile>Bullet_MachinePistol</defaultProjectile>
+		  <range>19.9</range>
+		  <burstShotCount>12</burstShotCount>
+		  <ticksBetweenBurstShots>5</ticksBetweenBurstShots>
+		  <soundCast>Shot_MachinePistol</soundCast>
+		  <soundCastTail>GunTail_Light</soundCastTail>
+		  <muzzleFlashScale>9</muzzleFlashScale>
+		  <warmupTime>0.5</warmupTime>
+		  <ai_IsWeapon>true</ai_IsWeapon>
+		  <targetParams>
+			<canTargetSelf>False</canTargetSelf>
+			<canTargetPawns>true</canTargetPawns>
+			<canTargetLocations>false</canTargetLocations>
+			<canTargetBuildings>true</canTargetBuildings>
+		  </targetParams>
+		  
+		</verbProperties>
+		<comps>
+		  <li Class="AthenaFramework.CompProperties_AbilityLaunchProjectileBurst">
+			<projectileDef>Bullet_MachinePistol</projectileDef>
+			<burstCount>12</burstCount>
+			<ticksBetweenShots>5</ticksBetweenShots>
+			<firingSound>Shot_MachinePistol</firingSound>
+		  </li>
+		</comps>
+		<cooldownTicksRange>5000</cooldownTicksRange>
+		<uiOrder>6</uiOrder>
+		<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+		<disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+		<showWhenDrafted>true</showWhenDrafted>
+    </AbilityDef>
+  
+  
+    <HediffDef ParentName="LTS_BaseModuleHediff" MayRequire="smartkar.athenaframework,VanillaExpanded.VWEC">
+		<defName>LTS_ModuleArm_Gauss</defName>
+		<label>arm gauss lance module</label><descriptionHyperlinks><ThingDef>LTS_ModuleArm_Gauss</ThingDef></descriptionHyperlinks>
+		<abilities>
+		  <li>LTS_ModuleArm_Gauss</li>
+		</abilities>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_TechNeedingWeaponModuleItem" MayRequire="smartkar.athenaframework,VanillaExpanded.VWEC">
+		<defName>LTS_ModuleArm_Gauss</defName>
+		<label>arm gauss lance module</label><descriptionHyperlinks><HediffDef>LTS_ModuleArm_Gauss</HediffDef></descriptionHyperlinks>
+		<description>A bionic module that allows the user to extend a miniature gauss lance from their forearm. Internal capacitors slowly but autonomously recharge the weapon.\n\nModules can be directly installed into bionic or archotech parts, but can only be ejected by removing the part.</description>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				
+				<installSound>Standard_Reload</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_ArmModuleSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_ModuleArm_Gauss</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_ModuleArm_Shotgun</li>
+					<li>LTS_ModuleArm_SMG</li>
+					<li>LTS_ModuleArm_Gauss</li>
+					<li>LTS_ModuleArm_Incinerator</li>
+					<li>LTS_ModuleArm_DartGun</li><li>LTS_ModuleArm_Fletcher</li><li>LTS_ModuleArm_GrapplingHook</li>
+				</excludeIDs>
+			</li>
+		</comps>
+		<recipeMaker>
+		    <researchPrerequisites><li>VWE_MassDrivers</li></researchPrerequisites>
+		</recipeMaker>
+	</ThingDef>
+	
+	<AbilityDef MayRequire="smartkar.athenaframework,VanillaExpanded.VWEC">
+		<defName>LTS_ModuleArm_Gauss</defName>
+		<label>arm gauss lance</label><descriptionHyperlinks><HediffDef>LTS_ModuleArm_Gauss</HediffDef></descriptionHyperlinks>
+		<description>Extend and fire an internal weapon.</description>
+		<iconPath>UI/ArmGunGauss</iconPath>
+		<hostile>true</hostile>
+		<casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+		<verbProperties>
+		  
+		  <verbClass>Verb_CastAbility</verbClass>
+		  <defaultProjectile>VWE_Bullet_GaussLance</defaultProjectile>
+		  <range>29.9</range>
+		  <soundCast>VWE_Shot_GaussLance</soundCast>
+		  <soundCastTail>GunTail_Heavy</soundCastTail>
+		  <muzzleFlashScale>14</muzzleFlashScale>
+		  <warmupTime>2</warmupTime>
+		  <ai_IsWeapon>true</ai_IsWeapon>
+		  <targetParams>
+			<canTargetSelf>False</canTargetSelf>
+			<canTargetPawns>true</canTargetPawns>
+			<canTargetLocations>false</canTargetLocations>
+			<canTargetBuildings>true</canTargetBuildings>
+		  </targetParams>
+		  
+		</verbProperties>
+		<comps>
+		  <li Class="CompProperties_AbilityLaunchProjectile">
+			<projectileDef>VWE_Bullet_GaussLance</projectileDef>
+		  </li>
+		</comps>
+		<cooldownTicksRange>5000</cooldownTicksRange>
+		<uiOrder>6</uiOrder>
+		<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+		<disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+		<showWhenDrafted>true</showWhenDrafted>
+    </AbilityDef>
+	
+	
+	<HediffDef ParentName="LTS_BaseModuleHediff" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_ModuleArm_Incinerator</defName>
+		<label>arm incinerator module</label><descriptionHyperlinks><ThingDef>LTS_ModuleArm_Incinerator</ThingDef></descriptionHyperlinks>
+		<abilities>
+		  <li>LTS_ModuleArm_Incinerator</li>
+		</abilities>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_TechNeedingWeaponModuleItem" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_ModuleArm_Incinerator</defName>
+		<label>arm incinerator module</label><descriptionHyperlinks><HediffDef>LTS_ModuleArm_Incinerator</HediffDef></descriptionHyperlinks>
+		<description>A bionic module that allows the user to extend a compact flamethrower from their forearm. An internal pump slowly but autonomously refills the weapon.\n\nModules can be directly installed into bionic or archotech parts, but can only be ejected by removing the part.</description>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				
+				<installSound>Standard_Reload</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_ArmModuleSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_ModuleArm_Incinerator</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_ModuleArm_Shotgun</li>
+					<li>LTS_ModuleArm_SMG</li>
+					<li>LTS_ModuleArm_Gauss</li>
+					<li>LTS_ModuleArm_Incinerator</li>
+					<li>LTS_ModuleArm_DartGun</li><li>LTS_ModuleArm_Fletcher</li><li>LTS_ModuleArm_GrapplingHook</li>
+				</excludeIDs>
+			</li>
+		</comps>
+		<recipeMaker>
+		    <researchPrerequisites><li>BioferriteIgnition</li></researchPrerequisites>
+			<recipeUsers Inherit="false">
+				<li>BioferriteShaper</li>
+			</recipeUsers>
+		</recipeMaker>
+		<costList Inherit="False">
+			<ComponentIndustrial>4</ComponentIndustrial>
+			<Steel>50</Steel>
+			<Bioferrite>30</Bioferrite>
+		</costList>
+	</ThingDef>
+	
+	<AbilityDef MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_ModuleArm_Incinerator</defName>
+		<label>arm incinerator</label><descriptionHyperlinks><HediffDef>LTS_ModuleArm_Incinerator</HediffDef></descriptionHyperlinks>
+		<description>Extend and fire an internal weapon.</description>
+		<iconPath>UI/ArmGunIncinerator</iconPath>
+		<hostile>true</hostile>
+		<casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+		<ai_IsIncendiary>true</ai_IsIncendiary>
+		<warmupStartSound>FireSpew_Warmup</warmupStartSound>
+		<verbProperties>
+		  <verbClass>Verb_CastAbility</verbClass>
+		  <range>11.9</range>
+		  <warmupTime>0.5</warmupTime>
+		  <soundCast>FireSpew_Resolve</soundCast>
+		  <ai_IsWeapon>true</ai_IsWeapon>
+		  <targetParams>
+			<canTargetSelf>False</canTargetSelf>
+			<canTargetPawns>true</canTargetPawns>
+			<canTargetLocations>true</canTargetLocations>
+			<canTargetBuildings>true</canTargetBuildings>
+		  </targetParams>
+		  <flammabilityAttachFireChanceCurve>
+			<points>
+			  <li>(0.2, 0)</li>
+			  <li>(1, 1)</li>
+			</points>
+		  </flammabilityAttachFireChanceCurve>
+		</verbProperties>
+		<comps>
+		  <li Class="CompProperties_AbilityFireSpew">
+			<range>11.9</range>
+			<lineWidthEnd>5</lineWidthEnd>
+			<filthDef>Filth_Ash</filthDef>
+			<damAmount>16</damAmount>
+			<canHitFilledCells>true</canHitFilledCells>
+		  </li>
+		  <li Class="CompProperties_AbilityBurner">
+			<numStreams>15</numStreams>
+			<range>13</range> <!-- go a bit further than the actual ability range, since it's meant to be a noisy effect -->
+			<coneSizeDegrees>12</coneSizeDegrees>
+			<moteDef>Mote_IncineratorBurst</moteDef>
+			<barrelOffsetDistance>6</barrelOffsetDistance>
+			<sizeReductionDistanceThreshold>8</sizeReductionDistanceThreshold>
+			<lifespanNoise>40</lifespanNoise>
+			<rangeNoise>.4</rangeNoise>
+			<effecterDef>BurnerUsed</effecterDef>
+		  </li>
+		</comps>
+		<cooldownTicksRange>5000</cooldownTicksRange>
+		<uiOrder>6</uiOrder>
+		<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+		<disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+		<showWhenDrafted>true</showWhenDrafted>
+    </AbilityDef>
+	
+	
+	<HediffDef ParentName="LTS_BaseModuleHediff" MayRequire="smartkar.athenaframework,VanillaExpanded.VWENL">
+		<defName>LTS_ModuleArm_DartGun</defName>
+		<label>arm dart gun module</label><descriptionHyperlinks><ThingDef>LTS_ModuleArm_DartGun</ThingDef></descriptionHyperlinks>
+		<abilities>
+		  <li>LTS_ModuleArm_DartGun</li>
+		</abilities>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_TechNeedingWeaponModuleItem" MayRequire="smartkar.athenaframework,VanillaExpanded.VWENL">
+		<defName>LTS_ModuleArm_DartGun</defName>
+		<label>arm dart gun module</label><descriptionHyperlinks><HediffDef>LTS_ModuleArm_DartGun</HediffDef></descriptionHyperlinks>
+		<description>A bionic module that allows the user to extend a miniature dart gun from their forearm. An internal autoloader slowly but autonomously reloads the weapon.\n\nModules can be directly installed into bionic or archotech parts, but can only be ejected by removing the part.</description>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				
+				<installSound>Standard_Reload</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_ArmModuleSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_ModuleArm_DartGun</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_ModuleArm_Shotgun</li>
+					<li>LTS_ModuleArm_SMG</li>
+					<li>LTS_ModuleArm_Gauss</li>
+					<li>LTS_ModuleArm_Incinerator</li>
+					<li>LTS_ModuleArm_DartGun</li><li>LTS_ModuleArm_Fletcher</li><li>LTS_ModuleArm_GrapplingHook</li>
+				</excludeIDs>
+			</li>
+		</comps>
+		<recipeMaker>
+		    <researchPrerequisites><li>VWE_NonLethal</li></researchPrerequisites>
+		</recipeMaker>
+	</ThingDef>
+	
+	<AbilityDef MayRequire="smartkar.athenaframework,VanillaExpanded.VWENL">
+		<defName>LTS_ModuleArm_DartGun</defName>
+		<label>arm dart gun</label><descriptionHyperlinks><HediffDef>LTS_ModuleArm_DartGun</HediffDef></descriptionHyperlinks>
+		<description>Extend and fire an internal weapon.</description>
+		<iconPath>UI/ArmGunTranq</iconPath>
+		<hostile>true</hostile>
+		<casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+		<verbProperties>
+		  
+		  <verbClass>Verb_CastAbility</verbClass>
+		  <defaultProjectile>VWE_Bullet_DartGun</defaultProjectile>
+		  <range>14.9</range>
+		  <soundCast>VWENL_Shot_DartGun</soundCast>
+		  <soundCastTail>GunTail_Heavy</soundCastTail>
+		  <muzzleFlashScale>14</muzzleFlashScale>
+		  <warmupTime>2</warmupTime>
+		  <ai_IsWeapon>true</ai_IsWeapon>
+		  <targetParams>
+			<canTargetSelf>False</canTargetSelf>
+			<canTargetPawns>true</canTargetPawns>
+			<canTargetLocations>false</canTargetLocations>
+			<canTargetBuildings>true</canTargetBuildings>
+		  </targetParams>
+		  
+		</verbProperties>
+		<comps>
+		  <li Class="CompProperties_AbilityLaunchProjectile">
+			<projectileDef>VWE_Bullet_DartGun</projectileDef>
+		  </li>
+		</comps>
+		<cooldownTicksRange>5000</cooldownTicksRange>
+		<uiOrder>6</uiOrder>
+		<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+		<disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+		<showWhenDrafted>true</showWhenDrafted>
+    </AbilityDef>
+	
+	
+	<HediffDef ParentName="LTS_BaseModuleHediff" MayRequire="smartkar.athenaframework,OskarPotocki.VFE.Empire">
+		<defName>LTS_ModuleArm_Fletcher</defName>
+		<label>arm fletcher module</label><descriptionHyperlinks><ThingDef>LTS_ModuleArm_Fletcher</ThingDef></descriptionHyperlinks>
+		<abilities>
+		  <li>LTS_ModuleArm_Fletcher</li>
+		</abilities>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_UltraWeaponModuleItem" MayRequire="smartkar.athenaframework,OskarPotocki.VFE.Empire">
+		<defName>LTS_ModuleArm_Fletcher</defName>
+		<label>arm fletcher module</label><descriptionHyperlinks><HediffDef>LTS_ModuleArm_Fletcher</HediffDef></descriptionHyperlinks>
+		<description>A bionic module that allows the user to extend a miniature fletcher from their forearm. An internal autoloader slowly but autonomously reloads the weapon.\n\nModules can be directly installed into bionic or archotech parts, but can only be ejected by removing the part.</description>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				
+				<installSound>Standard_Reload</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_ArmModuleSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_ModuleArm_Fletcher</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_ModuleArm_Shotgun</li>
+					<li>LTS_ModuleArm_SMG</li>
+					<li>LTS_ModuleArm_Gauss</li>
+					<li>LTS_ModuleArm_Incinerator</li>
+					<li>LTS_ModuleArm_DartGun</li><li>LTS_ModuleArm_Fletcher</li><li>LTS_ModuleArm_GrapplingHook</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	<AbilityDef MayRequire="smartkar.athenaframework,OskarPotocki.VFE.Empire">
+		<defName>LTS_ModuleArm_Fletcher</defName>
+		<label>arm fletcher</label><descriptionHyperlinks><HediffDef>LTS_ModuleArm_Fletcher</HediffDef></descriptionHyperlinks>
+		<description>Extend and fire an internal weapon.</description>
+		<iconPath>UI/ArmGunFletcher</iconPath>
+		<hostile>true</hostile>
+		<casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+		<verbProperties>
+		  
+		  <verbClass>Verb_CastAbility</verbClass>
+		  <defaultProjectile>VFEE_Bullet_FletcherDart</defaultProjectile>
+		  <range>29.9</range>
+		  <soundCast>VFEE_Shot_Fletcher</soundCast>
+		  <soundCastTail>GunTail_Heavy</soundCastTail>
+		  <muzzleFlashScale>14</muzzleFlashScale>
+		  <warmupTime>2</warmupTime>
+		  <ai_IsWeapon>true</ai_IsWeapon>
+		  <targetParams>
+			<canTargetSelf>False</canTargetSelf>
+			<canTargetPawns>true</canTargetPawns>
+			<canTargetLocations>false</canTargetLocations>
+			<canTargetBuildings>true</canTargetBuildings>
+		  </targetParams>
+		  
+		</verbProperties>
+		<comps>
+		  <li Class="CompProperties_AbilityLaunchProjectile">
+			<projectileDef>VFEE_Bullet_FletcherDart</projectileDef>
+		  </li>
+		</comps>
+		<cooldownTicksRange>5000</cooldownTicksRange>
+		<uiOrder>6</uiOrder>
+		<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+		<disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+		<showWhenDrafted>true</showWhenDrafted>
+    </AbilityDef>
+	
+	<!--<HediffDef ParentName="LTS_BaseModuleHediff" MayRequire="smartkar.athenaframework,OskarPotocki.VFE.Pirates">
+		<defName>LTS_ModuleArm_GrapplingHook</defName>
+		<label>arm grappling hook module</label><descriptionHyperlinks><ThingDef>LTS_ModuleArm_GrapplingHook</ThingDef></descriptionHyperlinks>
+		<abilities>
+		  <li>LTS_ModuleArm_GrapplingHook</li>
+		</abilities>
+		<comps>
+		</comps>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_TechNeedingWeaponModuleItem" MayRequire="smartkar.athenaframework,OskarPotocki.VFE.Pirates">
+		<defName>LTS_ModuleArm_GrapplingHook</defName>
+		<label>arm grappling hook module</label><descriptionHyperlinks><HediffDef>LTS_ModuleArm_GrapplingHook</HediffDef></descriptionHyperlinks>
+		<description>A bionic module that allows the user to extend a miniature grappling hook from their forearm. An internal winch slowly but autonomously reloads the grappling hook.\n\nModules can be directly installed into bionic or archotech parts, but can only be ejected by removing the part.</description>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				
+				<installSound>Standard_Reload</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_ArmModuleSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_ModuleArm_GrapplingHook</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_ModuleArm_Shotgun</li>
+					<li>LTS_ModuleArm_SMG</li>
+					<li>LTS_ModuleArm_Gauss</li>
+					<li>LTS_ModuleArm_Incinerator</li>
+					<li>LTS_ModuleArm_DartGun</li>
+					<li>LTS_ModuleArm_Fletcher</li>
+					<li>LTS_ModuleArm_GrapplingHook</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	<AbilityDef MayRequire="smartkar.athenaframework,OskarPotocki.VFE.Pirates">
+		<defName>LTS_ModuleArm_GrapplingHook</defName>
+		<label>arm grappling hook</label><descriptionHyperlinks><HediffDef>LTS_ModuleArm_GrapplingHook</HediffDef></descriptionHyperlinks>
+		<description>Extend and fire an internal grappling hook.</description>
+		<iconPath>UI/ArmGunGrapplingHook</iconPath>
+		<hostile>false</hostile>
+		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+		<verbProperties>
+		  
+		  <verbClass>Verb_CastAbility</verbClass>
+		  <defaultProjectile>LTS_VFEP_Bullet_GrapplingHook</defaultProjectile>
+		  <range>19.9</range>
+		  
+		  
+		  
+		  <warmupTime>0</warmupTime>
+		  <ai_IsWeapon>true</ai_IsWeapon>
+		  <targetParams>
+			<canTargetSelf>false</canTargetSelf>
+			<canTargetPawns>false</canTargetPawns>
+			<canTargetLocations>false</canTargetLocations>
+			<canTargetBuildings>true</canTargetBuildings>
+		  </targetParams>
+		  
+		</verbProperties>
+		<comps>
+		  <li Class="CompProperties_AbilityLaunchProjectile">
+			<projectileDef>LTS_VFEP_Bullet_GrapplingHook</projectileDef>
+		  </li>
+		</comps>
+		<cooldownTicksRange>5000</cooldownTicksRange>
+		<uiOrder>6</uiOrder>
+		<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+		<disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+		<showWhenDrafted>true</showWhenDrafted>
+    </AbilityDef>
+	
+	<ThingDef ParentName="BaseBullet">
+        <defName>LTS_VFEP_Bullet_GrapplingHook</defName>
+        <label>grappling hook</label>
+		<thingClass>LTS_Implants_VFEP.Projectile_GrapplingHook</thingClass>
+        <graphicData>
+            <texPath>Things/Pawn/Humanlike/PrivateerArmor/GrapplingHookProjectile</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <drawSize>(0.5, 0.5)</drawSize>
+        </graphicData>
+        <drawerType>RealtimeOnly</drawerType>
+        <tickerType>Normal</tickerType>
+        <projectile>
+            <speed>40</speed>
+        </projectile>
+    </ThingDef>
+	
+    <ThingDef ParentName="PawnFlyerBase">
+        <defName>LTS_VFEP_GrapplingPawn</defName>
+        <thingClass>LTS_Implants_VFEP.PawnFlyer_Pulled</thingClass>
+        <pawnFlyer>
+            <flightDurationMin>0.2</flightDurationMin>
+            <flightSpeed>20</flightSpeed>
+            <workerClass>LTS_Implants_VFEP.PawnFlyerWorker_Pulled</workerClass>
+        </pawnFlyer>
+    </ThingDef>-->
+	
+  <!--Leg Modules-->
+	
+	<HediffDef ParentName="LTS_BaseModuleHediff" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleLeg_Digitigrade</defName>
+		<label>digitigrade module</label><descriptionHyperlinks><ThingDef>LTS_ModuleLeg_Digitigrade</ThingDef></descriptionHyperlinks>
+		<stages>
+		  <li>
+			<statFactors>
+				<LTS_TerrainDificultyFactor>1.5</LTS_TerrainDificultyFactor>
+			</statFactors>
+			<capMods>
+			  <li>
+				<capacity>Moving</capacity>
+				<offset>0.125</offset>
+			  </li>
+			</capMods>
+		  </li>
+		</stages>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_LegModuleItem" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleLeg_Digitigrade</defName>
+		<label>digitigrade module</label><descriptionHyperlinks><HediffDef>LTS_ModuleLeg_Digitigrade</HediffDef></descriptionHyperlinks>
+		<description>A bionic module that converts the user's leg into a digitigrade format, granting increased speed to the detriment of the user's ability to climb and traverse rough terrain.\n\nModules can be directly installed into bionic or archotech parts, but can only be ejected by removing the part.</description>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				
+				<installSound>Standard_Reload</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_LegModuleSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_ModuleLeg_Digitigrade</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_ModuleLeg_Digitigrade</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	
+	<HediffDef ParentName="LTS_BaseModuleHediff" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleLeg_Sprint</defName>
+		<label>sprint module</label><descriptionHyperlinks><ThingDef>LTS_ModuleLeg_Sprint</ThingDef></descriptionHyperlinks>
+		<abilities>
+		  <li>LTS_ModuleLeg_Sprint</li>
+		</abilities>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_LegModuleItem" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleLeg_Sprint</defName>
+		<label>sprint module</label><descriptionHyperlinks><HediffDef>LTS_ModuleLeg_Sprint</HediffDef></descriptionHyperlinks>
+		<description>A bionic module that briefly overclocks the servomotors in the users leg, allowing for bursts of incredible speed.\n\nModules can be directly installed into bionic or archotech parts, but can only be ejected by removing the part.</description>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				
+				<installSound>Standard_Reload</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_LegModuleSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_ModuleLeg_Sprint</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_ModuleLeg_Sprint</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	<AbilityDef MayRequire="smartkar.athenaframework">
+		<abilityClass>Ability</abilityClass>
+		<defName>LTS_ModuleLeg_Sprint</defName>
+		<label>bionic sprint</label><descriptionHyperlinks><HediffDef>LTS_ModuleLeg_Sprint</HediffDef></descriptionHyperlinks>
+		<description>Vastly increase movement speed for a short time using an installed sprint module.</description>
+		<iconPath>UI/BionicSprint</iconPath>
+		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+		<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+		<disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+		<showWhenDrafted>true</showWhenDrafted>
+		<uiOrder>6</uiOrder>
+		<targetRequired>False</targetRequired>
+		<statBases>
+		  <Ability_Duration>80</Ability_Duration>
+		</statBases>
+		<comps>
+		  <li Class="CompProperties_AbilityGiveHediff">
+			<compClass>CompAbilityEffect_GiveHediff</compClass>
+			<hediffDef>LTS_ModuleLeg_SprintActive</hediffDef>
+			<onlyApplyToSelf>True</onlyApplyToSelf>
+			<replaceExisting>true</replaceExisting>
+		  </li>
+		</comps>
+		<verbProperties>
+		  <verbClass>Verb_CastAbility</verbClass>
+		  <range>500</range>
+		  <drawAimPie>False</drawAimPie>
+		  <requireLineOfSight>False</requireLineOfSight>
+		  <targetParams>
+			<canTargetSelf>True</canTargetSelf>
+		  </targetParams>
+		  <nonInterruptingSelfCast>true</nonInterruptingSelfCast>
+		</verbProperties>
+		<cooldownTicksRange>15000</cooldownTicksRange>
+	</AbilityDef>
+	
+	<HediffDef MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleLeg_SprintActive</defName>
+		<label>bionic sprint</label><descriptionHyperlinks><HediffDef>LTS_ModuleLeg_Sprint</HediffDef></descriptionHyperlinks>
+		<description>this person's movement is being enhanced by a bionic module.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<everCurableByItem>false</everCurableByItem>
+		<stages>
+		  <li>
+			<statFactors>
+			  <MoveSpeed>2</MoveSpeed>
+			</statFactors>
+		  </li>
+		</stages>
+		<duplicationAllowed>false</duplicationAllowed>
+		<comps>
+		  <li Class="HediffCompProperties_Disappears">
+			<disappearsAfterTicks>2400</disappearsAfterTicks> <!-- 2 hours --> <!--Seems to be overridden by ability's stated duration-->
+			<showRemainingTime>true</showRemainingTime>
+		  </li>
+		</comps>
+    </HediffDef>
+	
+	
+	<HediffDef ParentName="LTS_BaseModuleHediff" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleLeg_Leap</defName>
+		<label>leap module</label><descriptionHyperlinks><ThingDef>LTS_ModuleLeg_Leap</ThingDef></descriptionHyperlinks>
+		<abilities>
+		  <li>LTS_ModuleLeg_Leap</li>
+		</abilities>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_LegModuleItem" MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleLeg_Leap</defName>
+		<label>leap module</label><descriptionHyperlinks><HediffDef>LTS_ModuleLeg_Leap</HediffDef></descriptionHyperlinks>
+		<description>A bionic module that mechanically compresses an incredible amount of tension, allowing the user to perform great leaps.\n\nModules can be directly installed into bionic or archotech parts, but can only be ejected by removing the part.</description>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				
+				<installSound>Standard_Reload</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_LegModuleSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_ModuleLeg_Leap</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_ModuleLeg_Leap</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	<AbilityDef MayRequire="smartkar.athenaframework">
+		<defName>LTS_ModuleLeg_Leap</defName>
+		<label>bionic leap</label><descriptionHyperlinks><HediffDef>LTS_ModuleLeg_Leap</HediffDef></descriptionHyperlinks>
+		<description>Jump to a distant location using an installed leap module.</description>
+		<iconPath>UI/BionicLeap</iconPath>
+		<hostile>false</hostile>
+		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+		<verbProperties>
+		  <verbClass>Verb_CastAbilityJump</verbClass>
+		  <label>jump</label>
+		  <violent>false</violent>
+		  <forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+		  <warmupTime>0.01</warmupTime>
+		  <range>9.9</range>
+		  <requireLineOfSight>false</requireLineOfSight>
+		  <soundCast>Longjump_Jump</soundCast>
+		  <soundLanding>Longjump_Land</soundLanding>
+		  <targetParams>
+			<canTargetLocations>true</canTargetLocations>
+			<canTargetPawns>false</canTargetPawns>
+			<canTargetBuildings>false</canTargetBuildings>
+		  </targetParams>
+		</verbProperties>
+		<jobDef>CastJump</jobDef>
+		<cooldownTicksRange>15000</cooldownTicksRange>
+		<uiOrder>6</uiOrder>
+    </AbilityDef>
+	
+  <!--Spine Modules-->
+	
+    
+	
+  <!--Jaw Modules-->
+  
+  
+</Defs>

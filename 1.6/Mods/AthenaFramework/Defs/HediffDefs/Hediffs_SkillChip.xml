@@ -1,0 +1,977 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--Skill Chip Port-->
+  
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+    <hediffClass>AthenaFramework.Hediff_ModularImplant</hediffClass>
+	<defName>LTS_SkillChipPort</defName>
+    <label>chip port</label>
+    <labelNoun>a chip port implant</labelNoun>
+    <description>An installed chip port.</description>
+    <descriptionHyperlinks><ThingDef>LTS_SkillChipPort</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>LTS_SkillChipPort</spawnThingOnRemoved>
+	<comps>
+	  <!--<li Class="AthenaFramework.HediffCompProperties_Modular">
+		<slots>
+			<li>
+				<slotID>LTS_SkillChip_Melee</slotID>
+				<slotName>melee skill chip slot</slotName>
+				<capacity>1</capacity>
+			</li>
+			<li>
+				<slotID>LTS_SkillChip_Shooting</slotID>
+				<slotName>shooting skill chip slot</slotName>
+				<capacity>1</capacity>
+			</li>
+		</slots>
+	  </li>-->
+	  <li Class="AthenaFramework.HediffCompProperties_Modular">
+		<slots>
+			<li>
+				<slotID>LTS_SkillChipSlot</slotID>
+				<slotName>skill chip slot</slotName>
+				<capacity>-1</capacity>
+			</li>
+		</slots>
+	  </li>
+	</comps>
+	<duplicationAllowed>false</duplicationAllowed>
+  </HediffDef>
+  
+  <ThingDef ParentName="BodyPartBionicBase" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+	<defName>LTS_SkillChipPort</defName>
+    <label>chip port</label>
+	<description>An implanted neural interface capable of supplying the user with information relevant to their current situaltion. Such information is stored on data chips that can be freely inserted and removed. This port can hold one skill chip per skill.</description>
+    <descriptionHyperlinks><RecipeDef>LTS_InstallSkillChipPort</RecipeDef></descriptionHyperlinks>
+    <thingSetMakerTags><li>RewardStandardLowFreq</li></thingSetMakerTags>
+    <costList>
+      <Plasteel>15</Plasteel>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>I_SkillChipPort</researchPrerequisite>
+    </recipeMaker>
+	<techHediffsTags IsNull="True"/><!--placeholder anti-crash measure-->
+  </ThingDef>
+  
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+    <defName>LTS_InstallSkillChipPort</defName>
+    <label>install chip port</label>
+    <description>Install a chip port.</description>
+    <descriptionHyperlinks>
+      <ThingDef>LTS_SkillChipPort</ThingDef>
+      <HediffDef>LTS_SkillChipPort</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing chip port.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>LTS_SkillChipPort</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>LTS_SkillChipPort</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Brain</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LTS_SkillChipPort</addsHediff>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+    <defName>LTS_RemoveSkillChipPort</defName>
+    <label>remove chip port</label>
+    <description>Remove chip port.</description>
+    <descriptionHyperlinks>
+      <ThingDef>LTS_SkillChipPort</ThingDef>
+      <HediffDef>LTS_SkillChipPort</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing chip port.</jobString>
+    <removesHediff>LTS_SkillChipPort</removesHediff>
+  </RecipeDef>
+  
+  <!--Base Chips-->
+  
+    <HediffDef Name="LTS_BaseSkillChipHediff" Abstract="true" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<hediffClass>HediffWithComps</hediffClass>
+		<description>An inserted skill chip</description>
+		<!--<defaultLabelColor>(7,172,255)</defaultLabelColor>-->
+		<stages>
+		  <li>
+			<becomeVisible>false</becomeVisible>
+		  </li>
+		</stages>
+	</HediffDef>
+	
+	<ThingDef Name="LTS_BaseSkillChipItem" ParentName="ResourceBase" Abstract="true" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<description>An advanced chip loaded with vast amounts of technical data related to a specific skill. Requires a chip port implant to be inserted and ejected.\n\nThis level of chip grants +4 to it's respective skill.</description>
+		<graphicData>
+		  <texPath>Things/Item/SkillChipSpacer</texPath>
+		  <graphicClass>Graphic_Single</graphicClass>
+		  <drawSize>(0.75, 0.75)</drawSize>
+		</graphicData>
+		<statBases>
+		  <MaxHitPoints>50</MaxHitPoints>
+		  <Mass>0.2</Mass>
+		  <WorkToMake>15000</WorkToMake>
+		  <Flammability>0.6</Flammability>
+		  <DeteriorationRate>2.0</DeteriorationRate>
+		</statBases>
+		<recipeMaker>
+		  <researchPrerequisite>I_SkillChipPort</researchPrerequisite>
+		  
+		  <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		  <workSkill>Crafting</workSkill>
+		  <effectWorking>Smith</effectWorking>
+		  <soundWorking>Recipe_Smith</soundWorking>
+		  <skillRequirements>
+			<Crafting>8</Crafting>
+		  </skillRequirements>
+		  <recipeUsers>
+			<li>FabricationBench</li>
+		  </recipeUsers>
+		  <displayPriority>1001</displayPriority>
+		</recipeMaker>
+		<costList>
+			<ComponentSpacer>6</ComponentSpacer>
+		</costList>
+		<stackLimit>1</stackLimit>
+		<comps>
+			<li Class="CompProperties_Usable">
+				<compClass>AthenaFramework.CompUsable_HediffModule</compClass>
+				<useJob>Athena_InstallModule</useJob>
+			</li>
+		</comps>
+		<tradeTags>
+		  <li>ExoticMisc</li>
+		</tradeTags>
+		<thingCategories>
+		    <li>LTS_SpacerSkillChips</li>
+		</thingCategories>
+	</ThingDef>
+	
+	<ThingDef Name="LTS_BaseUltraSkillChipItem" ParentName="ResourceBase" Abstract="true" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<description>An ultratech chip loaded with comprehensive amounts of technical data related to a specific skill. Requires a chip port implant to be inserted and ejected.\n\nThis level of chip grants +8 to it's respective skill.</description>
+		<graphicData>
+		  <texPath>Things/Item/SkillChipUltra</texPath>
+		  <graphicClass>Graphic_Single</graphicClass>
+		  <drawSize>(0.75, 0.75)</drawSize>
+		</graphicData>
+		<statBases>
+		  <MaxHitPoints>50</MaxHitPoints>
+		  <Mass>0.2</Mass>
+		  <Flammability>0.6</Flammability>
+		  <DeteriorationRate>2.0</DeteriorationRate>
+		  <MarketValue>2000</MarketValue>
+		</statBases>
+		<intricate>true</intricate>
+		<stackLimit>1</stackLimit>
+		<comps>
+			<li Class="CompProperties_Usable">
+				<compClass>AthenaFramework.CompUsable_HediffModule</compClass>
+				<useJob>Athena_InstallModule</useJob>
+			</li>
+		</comps>
+		<tradeTags>
+		  <li>ExoticMisc</li>
+		</tradeTags>
+		<thingSetMakerTags><li>RewardStandardLowFreq</li></thingSetMakerTags>
+		<thingCategories>
+		    <li>LTS_UltraSkillChips</li>
+		</thingCategories>
+	</ThingDef>
+    
+	<ThingCategoryDef MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_Chips</defName>
+		<label>chips</label>
+		<parent>BodyParts</parent>
+	</ThingCategoryDef>
+	
+	<ThingCategoryDef MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_SpacerSkillChips</defName>
+		<label>skill chips</label>
+		<parent>LTS_Chips</parent>
+	</ThingCategoryDef>
+	
+	<ThingCategoryDef MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_UltraSkillChips</defName>
+		<label>ultra skill chips</label>
+		<parent>LTS_Chips</parent>
+	</ThingCategoryDef>
+	
+  <!--Melee skill chips-->
+  
+    <HediffDef ParentName="LTS_BaseSkillChipHediff" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_SpacerSkillChip_Melee</defName>
+		<label>skill chip (melee)</label>
+		<aptitudes>
+		  <Melee>4</Melee>
+		</aptitudes>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_BaseSkillChipItem" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_SpacerSkillChip_Melee</defName>
+		<label>skill chip (melee)</label>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				<installSound>EnergyShield_Reset</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_SkillChipSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_SpacerSkillChip_Melee</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_SpacerSkillChip_Melee</li>
+					<li>LTS_UltraSkillChip_Melee</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	<HediffDef ParentName="LTS_BaseSkillChipHediff" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_UltraSkillChip_Melee</defName>
+		<label>ultra skill chip (melee)</label>
+		<aptitudes>
+		  <Melee>8</Melee>
+		</aptitudes>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_BaseUltraSkillChipItem" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_UltraSkillChip_Melee</defName>
+		<label>ultra skill chip (melee)</label>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				<installSound>EnergyShield_Reset</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_SkillChipSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_UltraSkillChip_Melee</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_SpacerSkillChip_Melee</li>
+					<li>LTS_UltraSkillChip_Melee</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	<!--Shooting skill chips-->
+  
+    <HediffDef ParentName="LTS_BaseSkillChipHediff" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_SpacerSkillChip_Shooting</defName>
+		<label>skill chip (shooting)</label>
+		<aptitudes>
+		  <Shooting>4</Shooting>
+		</aptitudes>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_BaseSkillChipItem" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_SpacerSkillChip_Shooting</defName>
+		<label>skill chip (shooting)</label>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				<installSound>EnergyShield_Reset</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_SkillChipSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_SpacerSkillChip_Shooting</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_SpacerSkillChip_Shooting</li>
+					<li>LTS_UltraSkillChip_Shooting</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	<HediffDef ParentName="LTS_BaseSkillChipHediff" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_UltraSkillChip_Shooting</defName>
+		<label>ultra skill chip (shooting)</label>
+		<aptitudes>
+		  <Shooting>8</Shooting>
+		</aptitudes>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_BaseUltraSkillChipItem" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_UltraSkillChip_Shooting</defName>
+		<label>ultra skill chip (shooting)</label>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				<installSound>EnergyShield_Reset</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_SkillChipSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_UltraSkillChip_Shooting</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_SpacerSkillChip_Shooting</li>
+					<li>LTS_UltraSkillChip_Shooting</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	<!--Construction skill chips-->
+  
+    <HediffDef ParentName="LTS_BaseSkillChipHediff" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_SpacerSkillChip_Construction</defName>
+		<label>skill chip (construction)</label>
+		<aptitudes>
+		  <Construction>4</Construction>
+		</aptitudes>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_BaseSkillChipItem" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_SpacerSkillChip_Construction</defName>
+		<label>skill chip (construction)</label>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				<installSound>EnergyShield_Reset</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_SkillChipSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_SpacerSkillChip_Construction</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_SpacerSkillChip_Construction</li>
+					<li>LTS_UltraSkillChip_Construction</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	<HediffDef ParentName="LTS_BaseSkillChipHediff" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_UltraSkillChip_Construction</defName>
+		<label>ultra skill chip (construction)</label>
+		<aptitudes>
+		  <Construction>8</Construction>
+		</aptitudes>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_BaseUltraSkillChipItem" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_UltraSkillChip_Construction</defName>
+		<label>ultra skill chip (construction)</label>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				<installSound>EnergyShield_Reset</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_SkillChipSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_UltraSkillChip_Construction</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_SpacerSkillChip_Construction</li>
+					<li>LTS_UltraSkillChip_Construction</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	<!--Mining skill chips-->
+  
+    <HediffDef ParentName="LTS_BaseSkillChipHediff" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_SpacerSkillChip_Mining</defName>
+		<label>skill chip (mining)</label>
+		<aptitudes>
+		  <Mining>4</Mining>
+		</aptitudes>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_BaseSkillChipItem" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_SpacerSkillChip_Mining</defName>
+		<label>skill chip (mining)</label>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				<installSound>EnergyShield_Reset</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_SkillChipSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_SpacerSkillChip_Mining</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_SpacerSkillChip_Mining</li>
+					<li>LTS_UltraSkillChip_Mining</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	<HediffDef ParentName="LTS_BaseSkillChipHediff" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_UltraSkillChip_Mining</defName>
+		<label>ultra skill chip (mining)</label>
+		<aptitudes>
+		  <Mining>8</Mining>
+		</aptitudes>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_BaseUltraSkillChipItem" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_UltraSkillChip_Mining</defName>
+		<label>ultra skill chip (mining)</label>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				<installSound>EnergyShield_Reset</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_SkillChipSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_UltraSkillChip_Mining</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_SpacerSkillChip_Mining</li>
+					<li>LTS_UltraSkillChip_Mining</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	<!--Cooking skill chips-->
+  
+    <HediffDef ParentName="LTS_BaseSkillChipHediff" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_SpacerSkillChip_Cooking</defName>
+		<label>skill chip (cooking)</label>
+		<aptitudes>
+		  <Cooking>4</Cooking>
+		</aptitudes>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_BaseSkillChipItem" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_SpacerSkillChip_Cooking</defName>
+		<label>skill chip (cooking)</label>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				<installSound>EnergyShield_Reset</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_SkillChipSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_SpacerSkillChip_Cooking</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_SpacerSkillChip_Cooking</li>
+					<li>LTS_UltraSkillChip_Cooking</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	<HediffDef ParentName="LTS_BaseSkillChipHediff" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_UltraSkillChip_Cooking</defName>
+		<label>ultra skill chip (cooking)</label>
+		<aptitudes>
+		  <Cooking>8</Cooking>
+		</aptitudes>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_BaseUltraSkillChipItem" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_UltraSkillChip_Cooking</defName>
+		<label>ultra skill chip (cooking)</label>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				<installSound>EnergyShield_Reset</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_SkillChipSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_UltraSkillChip_Cooking</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_SpacerSkillChip_Cooking</li>
+					<li>LTS_UltraSkillChip_Cooking</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	<!--Plants skill chips-->
+  
+    <HediffDef ParentName="LTS_BaseSkillChipHediff" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_SpacerSkillChip_Plants</defName>
+		<label>skill chip (plants)</label>
+		<aptitudes>
+		  <Plants>4</Plants>
+		</aptitudes>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_BaseSkillChipItem" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_SpacerSkillChip_Plants</defName>
+		<label>skill chip (plants)</label>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				<installSound>EnergyShield_Reset</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_SkillChipSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_SpacerSkillChip_Plants</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_SpacerSkillChip_Plants</li>
+					<li>LTS_UltraSkillChip_Plants</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	<HediffDef ParentName="LTS_BaseSkillChipHediff" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_UltraSkillChip_Plants</defName>
+		<label>ultra skill chip (plants)</label>
+		<aptitudes>
+		  <Plants>8</Plants>
+		</aptitudes>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_BaseUltraSkillChipItem" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_UltraSkillChip_Plants</defName>
+		<label>ultra skill chip (plants)</label>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				<installSound>EnergyShield_Reset</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_SkillChipSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_UltraSkillChip_Plants</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_SpacerSkillChip_Plants</li>
+					<li>LTS_UltraSkillChip_Plants</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	<!--Animals skill chips-->
+  
+    <HediffDef ParentName="LTS_BaseSkillChipHediff" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_SpacerSkillChip_Animals</defName>
+		<label>skill chip (animals)</label>
+		<aptitudes>
+		  <Animals>4</Animals>
+		</aptitudes>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_BaseSkillChipItem" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_SpacerSkillChip_Animals</defName>
+		<label>skill chip (animals)</label>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				<installSound>EnergyShield_Reset</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_SkillChipSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_SpacerSkillChip_Animals</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_SpacerSkillChip_Animals</li>
+					<li>LTS_UltraSkillChip_Animals</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	<HediffDef ParentName="LTS_BaseSkillChipHediff" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_UltraSkillChip_Animals</defName>
+		<label>ultra skill chip (animals)</label>
+		<aptitudes>
+		  <Animals>8</Animals>
+		</aptitudes>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_BaseUltraSkillChipItem" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_UltraSkillChip_Animals</defName>
+		<label>ultra skill chip (animals)</label>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				<installSound>EnergyShield_Reset</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_SkillChipSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_UltraSkillChip_Animals</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_SpacerSkillChip_Animals</li>
+					<li>LTS_UltraSkillChip_Animals</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	<!--Crafting skill chips-->
+  
+    <HediffDef ParentName="LTS_BaseSkillChipHediff" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_SpacerSkillChip_Crafting</defName>
+		<label>skill chip (crafting)</label>
+		<aptitudes>
+		  <Crafting>4</Crafting>
+		</aptitudes>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_BaseSkillChipItem" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_SpacerSkillChip_Crafting</defName>
+		<label>skill chip (crafting)</label>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				<installSound>EnergyShield_Reset</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_SkillChipSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_SpacerSkillChip_Crafting</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_SpacerSkillChip_Crafting</li>
+					<li>LTS_UltraSkillChip_Crafting</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	<HediffDef ParentName="LTS_BaseSkillChipHediff" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_UltraSkillChip_Crafting</defName>
+		<label>ultra skill chip (crafting)</label>
+		<aptitudes>
+		  <Crafting>8</Crafting>
+		</aptitudes>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_BaseUltraSkillChipItem" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_UltraSkillChip_Crafting</defName>
+		<label>ultra skill chip (crafting)</label>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				<installSound>EnergyShield_Reset</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_SkillChipSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_UltraSkillChip_Crafting</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_SpacerSkillChip_Crafting</li>
+					<li>LTS_UltraSkillChip_Crafting</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	<!--Artistic skill chips-->
+  
+    <HediffDef ParentName="LTS_BaseSkillChipHediff" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_SpacerSkillChip_Artistic</defName>
+		<label>skill chip (artistic)</label>
+		<aptitudes>
+		  <Artistic>4</Artistic>
+		</aptitudes>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_BaseSkillChipItem" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_SpacerSkillChip_Artistic</defName>
+		<label>skill chip (artistic)</label>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				<installSound>EnergyShield_Reset</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_SkillChipSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_SpacerSkillChip_Artistic</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_SpacerSkillChip_Artistic</li>
+					<li>LTS_UltraSkillChip_Artistic</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	<HediffDef ParentName="LTS_BaseSkillChipHediff" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_UltraSkillChip_Artistic</defName>
+		<label>ultra skill chip (artistic)</label>
+		<aptitudes>
+		  <Artistic>8</Artistic>
+		</aptitudes>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_BaseUltraSkillChipItem" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_UltraSkillChip_Artistic</defName>
+		<label>ultra skill chip (artistic)</label>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				<installSound>EnergyShield_Reset</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_SkillChipSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_UltraSkillChip_Artistic</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_SpacerSkillChip_Artistic</li>
+					<li>LTS_UltraSkillChip_Artistic</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	<!--Medical skill chips-->
+  
+    <HediffDef ParentName="LTS_BaseSkillChipHediff" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_SpacerSkillChip_Medicine</defName>
+		<label>skill chip (medical)</label>
+		<aptitudes>
+		  <Medicine>4</Medicine>
+		</aptitudes>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_BaseSkillChipItem" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_SpacerSkillChip_Medicine</defName>
+		<label>skill chip (medical)</label>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				<installSound>EnergyShield_Reset</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_SkillChipSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_SpacerSkillChip_Medicine</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_SpacerSkillChip_Medicine</li>
+					<li>LTS_UltraSkillChip_Medicine</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	<HediffDef ParentName="LTS_BaseSkillChipHediff" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_UltraSkillChip_Medicine</defName>
+		<label>ultra skill chip (medical)</label>
+		<aptitudes>
+		  <Medicine>8</Medicine>
+		</aptitudes>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_BaseUltraSkillChipItem" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_UltraSkillChip_Medicine</defName>
+		<label>ultra skill chip (medical)</label>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				<installSound>EnergyShield_Reset</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_SkillChipSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_UltraSkillChip_Medicine</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_SpacerSkillChip_Medicine</li>
+					<li>LTS_UltraSkillChip_Medicine</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	<!--Social skill chips-->
+  
+    <HediffDef ParentName="LTS_BaseSkillChipHediff" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_SpacerSkillChip_Social</defName>
+		<label>skill chip (social)</label>
+		<aptitudes>
+		  <Social>4</Social>
+		</aptitudes>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_BaseSkillChipItem" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_SpacerSkillChip_Social</defName>
+		<label>skill chip (social)</label>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				<installSound>EnergyShield_Reset</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_SkillChipSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_SpacerSkillChip_Social</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_SpacerSkillChip_Social</li>
+					<li>LTS_UltraSkillChip_Social</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	<HediffDef ParentName="LTS_BaseSkillChipHediff" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_UltraSkillChip_Social</defName>
+		<label>ultra skill chip (social)</label>
+		<aptitudes>
+		  <Social>8</Social>
+		</aptitudes>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_BaseUltraSkillChipItem" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_UltraSkillChip_Social</defName>
+		<label>ultra skill chip (social)</label>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				<installSound>EnergyShield_Reset</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_SkillChipSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_UltraSkillChip_Social</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_SpacerSkillChip_Social</li>
+					<li>LTS_UltraSkillChip_Social</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	<!--Intellectual skill chips-->
+  
+    <HediffDef ParentName="LTS_BaseSkillChipHediff" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_SpacerSkillChip_Intellectual</defName>
+		<label>skill chip (intellectual)</label>
+		<aptitudes>
+		  <Intellectual>4</Intellectual>
+		</aptitudes>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_BaseSkillChipItem" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_SpacerSkillChip_Intellectual</defName>
+		<label>skill chip (intellectual)</label>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				<installSound>EnergyShield_Reset</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_SkillChipSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_SpacerSkillChip_Intellectual</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_SpacerSkillChip_Intellectual</li>
+					<li>LTS_UltraSkillChip_Intellectual</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+	<HediffDef ParentName="LTS_BaseSkillChipHediff" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_UltraSkillChip_Intellectual</defName>
+		<label>ultra skill chip (intellectual)</label>
+		<aptitudes>
+		  <Intellectual>8</Intellectual>
+		</aptitudes>
+	</HediffDef>
+	
+	<ThingDef ParentName="LTS_BaseUltraSkillChipItem" MayRequire="smartkar.athenaframework,ludeon.rimworld.anomaly">
+		<defName>LTS_UltraSkillChip_Intellectual</defName>
+		<label>ultra skill chip (intellectual)</label>
+		<comps>
+			<li Class="AthenaFramework.CompProperties_UseEffectHediffModule">
+				<ejectable>true</ejectable>
+				<installSound>EnergyShield_Reset</installSound>
+				<ejectSound>Standard_Reload</ejectSound>
+				<requiredCapacity>1</requiredCapacity>
+				<slotIDs>
+					<li>LTS_SkillChipSlot</li>
+				</slotIDs>
+				<hediffs>
+					<li>LTS_UltraSkillChip_Intellectual</li>
+				</hediffs>
+				<excludeIDs>
+					<li>LTS_SpacerSkillChip_Intellectual</li>
+					<li>LTS_UltraSkillChip_Intellectual</li>
+				</excludeIDs>
+			</li>
+		</comps>
+	</ThingDef>
+	
+</Defs>

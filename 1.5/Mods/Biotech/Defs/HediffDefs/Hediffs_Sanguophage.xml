@@ -1,0 +1,491 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--Sangophage bionics-->
+  
+  <!--Sangophage base-->
+  
+  <ThingCategoryDef MayRequire="ludeon.rimworld.biotech">
+	<defName>LTS_BodyPartsSangophage</defName>
+	<label>sangophage</label>
+	<parent>BodyParts</parent>
+  </ThingCategoryDef>
+  
+  <ThingDef Name="BodyPartSangophageBase" ParentName="BodyPartBase" Abstract="True" MayRequire="ludeon.rimworld.biotech">
+    <techLevel>Spacer</techLevel>
+    <thingCategories>
+      <li>LTS_BodyPartsSangophage</li>
+    </thingCategories>
+    <graphicData>
+      <texPath>Things/Item/Health/HealthItem</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.80</drawSize>
+      <color>(118,64,57)</color>
+    </graphicData>
+    <tradeTags>
+      <li>Bionic</li>
+    </tradeTags>
+    <techHediffsTags IsNull="True"/>
+    <statBases>
+      <WorkToMake>26000</WorkToMake>
+    </statBases>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedHealthItemBionic</unfinishedThingDef>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>I_SanguophageImplants</researchPrerequisite>
+      <recipeUsers>
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <displayPriority>300</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+  
+  <RecipeDef Name="SurgeryInstallImplantSangophageBase" ParentName="SurgeryInstallImplantBase" Abstract="True" MayRequire="ludeon.rimworld.biotech">
+    <workerClass>LTS_Implants.Recipe_InstallImplantNeedingGene</workerClass>
+  </RecipeDef>
+  
+  <!--hemo-fangs-->
+  
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="ludeon.rimworld.biotech">
+    <defName>HemoFangs</defName>
+    <label>hemo-fangs</label>
+    <labelNoun>a set of hemo-fangs</labelNoun>
+    <description>An installed set of hemo-fangs.</description>
+    <descriptionHyperlinks><ThingDef>HemoFangs</ThingDef></descriptionHyperlinks>
+    <!--<addedPartProps>
+      <solid>true</solid>
+    </addedPartProps>-->
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>hemo-fangs</label>
+            <capacities>
+              <li>HemoBite</li>
+            </capacities>
+            <power>15</power>
+            <cooldownTime>2</cooldownTime>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <spawnThingOnRemoved>HemoFangs</spawnThingOnRemoved>
+	<duplicationAllowed>false</duplicationAllowed>
+  </HediffDef>
+
+  <ThingDef ParentName="BodyPartSangophageBase" MayRequire="ludeon.rimworld.biotech">
+    <defName>HemoFangs</defName>
+    <label>hemo-fangs</label>
+	<description>A pair of retractable, spring-loaded plasteel canines, connected to a vaccum pump. The user can bite an enemy, extend the fangs, and suck the blood from the target, converting it directly into a moderate amount of hemogen.\n\nCan only be installed on pawns with the hemogenic gene.<!-- Grants no benefit to a pawn without this gene.--></description>
+    <descriptionHyperlinks><RecipeDef>InstallHemoFangs</RecipeDef></descriptionHyperlinks>
+    <thingSetMakerTags><li>RewardStandardLowFreq</li></thingSetMakerTags>
+    <costList>
+      <Plasteel>15</Plasteel>
+	  <Gold>5</Gold>
+      <ComponentSpacer>4</ComponentSpacer>
+	  <HemogenPack>5</HemogenPack>
+    </costList>
+    <violentTechHediff>true</violentTechHediff>
+    <techHediffsTags>
+      <li>AdvancedWeapon</li>
+    </techHediffsTags>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantSangophageBase" MayRequire="ludeon.rimworld.biotech">
+    <defName>InstallHemoFangs</defName>
+    <label>install hemo-fangs</label>
+    <description>Install hemo-fangs.</description>
+    <descriptionHyperlinks>
+      <ThingDef>HemoFangs</ThingDef>
+      <HediffDef>HemoFangs</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing hemo-fangs.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HemoFangs</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>HemoFangs</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyPartGroups>
+      <li>Teeth</li>
+    </appliedOnFixedBodyPartGroups>
+    <addsHediff>HemoFangs</addsHediff>
+	<modExtensions>
+      <li Class="LTS_Implants.LTS_IModExtension">
+		<LTS_Genes><li>Hemogenic</li></LTS_Genes>
+	  </li>
+    </modExtensions>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ludeon.rimworld.biotech">
+    <defName>RemoveHemoFangs</defName>
+    <label>remove hemo-fangs</label>
+    <description>Remove hemo-fangs.</description>
+    <descriptionHyperlinks>
+      <ThingDef>HemoFangs</ThingDef>
+      <HediffDef>HemoFangs</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing hemo-fangs.</jobString>
+    <removesHediff>HemoFangs</removesHediff>
+  </RecipeDef>
+  
+  <!--Hemogenic microcompressor-->
+  
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="ludeon.rimworld.biotech">
+    <defName>HemogenicMicrocompressor</defName>
+    <label>hemogenic microcompressor</label>
+    <labelNoun>a hemogenic microcompressor</labelNoun>
+    <description>An installed hemogenic microcompressor.</description>
+    <descriptionHyperlinks><ThingDef>HemogenicMicrocompressor</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>HemogenicMicrocompressor</spawnThingOnRemoved>
+	<stages>
+      <li>
+        <statOffsets>
+          <BaseHemogenOffset>0.5</BaseHemogenOffset>
+        </statOffsets>
+      </li>
+    </stages>
+	<duplicationAllowed>false</duplicationAllowed>
+  </HediffDef>
+  
+  <ThingDef ParentName="BodyPartSangophageBase" MayRequire="ludeon.rimworld.biotech">
+    <defName>HemogenicMicrocompressor</defName>
+    <label>hemogenic microcompressor</label>
+    <description>An advanced biorefinery that folds and compresses hemogen into a denser state, allowing a sangophage to store more within their body.\n\nCan only be installed on pawns with the hemogenic gene.</description>
+    <descriptionHyperlinks><RecipeDef>InstallHemogenicMicrocompressor</RecipeDef></descriptionHyperlinks>
+    <thingSetMakerTags><li>RewardStandardLowFreq</li></thingSetMakerTags>
+    <costList>
+      <Plasteel>15</Plasteel>
+	  <Gold>5</Gold>
+      <ComponentSpacer>4</ComponentSpacer>
+	  <HemogenPack>5</HemogenPack>
+    </costList>
+    <!--<recipeMaker>
+      <researchPrerequisite>RH_RepairHubsResearch</researchPrerequisite>
+    </recipeMaker>-->
+  </ThingDef>
+  
+  <RecipeDef ParentName="SurgeryInstallImplantSangophageBase" MayRequire="ludeon.rimworld.biotech">
+    <defName>InstallHemogenicMicrocompressor</defName>
+    <label>install hemogenic microcompressor</label>
+    <description>Install a hemogenic microcompressor.</description>
+    <descriptionHyperlinks>
+      <ThingDef>HemogenicMicrocompressor</ThingDef>
+      <HediffDef>HemogenicMicrocompressor</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing hemogenic microcompressor.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HemogenicMicrocompressor</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>HemogenicMicrocompressor</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>HemogenicMicrocompressor</addsHediff>
+	<modExtensions>
+      <li Class="LTS_Implants.LTS_IModExtension">
+		<LTS_Genes><li>Hemogenic</li></LTS_Genes>
+		<LTS_HemogenMaxOffset>0.5</LTS_HemogenMaxOffset>
+	  </li>
+    </modExtensions>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ludeon.rimworld.biotech">
+	<workerClass>LTS_Implants.Recipe_RemoveImplantWithMaxHemogenEffect</workerClass>
+    <defName>RemoveHemogenicMicrocompressor</defName>
+    <label>remove hemogenic microcompressor</label>
+    <description>Remove hemogenic microcompressor.</description>
+    <descriptionHyperlinks>
+      <ThingDef>HemogenicMicrocompressor</ThingDef>
+      <HediffDef>HemogenicMicrocompressor</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing hemogenic microcompressor.</jobString>
+    <removesHediff>HemogenicMicrocompressor</removesHediff>
+	<modExtensions>
+      <li Class="LTS_Implants.LTS_IModExtension">
+		<LTS_HemogenMaxOffset>-0.5</LTS_HemogenMaxOffset>
+	  </li>
+    </modExtensions>
+  </RecipeDef>
+  
+  <!--Hemogenic activator-->
+  
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="ludeon.rimworld.biotech">
+    <defName>HemogenicActivator</defName>
+    <label>hemogenic activator</label>
+    <labelNoun>a hemogenic activator</labelNoun>
+    <description>An installed hemogenic activator.</description>
+    <descriptionHyperlinks><ThingDef>HemogenicActivator</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>HemogenicActivator</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <statOffsets>
+          <HemogenGainFactor>0.5</HemogenGainFactor>
+        </statOffsets>
+      </li>
+    </stages>
+	<duplicationAllowed>false</duplicationAllowed>
+  </HediffDef>
+  
+  <ThingDef ParentName="BodyPartSangophageBase" MayRequire="ludeon.rimworld.biotech">
+    <defName>HemogenicActivator</defName>
+    <label>hemogenic activator</label>
+    <description>An improved set of artificial hemogen glands that allow a sangophage to more efficiently convert blood into hemogen.\n\nCan only be installed on pawns with the hemogenic gene.</description>
+    <descriptionHyperlinks><RecipeDef>InstallHemogenicActivator</RecipeDef></descriptionHyperlinks>
+    <thingSetMakerTags><li>RewardStandardLowFreq</li></thingSetMakerTags>
+    <costList>
+      <Plasteel>15</Plasteel>
+	  <Gold>5</Gold>
+      <ComponentSpacer>4</ComponentSpacer>
+	  <HemogenPack>5</HemogenPack>
+    </costList>
+    <!--<recipeMaker>
+      <researchPrerequisite>RH_RepairHubsResearch</researchPrerequisite>
+    </recipeMaker>-->
+  </ThingDef>
+  
+  <RecipeDef ParentName="SurgeryInstallImplantSangophageBase" MayRequire="ludeon.rimworld.biotech">
+    <defName>InstallHemogenicActivator</defName>
+    <label>install hemogenic activator</label>
+    <description>Install a hemogenic activator.</description>
+    <descriptionHyperlinks>
+      <ThingDef>HemogenicActivator</ThingDef>
+      <HediffDef>HemogenicActivator</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing hemogenic activator.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HemogenicActivator</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>HemogenicActivator</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>HemogenicActivator</addsHediff>
+	<modExtensions>
+      <li Class="LTS_Implants.LTS_IModExtension">
+		<LTS_Genes><li>Hemogenic</li></LTS_Genes>
+	  </li>
+    </modExtensions>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ludeon.rimworld.biotech">
+    <defName>RemoveHemogenicActivator</defName>
+    <label>remove hemogenic activator</label>
+    <description>Remove hemogenic activator.</description>
+    <descriptionHyperlinks>
+      <ThingDef>HemogenicActivator</ThingDef>
+      <HediffDef>HemogenicActivator</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing hemogenic activator.</jobString>
+    <removesHediff>HemogenicActivator</removesHediff>
+  </RecipeDef>
+  
+  <!--Deathrest capacitor-->
+  
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="ludeon.rimworld.biotech">
+    <defName>DeathrestCapacitor</defName>
+    <label>deathrest capacitor</label>
+    <labelNoun>a deathrest capacitor</labelNoun>
+    <description>An installed deathrest capacitor.</description>
+    <descriptionHyperlinks><ThingDef>DeathrestCapacitor</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>DeathrestCapacitor</spawnThingOnRemoved>
+	<stages>
+      <li>
+        <statFactors>
+          <!--<DeathrestIntervalFactor>1.2</DeathrestIntervalFactor>-->
+		  <DeathrestIntervalFactor>1.2</DeathrestIntervalFactor>
+        </statFactors>
+      </li>
+    </stages>
+	<duplicationAllowed>false</duplicationAllowed>
+  </HediffDef>
+  
+  <ThingDef ParentName="BodyPartSangophageBase" MayRequire="ludeon.rimworld.biotech">
+    <defName>DeathrestCapacitor</defName>
+    <label>deathrest capacitor</label>
+    <description>Releases a constant supply of saguine chemicals and specialised mechanites that slow down deathrest degredation.\n\nCan only be installed on pawns with the deathrest gene.</description>
+    <descriptionHyperlinks><RecipeDef>InstallDeathrestCapacitor</RecipeDef></descriptionHyperlinks>
+    <thingSetMakerTags><li>RewardStandardLowFreq</li></thingSetMakerTags>
+    <costList>
+      <Plasteel>15</Plasteel>
+	  <Gold>5</Gold>
+      <ComponentSpacer>4</ComponentSpacer>
+	  <HemogenPack>5</HemogenPack>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites Inherit="False"><li>I_SanguophageImplants</li><li>Deathrest</li></researchPrerequisites>
+	  <researchPrerequisite Inherit="False"></researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
+  
+  <RecipeDef ParentName="SurgeryInstallImplantSangophageBase" MayRequire="ludeon.rimworld.biotech">
+    <defName>InstallDeathrestCapacitor</defName>
+    <label>install deathrest capacitor</label>
+    <description>Install a deathrest capacitor.</description>
+    <descriptionHyperlinks>
+      <ThingDef>DeathrestCapacitor</ThingDef>
+      <HediffDef>DeathrestCapacitor</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing deathrest capacitor.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>DeathrestCapacitor</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>DeathrestCapacitor</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>DeathrestCapacitor</addsHediff>
+	<modExtensions>
+      <li Class="LTS_Implants.LTS_IModExtension">
+		<LTS_Genes><li>Deathrest</li></LTS_Genes>
+	  </li>
+    </modExtensions>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ludeon.rimworld.biotech">
+    <defName>RemoveDeathrestCapacitor</defName>
+    <label>remove deathrest capacitor</label>
+    <description>Remove deathrest capacitor.</description>
+    <descriptionHyperlinks>
+      <ThingDef>DeathrestCapacitor</ThingDef>
+      <HediffDef>DeathrestCapacitor</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing deathrest capacitor.</jobString>
+    <removesHediff>DeathrestCapacitor</removesHediff>
+  </RecipeDef>
+  
+  <!--Deathrest Apparatus-->
+  
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="ludeon.rimworld.biotech">
+    <defName>DeathrestApparatus</defName>
+    <label>deathrest apparatus</label>
+    <labelNoun>a deathrest apparatus</labelNoun>
+    <description>An installed deathrest apparatus.</description>
+    <descriptionHyperlinks><ThingDef>DeathrestApparatus</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>DeathrestApparatus</spawnThingOnRemoved>
+	<stages>
+      <li>
+        <statFactors>
+          <!--<DeathrestEffectivenessFactor>1.2</DeathrestEffectivenessFactor>-->
+		  <DeathrestEffectivenessFactor>1.2</DeathrestEffectivenessFactor>
+        </statFactors>
+      </li>
+    </stages>
+	<duplicationAllowed>false</duplicationAllowed>
+  </HediffDef>
+  
+  <ThingDef ParentName="BodyPartSangophageBase" MayRequire="ludeon.rimworld.biotech">
+    <defName>DeathrestApparatus</defName>
+    <label>deathrest apparatus</label>
+    <description>An artificial secondary vascular system that unseals during deathrest, vastly improving the rate of hemogenic circulation and deathrest regeneration.\n\nCan only be installed on pawns with the deathrest gene.</description>
+    <descriptionHyperlinks><RecipeDef>InstallDeathrestApparatus</RecipeDef></descriptionHyperlinks>
+    <thingSetMakerTags><li>RewardStandardLowFreq</li></thingSetMakerTags>
+    <costList>
+      <Plasteel>15</Plasteel>
+	  <Gold>5</Gold>
+      <ComponentSpacer>4</ComponentSpacer>
+	  <HemogenPack>5</HemogenPack>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites Inherit="False"><li>I_SanguophageImplants</li><li>Deathrest</li></researchPrerequisites>
+	  <researchPrerequisite Inherit="False"></researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
+  
+  <RecipeDef ParentName="SurgeryInstallImplantSangophageBase" MayRequire="ludeon.rimworld.biotech">
+    <defName>InstallDeathrestApparatus</defName>
+    <label>install deathrest apparatus</label>
+    <description>Install a deathrest apparatus.</description>
+    <descriptionHyperlinks>
+      <ThingDef>DeathrestApparatus</ThingDef>
+      <HediffDef>DeathrestApparatus</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing deathrest apparatus.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>DeathrestApparatus</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>DeathrestApparatus</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>DeathrestApparatus</addsHediff>
+	<modExtensions>
+      <li Class="LTS_Implants.LTS_IModExtension">
+		<LTS_Genes><li>Deathrest</li></LTS_Genes>
+	  </li>
+    </modExtensions>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ludeon.rimworld.biotech">
+    <defName>RemoveDeathrestApparatus</defName>
+    <label>remove deathrest apparatus</label>
+    <description>Remove deathrest apparatus.</description>
+    <descriptionHyperlinks>
+      <ThingDef>DeathrestApparatus</ThingDef>
+      <HediffDef>DeathrestApparatus</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing deathrest apparatus.</jobString>
+    <removesHediff>DeathrestApparatus</removesHediff>
+  </RecipeDef>
+  
+</Defs>

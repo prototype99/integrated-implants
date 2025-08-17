@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <PawnRelationDef>
+    <workerClass>PawnRelationWorker</workerClass>
+    <defName>PsychicBeguileObsessed</defName>
+    <label>obsessed</label>
+    <importance>300</importance>
+    <opinionOffset>150</opinionOffset>
+    <implied>false</implied>
+    <reflexive>false</reflexive>
+	<removeOnDeath>true</removeOnDeath>
+  </PawnRelationDef>
+  
+</Defs>

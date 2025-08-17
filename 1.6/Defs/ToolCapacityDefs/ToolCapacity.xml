@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<Defs>
+
+  <ToolCapacityDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>HemoBite</defName>
+    <label>hemo bite</label>
+  </ToolCapacityDef>
+
+  <ToolCapacityDef>
+    <defName>StabToxic</defName>
+    <label>toxic stab</label>
+  </ToolCapacityDef>
+
+</Defs>

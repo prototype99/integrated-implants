@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Patch>
+	<Operation Class="PatchOperationSequence">
+			<operations>
+				
+				<li Class="PatchOperationRemove" MayRequire="vat.epoeforked, FrozenSnowFox.AdvancedBionicsExpansion">
+					<xpath>Defs/HediffDef[@MayRequire="vat.epoeforked" and descriptionHyperlinks/ThingDef="AdvancedBionicArm"]</xpath>
+				</li>
+				<li Class="PatchOperationRemove" MayRequire="vat.epoeforked, FrozenSnowFox.AdvancedBionicsExpansion">
+					<xpath>Defs/HediffDef[@MayRequire="vat.epoeforked" and descriptionHyperlinks/ThingDef="PowerArm"]</xpath>
+				</li>
+				<li Class="PatchOperationRemove" MayRequire="vat.epoeforked, FrozenSnowFox.AdvancedBionicsExpansion">
+					<xpath>Defs/HediffDef[@MayRequire="vat.epoeforked" and descriptionHyperlinks/ThingDef="AdvancedPowerArm"]</xpath>
+				</li>
+				<li Class="PatchOperationRemove" MayRequire="vat.epoeforked, FrozenSnowFox.AdvancedBionicsExpansion">
+					<xpath>Defs/RecipeDef[@MayRequire="vat.epoeforked" and descriptionHyperlinks/ThingDef="AdvancedBionicArm"]</xpath>
+				</li>
+				<li Class="PatchOperationRemove" MayRequire="vat.epoeforked, FrozenSnowFox.AdvancedBionicsExpansion">
+					<xpath>Defs/RecipeDef[@MayRequire="vat.epoeforked" and descriptionHyperlinks/ThingDef="PowerArm"]</xpath>
+				</li>
+				<li Class="PatchOperationRemove" MayRequire="vat.epoeforked, FrozenSnowFox.AdvancedBionicsExpansion">
+					<xpath>Defs/RecipeDef[@MayRequire="vat.epoeforked" and descriptionHyperlinks/ThingDef="AdvancedPowerArm"]</xpath>
+				</li>
+				
+			</operations>
+	</Operation>
+</Patch>

@@ -1,0 +1,817 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--Mechinator implants-->
+
+  <!--Signal Booster-->
+
+  <ThingDef Abstract="True" Name="SignalBoosterBase" ParentName="MechanitorImplantCraftableBase" MayRequire="ludeon.rimworld.biotech">
+    <descriptionHyperlinks><HediffDef>SignalBoosterImplant</HediffDef></descriptionHyperlinks>
+    <statBases>
+      <MaxInstallCount>3</MaxInstallCount>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="SignalBoosterBase" MayRequire="ludeon.rimworld.biotech">
+    <defName>SignalBooster</defName>
+    <label>signal booster (standard)</label>
+    <description>A neural implant which gives a mechanitor 3 additional bandwidth. Additionally, the signal booster increases the signal radius of the mechanitor by 3 tiles.\n\nThis standard-tier signal booster can only increase the bandwidth by up to 9. To go higher, a higher-tier signal booster implant must be used.\n\nIt can be self-installed without surgery.\n\nThis implant can be installed up to 3 times to increase its effect.</description>
+    <costList>
+      <SignalChip>1</SignalChip>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>StandardMechtech</researchPrerequisite>
+    </recipeMaker>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <compClass>CompUsableImplant</compClass>
+        <useJob>UseItem</useJob>
+        <useLabel>Implant booster</useLabel>
+        <userMustHaveHediff>MechlinkImplant</userMustHaveHediff>
+      </li>
+      <li Class="CompProperties_UseEffectInstallImplant">
+        <hediffDef>SignalBoosterImplant</hediffDef>
+        <bodyPart>Brain</bodyPart>
+        <canUpgrade>true</canUpgrade>
+        <maxSeverity>3</maxSeverity>
+      </li>
+    </comps>
+  </ThingDef>
+  
+  <ThingDef ParentName="SignalBoosterBase" MayRequire="ludeon.rimworld.biotech">
+    <defName>SignalBoosterHigh</defName>
+    <label>signal booster (high)</label>
+    <description>A neural implant which gives a mechanitor 3 additional bandwidth. Additionally, the signal booster increases the signal radius of the mechanitor by 3 tiles.\n\nThis high-tier signal booster can only increase the bandwidth by up to 18. To go higher, a higher-tier signal booster implant must be used.\n\nIt can be self-installed without surgery.\n\nThis implant can be installed up to 3 times to increase its effect.</description>
+    <costList>
+      <PowerfocusChip>1</PowerfocusChip>
+      <ComponentIndustrial>3</ComponentIndustrial>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>HighMechtech</researchPrerequisite>
+    </recipeMaker>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <compClass>CompUsableImplant</compClass>
+        <useJob>UseItem</useJob>
+        <useLabel>Implant high booster</useLabel>
+        <userMustHaveHediff>MechlinkImplant</userMustHaveHediff>
+      </li>
+      <li Class="CompProperties_UseEffectInstallImplant">
+        <hediffDef>SignalBoosterImplant</hediffDef>
+        <bodyPart>Brain</bodyPart>
+        <canUpgrade>true</canUpgrade>
+		<requiresExistingHediff>true</requiresExistingHediff>
+        <minSeverity>3</minSeverity>
+		<maxSeverity>6</maxSeverity>
+      </li>
+    </comps>
+  </ThingDef>
+  
+  <ThingDef ParentName="SignalBoosterBase" MayRequire="ludeon.rimworld.biotech">
+    <defName>SignalBoosterUltra</defName>
+    <label>signal booster (ultra)</label>
+    <description>A neural implant which gives a mechanitor 3 additional bandwidth. Additionally, the signal booster increases the signal radius of the mechanitor by 3 tiles.\n\nThis ultra-tier signal booster can increase the bandwidth by up to 27.\n\nIt can be self-installed without surgery.\n\nThis implant can be installed up to 3 times to increase its effect.</description>
+    <costList>
+      <NanostructuringChip>1</NanostructuringChip>
+      <ComponentSpacer>6</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>UltraMechtech</researchPrerequisite>
+    </recipeMaker>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <compClass>CompUsableImplant</compClass>
+        <useJob>UseItem</useJob>
+        <useLabel>Implant ultra booster</useLabel>
+        <userMustHaveHediff>MechlinkImplant</userMustHaveHediff>
+      </li>
+      <li Class="CompProperties_UseEffectInstallImplant">
+        <hediffDef>SignalBoosterImplant</hediffDef>
+        <bodyPart>Brain</bodyPart>
+        <canUpgrade>true</canUpgrade>
+        <requiresExistingHediff>true</requiresExistingHediff>
+        <minSeverity>6</minSeverity>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <HediffDef MayRequire="ludeon.rimworld.biotech">
+    <defName>SignalBoosterImplant</defName>
+    <hediffClass>Hediff_Level</hediffClass>
+    <descriptionHyperlinks><ThingDef>SignalBooster</ThingDef></descriptionHyperlinks>
+    <label>signal booster</label>
+    <description>An implant which increases a mechanitor's bandwidth and signal radius.\n\nThis implant can be installed up to 9 times to increase its effect.</description>
+    <defaultLabelColor>(0.6, 0.6, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <priceImpact>true</priceImpact>
+    <initialSeverity>1</initialSeverity> <!-- Severity is bound to level of implant -->
+    <minSeverity>0</minSeverity>
+    <maxSeverity>9</maxSeverity>
+    <keepOnBodyPartRestoration>True</keepOnBodyPartRestoration>
+    <levelIsQuantity>true</levelIsQuantity>
+    <stages>
+      <li>
+        <minSeverity>1</minSeverity>
+        <statOffsets>
+          <MechBandwidth>3</MechBandwidth>
+		  <MechRemoteControlDistanceOffset>2</MechRemoteControlDistanceOffset>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>2</minSeverity>
+        <statOffsets>
+          <MechBandwidth>6</MechBandwidth>
+		  <MechRemoteControlDistanceOffset>3</MechRemoteControlDistanceOffset>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+        <statOffsets>
+          <MechBandwidth>9</MechBandwidth>
+		  <MechRemoteControlDistanceOffset>9</MechRemoteControlDistanceOffset>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>4</minSeverity>
+        <statOffsets>
+          <MechBandwidth>12</MechBandwidth>
+		  <MechRemoteControlDistanceOffset>12</MechRemoteControlDistanceOffset>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>5</minSeverity>
+        <statOffsets>
+          <MechBandwidth>15</MechBandwidth>
+		  <MechRemoteControlDistanceOffset>15</MechRemoteControlDistanceOffset>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>6</minSeverity>
+        <statOffsets>
+          <MechBandwidth>18</MechBandwidth>
+		  <MechRemoteControlDistanceOffset>18</MechRemoteControlDistanceOffset>
+        </statOffsets>
+      </li>
+	  <li>
+        <minSeverity>7</minSeverity>
+        <statOffsets>
+          <MechBandwidth>21</MechBandwidth>
+		  <MechRemoteControlDistanceOffset>21</MechRemoteControlDistanceOffset>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>8</minSeverity>
+        <statOffsets>
+          <MechBandwidth>24</MechBandwidth>
+		  <MechRemoteControlDistanceOffset>24</MechRemoteControlDistanceOffset>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>9</minSeverity>
+        <statOffsets>
+          <MechBandwidth>27</MechBandwidth>
+		  <MechRemoteControlDistanceOffset>27</MechRemoteControlDistanceOffset>
+        </statOffsets>
+      </li>
+    </stages>
+	<duplicationAllowed>false</duplicationAllowed>
+  </HediffDef>
+  
+  <!--Warprogrammer Interface-->
+
+  <ThingDef ParentName="ControlSublinkBase" MayRequire="ludeon.rimworld.biotech">
+    <defName>WarprogrammerInterface</defName>
+    <label>warprogrammer interface</label>
+    <description>A neural implant which allows for the uploading of specialised tactical protocols to any mechanoids controlled by the mechanitor. The bonuses granted to mechs melee and ranged abilities further scale with the mechanitor's own intellectual and melee/shooting skill.\n\nIt can be self-installed without surgery.\n\nThis implant can be installed up to 3 times to increase its effect.</description>
+    <costList>
+      <NanostructuringChip>1</NanostructuringChip>
+      <ComponentSpacer>6</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>UltraMechtech</researchPrerequisite>
+    </recipeMaker>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <compClass>CompUsableImplant</compClass>
+        <useJob>UseItem</useJob>
+        <useLabel>Implant warprogrammer interface</useLabel>
+        <userMustHaveHediff>MechlinkImplant</userMustHaveHediff>
+      </li>
+      <li Class="CompProperties_UseEffectInstallImplant">
+        <hediffDef>WarprogrammerInterfaceImplant</hediffDef>
+        <bodyPart>Brain</bodyPart>
+        <canUpgrade>true</canUpgrade>
+        <maxSeverity>3</maxSeverity>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <HediffDef MayRequire="ludeon.rimworld.biotech">
+    <defName>WarprogrammerInterfaceImplant</defName>
+    <hediffClass>Hediff_Level</hediffClass>
+    <descriptionHyperlinks><ThingDef>WarprogrammerInterface</ThingDef></descriptionHyperlinks>
+    <label>warprogrammer interface</label>
+    <description>An implant which increases the melee and ranged abilities of a mechanitor's mechs, further scaling with the mechanitor's own intellectual and melee/shooting skill.\n\nThis implant can be installed up to 3 times to increase its effect.</description>
+    <defaultLabelColor>(0.6, 0.6, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <priceImpact>true</priceImpact>
+    <initialSeverity>1</initialSeverity> <!-- Severity is bound to level of implant -->
+    <minSeverity>0</minSeverity>
+    <maxSeverity>3</maxSeverity>
+    <keepOnBodyPartRestoration>True</keepOnBodyPartRestoration>
+    <levelIsQuantity>true</levelIsQuantity>
+    <stages>
+      <li>
+        <minSeverity>1</minSeverity>
+        <statOffsets>
+          <ShootingAccuracyPawnOffsetMech>1</ShootingAccuracyPawnOffsetMech>
+		  <AimingDelayFactorOffsetMech>-0.1</AimingDelayFactorOffsetMech>
+		  <MeleeHitChanceOffsetMech>1</MeleeHitChanceOffsetMech>
+		  <MeleeDodgeChanceOffsetMech>1</MeleeDodgeChanceOffsetMech>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>2</minSeverity>
+        <statOffsets>
+          <ShootingAccuracyPawnOffsetMech>2</ShootingAccuracyPawnOffsetMech>
+		  <AimingDelayFactorOffsetMech>-0.2</AimingDelayFactorOffsetMech>
+		  <MeleeHitChanceOffsetMech>2</MeleeHitChanceOffsetMech>
+		  <MeleeDodgeChanceOffsetMech>2</MeleeDodgeChanceOffsetMech>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+        <statOffsets>
+          <ShootingAccuracyPawnOffsetMech>3</ShootingAccuracyPawnOffsetMech>
+		  <AimingDelayFactorOffsetMech>-0.3</AimingDelayFactorOffsetMech>
+		  <MeleeHitChanceOffsetMech>3</MeleeHitChanceOffsetMech>
+		  <MeleeDodgeChanceOffsetMech>3</MeleeDodgeChanceOffsetMech>
+        </statOffsets>
+      </li>
+	</stages>
+	<duplicationAllowed>false</duplicationAllowed>
+  </HediffDef>
+  
+  <!--Mechhive satellite uplink -->
+  
+  <ThingDef ParentName="MechanitorImplantCraftableBase" MayRequire="ludeon.rimworld.biotech,ludeon.rimworld.royalty">
+    <defName>MechhiveSatelliteUplink</defName>
+    <label>mechhive satellite uplink</label>
+    <description>A neural implant which allows the mechanitor to psychically seize an overhead orbital platform, causing it to drop a mechanoid combat cluster at the targeted point. The cluster may include any mixture of mechanoids and mech defense structures. the mech will indiscriminately attack any human they see - including the one that summoned them. Due to the prodigeous amount of power this takes, the psychic centres of the mechanitors brain will be overloaded, causing them to fall into a 24 hour psychic coma.\n\nThis implant can be self-installed without surgery.\n\nThis implant can be installed up to 3 times to decrease it's cooldown time.</description>
+    <descriptionHyperlinks><HediffDef>RemoteRepairerImplant</HediffDef></descriptionHyperlinks>
+    <costList>
+      <PowerfocusChip>1</PowerfocusChip>
+      <ComponentIndustrial>3</ComponentIndustrial>
+	  <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <statBases>
+      <MaxInstallCount>3</MaxInstallCount>
+    </statBases>
+    <recipeMaker>
+      <researchPrerequisite>HighMechtech</researchPrerequisite>
+    </recipeMaker>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <compClass>CompUsableImplant</compClass>
+        <useJob>UseItem</useJob>
+        <useLabel>Implant {0_label}</useLabel>
+        <userMustHaveHediff>MechlinkImplant</userMustHaveHediff>
+      </li>
+      <li Class="CompProperties_UseEffectInstallImplant">
+        <hediffDef>MechhiveSatelliteUplinkImplant</hediffDef>
+        <bodyPart>Brain</bodyPart>
+        <canUpgrade>true</canUpgrade>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <HediffDef MayRequire="ludeon.rimworld.biotech,ludeon.rimworld.royalty">
+    <defName>MechhiveSatelliteUplinkImplant</defName>
+    <hediffClass>Hediff_Level</hediffClass>
+    <descriptionHyperlinks><ThingDef>MechhiveSatelliteUplink</ThingDef></descriptionHyperlinks>
+    <label>mechhive satellite uplink</label>
+    <description>A neural implant which allows the mechanitor to call in a hostile mech cluster. The user psychically seize an overhead orbital platform, overloading their psychic centers in the process and falling into a 24 hour coma.\n\nThis implant can be installed up to 3 times to decrease it's cooldown.</description>
+    <descriptionShort>An implant which allows the user to call in a hostile mech cluster. This can be installed up to 3 times.</descriptionShort>
+    <defaultLabelColor>(0.6, 0.6, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <priceImpact>true</priceImpact>
+    <initialSeverity>1</initialSeverity>
+    <minSeverity>0</minSeverity>
+    <maxSeverity>3</maxSeverity>
+    <keepOnBodyPartRestoration>True</keepOnBodyPartRestoration>
+    <levelIsQuantity>true</levelIsQuantity>
+    <comps>
+      <li Class="HediffCompProperties_GiveAbility">
+        <abilityDefs>
+          <li>MechhiveSatelliteUplink</li>
+        </abilityDefs>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <minSeverity>1</minSeverity> <!--Cooldown of 60(1 years)/45/30 days? 3600000/3600000/1800000 ticks. maybe 3600000 should be the stat and cooldown multiplier stats should be 100%, 75%, 50%MechhiveSatelliteUplinkCooldownFactor-->
+		<statFactors>
+          <MechhiveSatelliteUplinkCooldownFactor>1</MechhiveSatelliteUplinkCooldownFactor>
+        </statFactors>
+      </li>
+      <li>
+        <minSeverity>2</minSeverity>
+		<statFactors>
+          <MechhiveSatelliteUplinkCooldownFactor>0.75</MechhiveSatelliteUplinkCooldownFactor>
+        </statFactors>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+		<statFactors>
+          <MechhiveSatelliteUplinkCooldownFactor>0.5</MechhiveSatelliteUplinkCooldownFactor>
+        </statFactors>
+      </li>
+    </stages>
+	<duplicationAllowed>false</duplicationAllowed>
+  </HediffDef>
+
+  <AbilityDef MayRequire="ludeon.rimworld.biotech,ludeon.rimworld.royalty">
+    <defName>MechhiveSatelliteUplink</defName>
+	<abilityClass>Ability</abilityClass>
+	
+	<!--<abilityClass>LTS_Implants.AbilityWithCooldownMultiplier</abilityClass>
+	<abilityClass>Ability</abilityClass>-->
+    <label>provoke mech cluster</label>
+    <description>psychically seize an overhead orbital platform, causing it to drop a mechanoid combat cluster at the targeted point. The cluster may include any mixture of mechanoids and mech defense structures. the mech will indiscriminately attack any human they see - including the one that summoned them. Due to the prodigeous amount of power this takes, the psychic centres of the mechanitors brain will be overloaded, causing them to fall into a 24 hour psychic coma.</description>
+    <iconPath>UI/MechhiveSatelliteUplink</iconPath>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <showPsycastEffects>False</showPsycastEffects>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <hotKey>Misc12</hotKey>
+    <uiOrder>3</uiOrder>
+	<statBases>
+      <Ability_Duration>1000</Ability_Duration> <!--I don't know what this is measured in but seemingly 1/1000s of a day-->
+    </statBases>
+	<comps>
+	  <li Class="CompProperties_AbilityGiveHediff">
+        <compClass>CompAbilityEffect_GiveHediff</compClass>
+        <hediffDef>PsychicComa</hediffDef>
+		<onlyBrain>True</onlyBrain>
+        <onlyApplyToSelf>True</onlyApplyToSelf>
+      </li>
+	  <li Class="LTS_Implants.CompProperties_AbilityMechCluster">
+        <compClass>LTS_Implants.CompAbilityEffect_MechCluster</compClass>
+		<displayRadius>23</displayRadius>
+        <clamorType>Ability</clamorType>
+        <clamorRadius>15</clamorRadius>
+      </li>
+    </comps>
+	<verbProperties>
+	  <verbClass>Verb_CastAbility</verbClass>
+	  <drawAimPie>true</drawAimPie>
+	  <useableInPocketMaps>false</useableInPocketMaps>
+      <warmupTime>3</warmupTime>
+	  <ai_AvoidFriendlyFireRadius>23</ai_AvoidFriendlyFireRadius>
+      <ai_IsBuildingDestroyer>true</ai_IsBuildingDestroyer>
+	  <soundAiming>OrbitalTargeter_Aiming</soundAiming>
+      <soundCast>OrbitalTargeter_Fire</soundCast>
+	  <onlyManualCast>true</onlyManualCast>
+      <range>44.9</range>
+	  <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetPawns>True</canTargetPawns>
+        <canTargetLocations>True</canTargetLocations>
+      </targetParams>
+    </verbProperties>
+	<cooldownTicksRange>3600000</cooldownTicksRange>
+	<confirmationDialogText>If you use the mechhive satellite uplink, the mechanitor will fall into a psychic coma for 24 hours.\n\nDo you really want to use the mechhive satellite uplink?</confirmationDialogText>
+  </AbilityDef>
+  
+  <!--Remote resurrector-->
+  
+  <ThingDef ParentName="MechanitorImplantCraftableBase" MayRequire="ludeon.rimworld.biotech">
+    <defName>RemoteResurrector</defName>
+    <label>remote resurrector</label>
+    <description>An implant which allows the mechanitor to externally supercharging a recently-killed, allied mechanoid's self-repair processes, provided they have enough bandwidth to take that mech under their control. The mechanoid will come back with some but not all of its wounds healed.\n\nThis implant can be self-installed without surgery.\n\nThis implant can be installed up to 3 times to increase its range.</description>
+    <descriptionHyperlinks><HediffDef>RemoteRepairerImplant</HediffDef></descriptionHyperlinks>
+    <costList>
+      <NanostructuringChip>1</NanostructuringChip>
+      <ComponentSpacer>5</ComponentSpacer>
+    </costList>
+    <statBases>
+      <MaxInstallCount>3</MaxInstallCount>
+    </statBases>
+    <recipeMaker>
+      <researchPrerequisite>UltraMechtech</researchPrerequisite>
+    </recipeMaker>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <compClass>CompUsableImplant</compClass>
+        <useJob>UseItem</useJob>
+        <useLabel>Implant {0_label}</useLabel>
+        <userMustHaveHediff>MechlinkImplant</userMustHaveHediff>
+      </li>
+      <li Class="CompProperties_UseEffectInstallImplant">
+        <hediffDef>RemoteResurrectorImplant</hediffDef>
+        <bodyPart>Brain</bodyPart>
+        <canUpgrade>true</canUpgrade>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <HediffDef MayRequire="ludeon.rimworld.biotech">
+    <defName>RemoteResurrectorImplant</defName>
+    <hediffClass>Hediff_Level</hediffClass>
+    <descriptionHyperlinks><ThingDef>RemoteResurrector</ThingDef></descriptionHyperlinks>
+    <label>remote resurrector</label>
+    <description>An implant which allows the mechanitor to externally supercharging a recently-killed, allied mechanoid's self-repair processes, provided they have enough bandwidth to take that mech under their control.\n\nThis implant can be self-installed without surgery.\n\nThis implant can be installed up to 3 times to increase its range.</description>
+    <defaultLabelColor>(0.6, 0.6, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <priceImpact>true</priceImpact>
+    <initialSeverity>1</initialSeverity>
+    <minSeverity>0</minSeverity>
+    <maxSeverity>3</maxSeverity>
+    <keepOnBodyPartRestoration>True</keepOnBodyPartRestoration>
+    <levelIsQuantity>true</levelIsQuantity>
+    <comps>
+      <li Class="HediffCompProperties_GiveAbility">
+        <abilityDefs>
+          <li>RemoteResurrect</li>
+        </abilityDefs>
+      </li>
+    </comps>
+    <stages>
+        <li>
+          <minSeverity>1</minSeverity>
+          <statOffsets>
+            <MechRemoteResurrectDistance>7.9</MechRemoteResurrectDistance>
+          </statOffsets>
+        </li>
+        <li>
+          <minSeverity>2</minSeverity>
+          <statOffsets>
+            <MechRemoteResurrectDistance>13.9</MechRemoteResurrectDistance>
+          </statOffsets>
+        </li>
+        <li>
+          <minSeverity>3</minSeverity>
+          <statOffsets>
+            <MechRemoteResurrectDistance>19.9</MechRemoteResurrectDistance>
+          </statOffsets>
+        </li>
+      </stages>
+	  <duplicationAllowed>false</duplicationAllowed>
+  </HediffDef>
+
+  <AbilityDef MayRequire="ludeon.rimworld.biotech">
+    <defName>RemoteResurrect</defName>
+    <label>resurrect mech</label>
+    <description>Resurrect a recently-killed, allied mechanoid by externally supercharging its self-repair processes. The mechanoid must have been dead for no more than 60 seconds and the mechinator must have the bandwidth spare to take the mechanoid under their control.</description>
+    <iconPath>UI/Abilities/MechResurrection</iconPath>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+	<warmupStartSound>MechResurrect_Warmup</warmupStartSound>
+	<canUseAoeToGetTargets>False</canUseAoeToGetTargets>
+	<warmupEffecter>MechanitorRessurectionWarmup</warmupEffecter>
+	<hostile>false</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <hotKey>Misc12</hotKey>
+    <uiOrder>5</uiOrder>
+	<comps>
+	  <li Class="LTS_Implants.CompProperties_MechanitorResurrectMech">
+	  <compClass>LTS_Implants.CompAbilityEffect_MechanitorResurrectMech</compClass>
+        <maxCorpseAgeTicks>3600</maxCorpseAgeTicks><!-- 60 seconds -->
+		<appliedEffecterDef>MechanitorMechResurrected</appliedEffecterDef><!--Doesn't seem to do anything-->
+		<resolveEffecterDef>MechanitorRessurectionResolve</resolveEffecterDef>
+      </li>
+    </comps>
+	<verbProperties>
+	  <verbClass>Verb_CastAbility</verbClass>
+	  <soundCast>MechResurrect_Cast</soundCast>
+      <warmupTime>4</warmupTime>
+	  <onlyManualCast>true</onlyManualCast>
+      <range>7.9</range>
+      <rangeStat>MechRemoteResurrectDistance</rangeStat>
+	  <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetCorpses>true</canTargetCorpses>
+        <canTargetAnimals>false</canTargetAnimals>
+        <canTargetHumans>false</canTargetHumans>
+        <canTargetMechs>true</canTargetMechs>
+      </targetParams>
+    </verbProperties>
+	<cooldownTicksRange>300000</cooldownTicksRange>
+  </AbilityDef>
+  
+  <!--Remote dominator-->
+  
+  <ThingDef ParentName="MechanitorImplantCraftableBase" MayRequire="ludeon.rimworld.biotech">
+    <defName>RemoteDominator</defName>
+    <label>remote dominator</label>
+    <description>An implant which allows the mechanitor to psychically attack and override a mechs IFF protocol, taking them under their control, provided the mechanoid is of a weight class lighter than superheavy and the mechanitor has enough bandwidth.\n\nThis implant can be self-installed without surgery.\n\nThis implant can be installed up to 3 times to increase its range.</description>
+    <descriptionHyperlinks><HediffDef>RemoteDominatorImplant</HediffDef></descriptionHyperlinks>
+    <costList>
+      <NanostructuringChip>1</NanostructuringChip>
+      <ComponentSpacer>5</ComponentSpacer>
+    </costList>
+    <statBases>
+      <MaxInstallCount>3</MaxInstallCount>
+    </statBases>
+    <recipeMaker>
+      <researchPrerequisite>UltraMechtech</researchPrerequisite>
+    </recipeMaker>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <compClass>CompUsableImplant</compClass>
+        <useJob>UseItem</useJob>
+        <useLabel>Implant {0_label}</useLabel>
+        <userMustHaveHediff>MechlinkImplant</userMustHaveHediff>
+      </li>
+      <li Class="CompProperties_UseEffectInstallImplant">
+        <hediffDef>RemoteDominatorImplant</hediffDef>
+        <bodyPart>Brain</bodyPart>
+        <canUpgrade>true</canUpgrade>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <HediffDef MayRequire="ludeon.rimworld.biotech">
+    <defName>RemoteDominatorImplant</defName>
+    <hediffClass>Hediff_Level</hediffClass>
+    <descriptionHyperlinks><ThingDef>RemoteDominator</ThingDef></descriptionHyperlinks>
+    <label>remote dominator</label>
+    <description>An implant which allows the mechanitor to psychically attack and override a mechs IFF protocol, taking them under their control, provided the mechanoid is of a weight class lighter than superheavy and the mechanitor has enough bandwidth.\n\nThis implant can be self-installed without surgery.\n\nThis implant can be installed up to 3 times to increase its range.</description>
+    <defaultLabelColor>(0.6, 0.6, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <priceImpact>true</priceImpact>
+    <initialSeverity>1</initialSeverity>
+    <minSeverity>0</minSeverity>
+    <maxSeverity>3</maxSeverity>
+    <keepOnBodyPartRestoration>True</keepOnBodyPartRestoration>
+    <levelIsQuantity>true</levelIsQuantity>
+    <comps>
+      <li Class="HediffCompProperties_GiveAbility">
+        <abilityDefs>
+          <li>RemoteDominate</li>
+        </abilityDefs>
+      </li>
+    </comps>
+    <stages>
+        <li>
+          <minSeverity>1</minSeverity>
+          <statOffsets>
+            <MechRemoteDominateDistance>7.9</MechRemoteDominateDistance>
+          </statOffsets>
+        </li>
+        <li>
+          <minSeverity>2</minSeverity>
+          <statOffsets>
+            <MechRemoteDominateDistance>13.9</MechRemoteDominateDistance>
+          </statOffsets>
+        </li>
+        <li>
+          <minSeverity>3</minSeverity>
+          <statOffsets>
+            <MechRemoteDominateDistance>19.9</MechRemoteDominateDistance>
+          </statOffsets>
+        </li>
+      </stages>
+	  <duplicationAllowed>false</duplicationAllowed>
+  </HediffDef>
+
+  <AbilityDef MayRequire="ludeon.rimworld.biotech">
+    <defName>RemoteDominate</defName>
+    <label>dominate mech</label>
+    <description>Take control of an enemy mechanoid. the mechanoid must be of a weight class lighter than superheavy and the mechinator must have the bandwidth spare to take the mechanoid under their control.</description>
+    <iconPath>UI/DominateMech</iconPath>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+	<warmupStartSound>MechResurrect_Warmup</warmupStartSound>
+	<canUseAoeToGetTargets>False</canUseAoeToGetTargets>
+	<warmupEffecter>ControlMech</warmupEffecter>
+	<hostile>true</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <hotKey>Misc12</hotKey>
+    <uiOrder>4</uiOrder>
+	<stunTargetWhileCasting>True</stunTargetWhileCasting>
+	<comps>
+	  <li Class="LTS_Implants.CompProperties_MechanitorDominateMech">
+	  <compClass>LTS_Implants.CompAbilityEffect_MechanitorDominateMech</compClass>
+      </li>
+    </comps>
+	<verbProperties>
+	  <verbClass>Verb_CastAbility</verbClass>
+	  <soundCast>ControlMech_Complete</soundCast>
+      <warmupTime>4</warmupTime>
+	  <onlyManualCast>true</onlyManualCast>
+      <range>7.9</range>
+      <rangeStat>MechRemoteDominateDistance</rangeStat>
+	  <requireLineOfSight>true</requireLineOfSight>
+	  <!--<invalidTargetPawn>psychic shock immune</invalidTargetPawn>-->
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetCorpses>false</canTargetCorpses>
+        <canTargetAnimals>false</canTargetAnimals>
+        <canTargetHumans>false</canTargetHumans>
+        <canTargetMechs>true</canTargetMechs>
+      </targetParams>
+    </verbProperties>
+	<cooldownTicksRange>300000</cooldownTicksRange>
+  </AbilityDef>
+  
+  <!--Mechwomb-->
+  
+  <ThingDef ParentName="MechanitorImplantCraftableBase" MayRequire="ludeon.rimworld.biotech">
+    <defName>Mechwomb</defName>
+    <label>mechwomb</label>
+    <description>A miniaturised, implanted mechanoid gestator that allows the mechanitor to produce reinforcements in the field, without infrastructure or complex components.\n\nThis implant can be self-installed without surgery.\n\nThis implant can be installed up to 6 times to increase its capacity.</description>
+    <descriptionHyperlinks><HediffDef>MechwombImplant</HediffDef><ThingDef>LTS_Mech_Isopod</ThingDef></descriptionHyperlinks>
+    <costList>
+      <PowerfocusChip>1</PowerfocusChip>
+      <ComponentIndustrial>3</ComponentIndustrial>
+	  <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <statBases>
+      <MaxInstallCount>6</MaxInstallCount>
+    </statBases>
+    <recipeMaker>
+      <researchPrerequisite>HighMechtech</researchPrerequisite>
+    </recipeMaker>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <compClass>CompUsableImplant</compClass>
+        <useJob>UseItem</useJob>
+        <useLabel>Implant {0_label}</useLabel>
+        <userMustHaveHediff>MechlinkImplant</userMustHaveHediff>
+      </li>
+      <li Class="CompProperties_UseEffectInstallImplant">
+        <hediffDef>MechwombImplant</hediffDef>
+        <bodyPart>Torso</bodyPart>
+        <canUpgrade>true</canUpgrade>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <HediffDef MayRequire="ludeon.rimworld.biotech">
+    <defName>MechwombImplant</defName>
+    <hediffClass>Hediff_Level</hediffClass>
+    <descriptionHyperlinks><ThingDef>Mechwomb</ThingDef></descriptionHyperlinks>
+    <label>mechwomb</label>
+    <description>A miniaturised, implanted mechanoid gestator that allows the mechanitor to produce reinforcements in the field, without infrastructure or complex components.\n\nThis implant can be self-installed without surgery.\n\nThis implant can be installed up to 6 times to increase its capacity.</description>
+    <defaultLabelColor>(0.6, 0.6, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <priceImpact>true</priceImpact>
+    <initialSeverity>1</initialSeverity>
+    <minSeverity>0</minSeverity>
+    <maxSeverity>6</maxSeverity>
+    <keepOnBodyPartRestoration>True</keepOnBodyPartRestoration>
+    <levelIsQuantity>true</levelIsQuantity>
+    <comps>
+      <li Class="HediffCompProperties_GiveAbility">
+        <abilityDefs>
+          <li>ReleaseGrubs</li>
+        </abilityDefs>
+      </li>
+	  <li Class="LTS_Implants.HediffCompProperties_KillSpawnedPawns">
+	    <abilityDef>ReleaseGrubs</abilityDef>
+	  </li>
+    </comps>
+    <stages>
+        <li>
+          <minSeverity>1</minSeverity>
+          <statOffsets>
+            <MechwombCapacity>2</MechwombCapacity>
+          </statOffsets>
+        </li>
+        <li>
+          <minSeverity>2</minSeverity>
+          <statOffsets>
+            <MechwombCapacity>4</MechwombCapacity>
+          </statOffsets>
+        </li>
+        <li>
+          <minSeverity>3</minSeverity>
+          <statOffsets>
+            <MechwombCapacity>6</MechwombCapacity>
+          </statOffsets>
+        </li>
+		<li>
+          <minSeverity>4</minSeverity>
+          <statOffsets>
+            <MechwombCapacity>8</MechwombCapacity>
+          </statOffsets>
+        </li>
+        <li>
+          <minSeverity>5</minSeverity>
+          <statOffsets>
+            <MechwombCapacity>10</MechwombCapacity>
+          </statOffsets>
+        </li>
+        <li>
+          <minSeverity>6</minSeverity>
+          <statOffsets>
+            <MechwombCapacity>12</MechwombCapacity>
+          </statOffsets>
+        </li>
+      </stages>
+	  <duplicationAllowed>false</duplicationAllowed>
+  </HediffDef>
+
+  <!--<AbilityDef MayRequire="ludeon.rimworld.biotech">
+    <abilityClass>LTS_Implants.AbilityReloadable</abilityClass>
+    <defName>ReleaseGrubs</defName>
+    <label>release grubs</label>
+    <description>Release up to 2 grubs. each grub takes 10 steel to build. If the parent is killed, all linked grubs will die. Grubs cannot be recharged and will die once their power source runs out.\n\n(This implant currently generates 20 steel/day)</description>
+    <iconPath>UI/ReleaseGrubs</iconPath>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+	<warmupStartSound>MechResurrect_Warmup</warmupStartSound>
+	<warmupEffecter>ControlMech</warmupEffecter>
+	<hostile>true</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <hotKey>Misc12</hotKey>
+    <uiOrder>6</uiOrder>
+	<targetRequired>False</targetRequired>
+	<comps>
+	  <li Class="LTS_Implants.CompProperties_MechanitorMechCarrier">
+	    <compClass>LTS_Implants.CompAbilityEffect_MechanitorMechCarrier</compClass>
+        <spawnPawnKind>LTS_Mech_Isopod</spawnPawnKind>
+        <fixedIngredient>Steel</fixedIngredient>
+        <costPerPawn>10</costPerPawn>
+        <startingIngredientCount>20</startingIngredientCount>
+		
+        <maxIngredientStat>MechwombCapacity</maxIngredientStat>
+		<soundReload>Standard_Reload</soundReload>
+		
+        <spawnEffecter>WarqueenWarUrchinsSpawned</spawnEffecter>
+        <spawnedMechEffecter>WarUrchinSpawned</spawnedMechEffecter>
+        <attachSpawnedEffecter>true</attachSpawnedEffecter>
+        <attachSpawnedMechEffecter>true</attachSpawnedMechEffecter>
+      </li>
+	</comps>
+	<verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+	  <soundCast>ControlMech_Complete</soundCast>
+	  <warmupTime>4</warmupTime>
+	  <range>500</range>
+      
+      <drawAimPie>False</drawAimPie>
+      <requireLineOfSight>False</requireLineOfSight>
+      <targetParams>
+        <canTargetSelf>True</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+	
+	<cooldownTicksRange>300</cooldownTicksRange>
+  </AbilityDef>-->
+  
+  <AbilityDef MayRequire="ludeon.rimworld.biotech">
+    <abilityClass>LTS_Implants.AbilityChargesStatable</abilityClass>
+    <defName>ReleaseGrubs</defName>
+    <label>release grubs</label>
+    <description>Release up to 2 grubs. each grub takes 10 steel to build. If the parent is killed, all linked grubs will die. Grubs cannot be recharged and will die once their power source runs out.</description>
+    <iconPath>UI/ReleaseGrubs</iconPath>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+	<charges>1</charges>
+	<cooldownPerCharge>false</cooldownPerCharge>
+	<targetRequired>False</targetRequired>
+	<warmupStartSound>MechResurrect_Warmup</warmupStartSound>
+	<warmupEffecter>ControlMech</warmupEffecter>
+    <verbProperties>
+	  <range>500</range>
+	  <verbClass>Verb_CastAbility</verbClass>
+      <soundCast>ControlMech_Complete</soundCast>
+      <warmupTime>4</warmupTime>
+	  <drawAimPie>False</drawAimPie>
+      <requireLineOfSight>False</requireLineOfSight>
+      <targetParams>
+        <canTargetSelf>True</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+	<comps>
+      <li Class="LTS_Implants.CompProperties_MechanitorMechCarrier">
+	    <compClass>LTS_Implants.CompAbilityEffect_MechanitorMechCarrier</compClass>
+        <spawnPawnKind>LTS_Mech_Isopod</spawnPawnKind>
+        <spawnEffecter>WarqueenWarUrchinsSpawned</spawnEffecter>
+        <spawnedMechEffecter>WarUrchinSpawned</spawnedMechEffecter>
+        <attachSpawnedEffecter>true</attachSpawnedEffecter>
+        <attachSpawnedMechEffecter>true</attachSpawnedMechEffecter>
+      </li>
+	  <li Class="LTS_Implants.LTS_CompProperties_AbilityReloadable">
+	    
+        <ammoDef>Steel</ammoDef>
+		<ammoCountPerCharge>10</ammoCountPerCharge>
+		<soundReload>Standard_Reload</soundReload>
+      </li>
+    </comps>
+	<!--<cooldownTicksRange>30</cooldownTicksRange>-->
+	<uiOrder>6</uiOrder>
+	<modExtensions>
+      <li Class="LTS_Implants.LTS_IModExtension">
+		<LTS_StatDef>MechwombCapacity</LTS_StatDef>
+	  </li>
+    </modExtensions>
+  </AbilityDef>
+  
+</Defs>

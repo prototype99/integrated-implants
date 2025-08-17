@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+<!--Anima gauranlen arm (anima bodies - forked)-->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="Seti.Victor.AnimaBodies">
+    <defName>LeftExtraAnimaGauranlenArm</defName>
+    <label>extra Anima gauranlen arm (left)</label>
+    <labelNoun>an extra anima gauranlen arm (left)</labelNoun>
+    <description>An installed extra Anima gauranlen arm. An arm that mimitizes a gauranlen connection, improving the user's psychic bond with the planet's flora. Enhances psychic meditation.\n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>AnimaEntArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>AnimaEntArm</spawnThingOnRemoved>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <statOffsets>
+		  <PlantHarvestYield>-0.1</PlantHarvestYield>
+		  <PruningSpeed MayRequire="ludeon.rimworld.ideology">-0.05</PruningSpeed>
+		  <MeditationFocusGain>-0.05</MeditationFocusGain>
+		</statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statOffsets>
+		  <PruningSpeed MayRequire="ludeon.rimworld.ideology">-0.02</PruningSpeed>
+		  <MeditationFocusGain>-0.02</MeditationFocusGain>
+		</statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statOffsets>
+		  <PlantHarvestYield>0.1</PlantHarvestYield>
+		  <PruningSpeed MayRequire="ludeon.rimworld.ideology">0.02</PruningSpeed>
+		  <MeditationFocusGain>0.05</MeditationFocusGain>
+		</statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statOffsets>
+		  <PlantHarvestYield>0.2</PlantHarvestYield>
+		  <PruningSpeed MayRequire="ludeon.rimworld.ideology">0.05</PruningSpeed>
+		  <MeditationFocusGain>0.10</MeditationFocusGain>
+		</statOffsets>
+      </li>
+    </stages>
+	<tags><li>ExtraLeftArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="Seti.Victor.AnimaBodies">
+    <defName>InstallLeftExtraAnimaGauranlenArm</defName>
+    <label>install extra anima gauranlen arm (left)</label>
+    <description>Install an extra Anima gauranlen arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>AnimaEntArm</ThingDef>
+      <HediffDef>LeftExtraAnimaGauranlenArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra anima gauranlen arm (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>AnimaEntArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>AnimaEntArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraAnimaGauranlenArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraLeftArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="Seti.Victor.AnimaBodies">
+    <defName>RemoveLeftExtraAnimaGauranlenArm</defName>
+    <label>remove extra anima gauranlen arm (left)</label>
+    <description>Remove extra anima gauranlen arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>AnimaEntArm</ThingDef>
+      <HediffDef>LeftExtraAnimaGauranlenArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra anima gauranlen arm (left).</jobString>
+    <removesHediff>LeftExtraAnimaGauranlenArm</removesHediff>
+  </RecipeDef>
+
+   <!-- right -->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="Seti.Victor.AnimaBodies">
+    <defName>RightExtraAnimaGauranlenArm</defName>
+    <label>extra Anima gauranlen arm (right)</label>
+    <labelNoun>an extra anima gauranlen arm (right)</labelNoun>
+    <description>An installed extra Anima gauranlen arm. An arm that mimitizes a gauranlen connection, improving the user's psychic bond with the planet's flora. Enhances psychic meditation.\n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>AnimaEntArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>AnimaEntArm</spawnThingOnRemoved>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <statOffsets>
+		  <PlantHarvestYield>-0.1</PlantHarvestYield>
+		  <PruningSpeed MayRequire="ludeon.rimworld.ideology">-0.05</PruningSpeed>
+		  <MeditationFocusGain>-0.05</MeditationFocusGain>
+		</statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statOffsets>
+		  <PruningSpeed MayRequire="ludeon.rimworld.ideology">-0.02</PruningSpeed>
+		  <MeditationFocusGain>-0.02</MeditationFocusGain>
+		</statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statOffsets>
+		  <PlantHarvestYield>0.1</PlantHarvestYield>
+		  <PruningSpeed MayRequire="ludeon.rimworld.ideology">0.02</PruningSpeed>
+		  <MeditationFocusGain>0.05</MeditationFocusGain>
+		</statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statOffsets>
+		  <PlantHarvestYield>0.2</PlantHarvestYield>
+		  <PruningSpeed MayRequire="ludeon.rimworld.ideology">0.05</PruningSpeed>
+		  <MeditationFocusGain>0.10</MeditationFocusGain>
+		</statOffsets>
+      </li>
+    </stages>
+	<tags><li>ExtraRightArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="Seti.Victor.AnimaBodies">
+    <defName>InstallRightExtraAnimaGauranlenArm</defName>
+    <label>install extra anima gauranlen arm (right)</label>
+    <description>Install an extra Anima gauranlen arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>AnimaEntArm</ThingDef>
+      <HediffDef>RightExtraAnimaGauranlenArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra anima gauranlen arm (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>AnimaEntArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>AnimaEntArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraAnimaGauranlenArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraRightArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="Seti.Victor.AnimaBodies">
+    <defName>RemoveRightExtraAnimaGauranlenArm</defName>
+    <label>remove extra anima gauranlen arm (right)</label>
+    <description>Remove extra anima gauranlen arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>AnimaEntArm</ThingDef>
+      <HediffDef>RightExtraAnimaGauranlenArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra anima gauranlen arm (right).</jobString>
+    <removesHediff>RightExtraAnimaGauranlenArm</removesHediff>
+  </RecipeDef>
+
+<!-- clawer arm (left) -->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="Seti.Victor.AnimaBodies">
+    <defName>LeftExtraAnimaClawerArm</defName>
+    <label>extra Anima clawer arm (left)</label>
+    <labelNoun>an extra anima clawer arm (left)</labelNoun>
+    <description>An installed extra Anima clawer arm. An anima clawer arm, consisting of multiple very sharp sticks that mimic clawer dryads during combat.\nIts sharp points are covered with tiny needles filled with a powerful toxin, capable of paralyzing foes with pain.\nEnhances psychic meditation\n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>AnimaWarArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>AnimaWarArm</spawnThingOnRemoved>
+	<comps>
+	  <li Class="HediffCompProperties_VerbGiver">
+		<tools>
+		  <li>
+			<label>Claw</label>
+			<capacities>
+				<li>ToxinScratch</li>
+			</capacities>
+			<power>9</power>
+			<armorPenetration>0.4</armorPenetration>
+			<cooldownTime>1.5</cooldownTime>
+			<alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+		  </li>
+		</tools>
+	  </li>
+	</comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <statOffsets>
+		  <MeditationFocusGain>-0.05</MeditationFocusGain>
+		</statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statOffsets>
+		  <MeditationFocusGain>-0.02</MeditationFocusGain>
+		</statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statOffsets>
+		  <MeditationFocusGain>0.02</MeditationFocusGain>
+		</statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statOffsets>
+		  <MeditationFocusGain>0.05</MeditationFocusGain>
+		</statOffsets>
+      </li>
+    </stages>
+	<tags><li>ExtraLeftArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="Seti.Victor.AnimaBodies">
+    <defName>InstallLeftExtraAnimaClawerArm</defName>
+    <label>install extra anima clawer arm (left)</label>
+    <description>Install an extra Anima clawer arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>AnimaWarArm</ThingDef>
+      <HediffDef>LeftExtraAnimaClawerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra anima clawer arm (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>AnimaWarArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>AnimaWarArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraAnimaClawerArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraLeftArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="Seti.Victor.AnimaBodies">
+    <defName>RemoveLeftExtraAnimaClawerArm</defName>
+    <label>remove extra anima clawer arm (left)</label>
+    <description>Remove extra anima clawer arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>AnimaWarArm</ThingDef>
+      <HediffDef>LeftExtraAnimaClawerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra anima clawer arm (left).</jobString>
+    <removesHediff>LeftExtraAnimaClawerArm</removesHediff>
+  </RecipeDef>
+
+  <!--right -->
+  
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="Seti.Victor.AnimaBodies">
+    <defName>RightExtraAnimaClawerArm</defName>
+    <label>extra Anima clawer arm (right)</label>
+    <labelNoun>an extra anima clawer arm (right)</labelNoun>
+    <description>An installed extra Anima clawer arm. An anima clawer arm, consisting of multiple very sharp sticks that mimic clawer dryads during combat.\nIts sharp points are covered with tiny needles filled with a powerful toxin, capable of paralyzing foes with pain.\nEnhances psychic meditation\n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>AnimaWarArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>AnimaWarArm</spawnThingOnRemoved>
+	<comps>
+	  <li Class="HediffCompProperties_VerbGiver">
+		<tools>
+		  <li>
+			<label>Claw</label>
+			<capacities>
+				<li>ToxinScratch</li>
+			</capacities>
+			<power>9</power>
+			<armorPenetration>0.4</armorPenetration>
+			<cooldownTime>1.5</cooldownTime>
+			<alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+		  </li>
+		</tools>
+	  </li>
+	</comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <statOffsets>
+		  <MeditationFocusGain>-0.05</MeditationFocusGain>
+		</statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statOffsets>
+		  <MeditationFocusGain>-0.02</MeditationFocusGain>
+		</statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <statOffsets>
+		  <MeditationFocusGain>0.02</MeditationFocusGain>
+		</statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statOffsets>
+		  <MeditationFocusGain>0.05</MeditationFocusGain>
+		</statOffsets>
+      </li>
+    </stages>
+	<tags><li>ExtraRightArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="Seti.Victor.AnimaBodies">
+    <defName>InstallRightExtraAnimaClawerArm</defName>
+    <label>install extra anima clawer arm (right)</label>
+    <description>Install an extra Anima clawer arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>AnimaWarArm</ThingDef>
+      <HediffDef>RightExtraAnimaClawerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra anima clawer arm (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>AnimaWarArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>AnimaWarArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraAnimaClawerArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraRightArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="Seti.Victor.AnimaBodies">
+    <defName>RemoveRightExtraAnimaClawerArm</defName>
+    <label>remove extra anima clawer arm (right)</label>
+    <description>Remove extra anima clawer arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>AnimaWarArm</ThingDef>
+      <HediffDef>RightExtraAnimaClawerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra anima clawer arm (right).</jobString>
+    <removesHediff>RightExtraAnimaClawerArm</removesHediff>
+  </RecipeDef>
+
+
+
+</Defs>

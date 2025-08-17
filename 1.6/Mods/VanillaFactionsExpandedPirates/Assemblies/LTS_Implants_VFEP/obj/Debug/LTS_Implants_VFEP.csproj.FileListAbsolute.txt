@@ -1,0 +1,4 @@
+C:\Users\44745\Desktop\stuff\rimworld stuff\mods storage\Integrated Implants\1.5\Mods\VanillaFactionsExpandedPirates\Assemblies\LTS_Implants_VFEP\obj\Debug\LTS_Implants_VFEP.csproj.AssemblyReference.cache
+C:\Users\44745\Desktop\stuff\rimworld stuff\mods storage\Integrated Implants\1.5\Mods\VanillaFactionsExpandedPirates\Assemblies\LTS_Implants_VFEP\obj\Debug\LTS_Implants_VFEP.csproj.CoreCompileInputs.cache
+C:\Users\44745\Desktop\stuff\rimworld stuff\mods storage\Integrated Implants\1.5\Mods\VanillaFactionsExpandedPirates\Assemblies\LTS_Implants_VFEP\obj\Debug\LTS_Implants_VFEP.dll
+C:\Users\44745\Desktop\stuff\rimworld stuff\mods storage\Integrated Implants\1.5\Mods\VanillaFactionsExpandedPirates\Assemblies\LTS_Implants_VFEP.dll

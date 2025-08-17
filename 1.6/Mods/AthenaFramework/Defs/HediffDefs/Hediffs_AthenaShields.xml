@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  
+  <!-- Psychokenetic shield -->
+  
+  <HediffDef ParentName="ImplantHediffBase">
+    
+	<hediffClass>HediffWithComps</hediffClass>
+    <defName>PsychokeneticShield</defName>
+    <label>psychic shield</label>
+    <labelNoun>a psychic shield</labelNoun>
+    <description>An installed psychic shield implant.</description>
+    <descriptionHyperlinks><ThingDef>PsychokeneticShield</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PsychokeneticShield</spawnThingOnRemoved>
+	
+	<comps>
+	  <li Class="AthenaFramework.HediffCompProperties_Shield">
+	    <maxEnergy>40</maxEnergy>
+		<energyRechargeRate>0.02</energyRechargeRate>
+		<energyPerDamageModifier>1</energyPerDamageModifier>
+		<blocksMeleeDamage>true</blocksMeleeDamage>
+		<gizmoTitle>psychic shield</gizmoTitle>
+		<gizmoTip>The amount of damage this person's psychic shield can absorb.</gizmoTip>
+		<absorbSound>EnergyShield_AbsorbDamage</absorbSound>
+		<resetSound>EnergyShield_Reset</resetSound>
+		<absorbFleck>ExplosionFlash</absorbFleck>
+		<breakFleck>ExplosionFlash</breakFleck>
+		<shieldBreakEffecter>Shield_Break</shieldBreakEffecter>
+		<resetDelay>1200</resetDelay>
+		<energyOnStart>0</energyOnStart>
+		
+      </li>
+	</comps>
+	<duplicationAllowed>false</duplicationAllowed>
+  </HediffDef>
+  
+  <ThingDef ParentName="BodyPartArchotechBase">
+    <defName>PsychokeneticShield</defName>
+    <label>psychic shield</label>
+    <description>Gives limited telekenetic ability, allowing the user to project a psychokenetic field of selective, repulsive force around themselves to mitigate incoming damage. The effect is proportional to the user's psychic sensitivity.</description>
+    <descriptionHyperlinks><RecipeDef>InstallPsychokeneticShield</RecipeDef></descriptionHyperlinks>
+    <statBases>
+      <MarketValue>1000</MarketValue>
+      <Mass>0.3</Mass>
+    </statBases>
+    <thingSetMakerTags>
+      <li>RewardStandardCore</li>
+    </thingSetMakerTags>
+  </ThingDef>
+  
+  <RecipeDef ParentName="SurgeryInstallImplantBase">
+    <defName>InstallPsychokeneticShield</defName>
+    <label>install psychic shield</label>
+    <description>Install a psychic shield.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PsychokeneticShield</ThingDef>
+      <HediffDef>PsychokeneticShield</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing psychic shield.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PsychokeneticShield</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PsychokeneticShield</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Brain</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PsychokeneticShield</addsHediff>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>RemovePsychokeneticShield</defName>
+    <label>remove psychic shield</label>
+    <description>Remove psychic shield.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PsychokeneticShield</ThingDef>
+      <HediffDef>PsychokeneticShield</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing psychic shield.</jobString>
+    <removesHediff>PsychokeneticShield</removesHediff>
+  </RecipeDef>
+  
+  <!--Emergency Shield-->
+  
+	<HediffDef ParentName="ImplantHediffBase" MayRequire="smartkar.athenaframework">
+		<defName>LTS_EmergencyShield</defName>
+		<label>emergency shield</label>
+		<labelNoun>an emergency shield</labelNoun>
+		<description>An installed emergency shield.</description>
+		<descriptionHyperlinks><ThingDef>LTS_EmergencyShield</ThingDef></descriptionHyperlinks>
+		<spawnThingOnRemoved>LTS_EmergencyShield</spawnThingOnRemoved>
+		<abilities>
+		    <li>LTS_EmergencyShield</li>
+		</abilities>
+		<duplicationAllowed>false</duplicationAllowed>
+	</HediffDef>
+	  
+	<ThingDef ParentName="BodyPartBionicBase" MayRequire="smartkar.athenaframework">
+		<defName>LTS_EmergencyShield</defName>
+		<label>emergency shield</label>
+		<description>An implanted projectile-repulsion device, designed to provide a window of defence against small bandit and animal attacks, until backup can arrive. Due to the simplified, minimised design of the implant, it does not recharge and must be refueled between uses, though it also protects from melee damage. It is most commonly used by frontier world travelers and wealthy explorers./n/nRequires 20 uranium to refuel.</description>
+		<descriptionHyperlinks><RecipeDef>LTS_InstallEmergencyShield</RecipeDef></descriptionHyperlinks>
+		<thingSetMakerTags><li>RewardStandardLowFreq</li></thingSetMakerTags>
+		<costList>
+		    <Plasteel>15</Plasteel>
+	  	    <ComponentSpacer>3</ComponentSpacer>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisites Inherit="False">
+				<li>LTS_EmergencyImplants</li>
+				<li>ShieldBelt</li>
+			</researchPrerequisites>
+			<researchPrerequisite Inherit="False"></researchPrerequisite>
+		</recipeMaker>
+	</ThingDef>
+	  
+	<RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="smartkar.athenaframework">
+		<defName>LTS_InstallEmergencyShield</defName>
+		<label>install emergency shield</label>
+		<description>Install a emergency shield.</description>
+		<descriptionHyperlinks>
+		    <ThingDef>LTS_EmergencyShield</ThingDef>
+		    <HediffDef>LTS_EmergencyShield</HediffDef>
+		</descriptionHyperlinks>
+		<jobString>Installing emergency shield.</jobString>
+		<ingredients>
+		    <li>
+				<filter>
+				    <thingDefs>
+						<li>LTS_EmergencyShield</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+		    </li>
+		</ingredients>
+		<fixedIngredientFilter>
+		    <thingDefs>
+				<li>LTS_EmergencyShield</li>
+		    </thingDefs>
+		</fixedIngredientFilter>
+		<appliedOnFixedBodyParts>
+		    <li>Torso</li>
+		</appliedOnFixedBodyParts>
+		<addsHediff>LTS_EmergencyShield</addsHediff>
+	</RecipeDef>
+  
+	<RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="smartkar.athenaframework">
+		<defName>LTS_RemoveEmergencyShield</defName>
+		<label>remove emergency shield</label>
+		<description>Remove emergency shield.</description>
+		<descriptionHyperlinks>
+		    <ThingDef>LTS_EmergencyShield</ThingDef>
+		    <HediffDef>LTS_EmergencyShield</HediffDef>
+		</descriptionHyperlinks>
+		<jobString>Removing emergency shield.</jobString>
+		<removesHediff>LTS_EmergencyShield</removesHediff>
+	</RecipeDef>
+  
+    <AbilityDef MayRequire="smartkar.athenaframework">
+		<abilityClass>LTS_Implants.AbilityWhileDowned</abilityClass>
+		<defName>LTS_EmergencyShield</defName>
+		<label>emergency shield</label>
+		<descriptionHyperlinks><HediffDef>LTS_EmergencyShield</HediffDef></descriptionHyperlinks>
+		<description>Deploy a temporary, non-recharging shield that blocks all incoming damage.</description>
+		<iconPath>UI/EmergencyShield</iconPath>
+		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+		<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+		<disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+		<showWhenDrafted>true</showWhenDrafted>
+		<uiOrder>6</uiOrder>
+		<targetRequired>False</targetRequired>
+		<statBases>
+		  <Ability_Duration>80</Ability_Duration>
+		</statBases>
+		<charges>1</charges>
+		<comps>
+		  <li Class="CompProperties_AbilityGiveHediff">
+			<compClass>CompAbilityEffect_GiveHediff</compClass>
+			<hediffDef>LTS_EmergencyShieldActive</hediffDef>
+			<onlyApplyToSelf>True</onlyApplyToSelf>
+			<replaceExisting>true</replaceExisting>
+		  </li>
+		  <li Class="LTS_Implants.LTS_CompProperties_AbilityReloadable">
+			<compClass>LTS_Implants.LTS_CompAbilityEffect_Reloadable</compClass>
+			<ammoDef>Uranium</ammoDef>
+			<ammoCountPerCharge>20</ammoCountPerCharge>
+			<soundReload>Standard_Reload</soundReload>
+		  </li>
+		</comps>
+		<verbProperties>
+		  <verbClass>Verb_CastAbility</verbClass>
+		  <range>500</range>
+		  <drawAimPie>False</drawAimPie>
+		  <requireLineOfSight>False</requireLineOfSight>
+		  <targetParams>
+			<canTargetSelf>True</canTargetSelf>
+		  </targetParams>
+		  <nonInterruptingSelfCast>true</nonInterruptingSelfCast>
+		</verbProperties>
+		
+	</AbilityDef>
+	
+	<HediffDef MayRequire="smartkar.athenaframework">
+		<defName>LTS_EmergencyShieldActive</defName>
+		<label>active emergency shield</label>
+		<descriptionHyperlinks><HediffDef>LTS_EmergencyShield</HediffDef></descriptionHyperlinks>
+		<description>this person is being protected by an emergency shield.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<everCurableByItem>false</everCurableByItem>
+		<duplicationAllowed>false</duplicationAllowed>
+		<stages>
+		  <li>
+			<statFactors>
+			  <StaggerDurationFactor>0</StaggerDurationFactor>
+			</statFactors>
+		  </li>
+		</stages>
+		<comps>
+		  <li Class="HediffCompProperties_Disappears">
+			<disappearsAfterTicks>2400</disappearsAfterTicks>
+			<showRemainingTime>true</showRemainingTime>
+		  </li>
+		  <li Class="AthenaFramework.HediffCompProperties_Shield">
+			<maxEnergy>40</maxEnergy>
+			<energyPerDamageModifier>1</energyPerDamageModifier>
+			<blocksMeleeDamage>true</blocksMeleeDamage>
+			<removeOnBreak>true</removeOnBreak>
+			<gizmoTitle>emergency shield</gizmoTitle>
+			<gizmoTip>The amount of damage this person's emergency shield can absorb.</gizmoTip>
+			<absorbSound>EnergyShield_AbsorbDamage</absorbSound>
+			<resetSound>EnergyShield_Reset</resetSound>
+			<absorbFleck>ExplosionFlash</absorbFleck>
+			<breakFleck>ExplosionFlash</breakFleck>
+			<shieldBreakEffecter>Shield_Break</shieldBreakEffecter>
+			<graphicData>
+			  <texPath>Other/ShieldBubble</texPath>
+			  <graphicClass>Graphic_Single</graphicClass>
+			  <shaderType>Transparent</shaderType>
+			  
+			</graphicData>
+		  </li>
+		</comps>
+    </HediffDef>
+  
+</Defs>

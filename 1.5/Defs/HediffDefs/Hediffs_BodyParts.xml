@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--Gourmand tongue-->
+  
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>GourmandTongue</defName>
+    <label>gourmand tongue</label>
+    <labelNoun>a gourmand tongue</labelNoun>
+    <description>An installed gourmand tongue.</description>
+    <descriptionHyperlinks><ThingDef>GourmandTongue</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>GourmandTongue</spawnThingOnRemoved>
+    <!--<stages>
+      <li>
+        <statOffsets>
+          <TasteMoodOffset>3</TasteMoodOffset>
+        </statOffsets>
+      </li>
+    </stages>-->
+	<addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.20</partEfficiency>
+    </addedPartProps>
+	<duplicationAllowed>false</duplicationAllowed>
+  </HediffDef>
+  
+  <ThingDef ParentName="BodyPartBionicBase">
+    <defName>GourmandTongue</defName>
+    <label>gourmand tongue</label>
+    <description>This bionic tongue enhances the sense of taste. It is made of synthetic smooth-fibres, coated in an ultrafine absorbent mesh capable of detecting even the slightest trace of flavour. A microprocessor formats the chemical signals, elevating the richness and nuances of the meal and suppressing the less palatable inputs, before sending the sense data to the brain via a nerve-link interface. The tongue can be extended up to 30 cm, if desired, is granted a full prehensile range of motion by an array of micro-servomotors and even features an integral straw.</description>
+    <descriptionHyperlinks><RecipeDef>InstallGourmandTongue</RecipeDef></descriptionHyperlinks>
+    <thingSetMakerTags><li>RewardStandardLowFreq</li></thingSetMakerTags>
+    <costList>
+      <Plasteel>15</Plasteel>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite MayRequire="ludeon.rimworld.royalty">MolecularAnalysis</researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
+  
+  <RecipeDef ParentName="SurgeryInstallImplantBase">
+    <defName>InstallGourmandTongue</defName>
+    <label>install gourmand tongue</label>
+    <description>Install a gourmand tongue.</description>
+    <descriptionHyperlinks>
+      <ThingDef>GourmandTongue</ThingDef>
+      <HediffDef>GourmandTongue</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing gourmand tongue.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>GourmandTongue</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>GourmandTongue</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Tongue</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>GourmandTongue</addsHediff>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>RemoveGourmandTongue</defName>
+    <label>remove gourmand tongue</label>
+    <description>Remove gourmand tongue.</description>
+    <descriptionHyperlinks>
+      <ThingDef>GourmandTongue</ThingDef>
+      <HediffDef>GourmandTongue</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing gourmand tongue.</jobString>
+    <removesHediff>GourmandTongue</removesHediff>
+  </RecipeDef>
+  
+  <!--archotech-->
+  
+  
+  
+</Defs>

@@ -1,0 +1,1869 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+<!-- (Obsidia expansion)--> 
+<!-- Prostetic -->
+<!-- OE_ProstheticArm (left)-->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>LeftExtraOEBionicArm</defName>
+    <label>extra OE Bionic arm (left)</label>
+    <labelNoun>an extra OE Bionic arm (left)</labelNoun>
+    <description>An installed extra OE bionic arm. \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>OE_ProstheticArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>OE_ProstheticArm</spawnThingOnRemoved>
+	<comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>15</power>
+			<armorPenetration>0.2</armorPenetration>
+            <cooldownTime>1.5</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <hungerRateFactorOffset>0.20</hungerRateFactorOffset>
+		<statOffsets>
+          <MeleeDoorDamageFactor MayRequire="Ludeon.Rimworld.Biotech">0.80</MeleeDoorDamageFactor>
+        </statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <hungerRateFactorOffset>0.15</hungerRateFactorOffset>
+		<statOffsets>
+          <MeleeDoorDamageFactor MayRequire="Ludeon.Rimworld.Biotech">0.90</MeleeDoorDamageFactor>
+        </statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <hungerRateFactorOffset>0.10</hungerRateFactorOffset>
+		<statOffsets>
+          <MeleeDoorDamageFactor MayRequire="Ludeon.Rimworld.Biotech">1.05</MeleeDoorDamageFactor>
+        </statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <hungerRateFactorOffset>0.05</hungerRateFactorOffset>
+		<statOffsets>
+          <MeleeDoorDamageFactor MayRequire="Ludeon.Rimworld.Biotech">1.25</MeleeDoorDamageFactor>
+        </statOffsets>
+      </li>
+    </stages>
+	<tags><li>ExtraLeftArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>InstallLeftExtraOEBionicArm</defName>
+    <label>install extra OE Bionic arm (left)</label>
+    <description>Install an extra OE Bionic arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ProstheticArm</ThingDef>
+      <HediffDef>LeftExtraOEBionicArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Install an extra OE Bionic arm (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OE_ProstheticArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OE_ProstheticArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraOEBionicArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraLeftArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>RemoveLeftExtraOEBionicArm</defName>
+    <label>remove extra OE Bionic arm (left)</label>
+    <description>Remove extra OE Bionic arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ProstheticArm</ThingDef>
+      <HediffDef>LeftExtraOEBionicArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra OE Bionic arm (left).</jobString>
+    <removesHediff>LeftExtraOEBionicArm</removesHediff>
+  </RecipeDef>
+  
+  <!-- right -->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>RightExtraOEBionicArm</defName>
+    <label>extra OE Bionic arm (right)</label>
+    <labelNoun>an extra OE Bionic arm (right)</labelNoun>
+    <description>An installed extra OE Bionic arm. \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>OE_ProstheticArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>OE_ProstheticArm</spawnThingOnRemoved>
+	<comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>15</power>
+			<armorPenetration>0.2</armorPenetration>
+            <cooldownTime>1.5</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <hungerRateFactorOffset>0.20</hungerRateFactorOffset>
+		<statOffsets>
+          <MeleeDoorDamageFactor MayRequire="Ludeon.Rimworld.Biotech">0.80</MeleeDoorDamageFactor>
+        </statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <hungerRateFactorOffset>0.15</hungerRateFactorOffset>
+		<statOffsets>
+          <MeleeDoorDamageFactor MayRequire="Ludeon.Rimworld.Biotech">0.90</MeleeDoorDamageFactor>
+        </statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <hungerRateFactorOffset>0.10</hungerRateFactorOffset>
+		<statOffsets>
+          <MeleeDoorDamageFactor MayRequire="Ludeon.Rimworld.Biotech">1.05</MeleeDoorDamageFactor>
+        </statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <hungerRateFactorOffset>0.05</hungerRateFactorOffset>
+		<statOffsets>
+          <MeleeDoorDamageFactor MayRequire="Ludeon.Rimworld.Biotech">1.25</MeleeDoorDamageFactor>
+        </statOffsets>
+      </li>
+    </stages>
+	<tags><li>ExtraRightArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>InstallRightExtraOEBionicArm</defName>
+    <label>install extra OE Bionic arm (right)</label>
+    <description>Install an extra OE Bionic arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ProstheticArm</ThingDef>
+      <HediffDef>RightExtraOEBionicArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra OE Bionic arm (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OE_ProstheticArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OE_ProstheticArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraOEBionicArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraRightArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>RemoveRightExtraOEBionicArm</defName>
+    <label>remove extra OE Bionic arm (right)</label>
+    <description>Remove extra OE Bionic arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ProstheticArm</ThingDef>
+      <HediffDef>RightExtraOEBionicArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra OE Bionic arm (right).</jobString>
+    <removesHediff>RightExtraOEBionicArm</removesHediff>
+  </RecipeDef>
+
+<!-- OE_ProstheticArm_M (left)-->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>LeftExtraOEBionicMArm</defName>
+    <label>extra OE Advanced Bionic arm (left)</label>
+    <labelNoun>an extra OE Advanced Bionic arm (left)</labelNoun>
+    <description>An installed extra OE Advanced Bionic arm. \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>OE_ProstheticArm_M</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>OE_ProstheticArm_M</spawnThingOnRemoved>
+	<comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>20</power>
+			<armorPenetration>0.3</armorPenetration>
+            <cooldownTime>1.75</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <hungerRateFactorOffset>0.20</hungerRateFactorOffset>
+		<statOffsets>
+          <MeleeDoorDamageFactor MayRequire="Ludeon.Rimworld.Biotech">0.80</MeleeDoorDamageFactor>
+		  <RestFallRateFactor MayRequire="Ludeon.Rimworld.Biotech">+0.2</RestFallRateFactor>
+        </statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <hungerRateFactorOffset>0.15</hungerRateFactorOffset>
+		<statOffsets>
+          <MeleeDoorDamageFactor MayRequire="Ludeon.Rimworld.Biotech">0.90</MeleeDoorDamageFactor>
+		  <RestFallRateFactor MayRequire="Ludeon.Rimworld.Biotech">+0.15</RestFallRateFactor>
+        </statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <hungerRateFactorOffset>0.10</hungerRateFactorOffset>
+		<statOffsets>
+          <MeleeDoorDamageFactor MayRequire="Ludeon.Rimworld.Biotech">1.25</MeleeDoorDamageFactor>
+		  <RestFallRateFactor MayRequire="Ludeon.Rimworld.Biotech">+0.1</RestFallRateFactor>
+        </statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <hungerRateFactorOffset>0.05</hungerRateFactorOffset>
+		<statOffsets>
+          <MeleeDoorDamageFactor MayRequire="Ludeon.Rimworld.Biotech">1.5</MeleeDoorDamageFactor>
+		  <RestFallRateFactor MayRequire="Ludeon.Rimworld.Biotech">+0.05</RestFallRateFactor>
+        </statOffsets>
+      </li>
+    </stages>
+	<tags><li>ExtraLeftArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>InstallLeftExtraOEBionicMArm</defName>
+    <label>install extra OE Advanced Bionic arm (left)</label>
+    <description>Install an extra OE Advanced Bionic arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ProstheticArm_M</ThingDef>
+      <HediffDef>LeftExtraOEBionicMArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Install an extra OE Advanced Bionic arm (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OE_ProstheticArm_M</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OE_ProstheticArm_M</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraOEBionicMArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraLeftArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>RemoveLeftExtraOEBionicMArm</defName>
+    <label>remove extra OE Advanced Bionic arm (left)</label>
+    <description>Remove extra OE Advanced Bionic arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ProstheticArm_M</ThingDef>
+      <HediffDef>LeftExtraOEBionicMArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra OE Advanced Bionic arm (left).</jobString>
+    <removesHediff>LeftExtraOEBionicMArm</removesHediff>
+  </RecipeDef>
+  
+  <!-- right -->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>RightExtraOEBionicMArm</defName>
+    <label>extra OE Advanced Bionic arm (right)</label>
+    <labelNoun>an extra OE Advanced Bionic arm (right)</labelNoun>
+    <description>An installed extra OE Advanced Bionic arm. \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>OE_ProstheticArm_M</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>OE_ProstheticArm_M</spawnThingOnRemoved>
+	<comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>20</power>
+			<armorPenetration>0.3</armorPenetration>
+            <cooldownTime>1.75</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <hungerRateFactorOffset>0.20</hungerRateFactorOffset>
+		<statOffsets>
+          <MeleeDoorDamageFactor MayRequire="Ludeon.Rimworld.Biotech">0.80</MeleeDoorDamageFactor>
+		  <RestFallRateFactor MayRequire="Ludeon.Rimworld.Biotech">+0.2</RestFallRateFactor>
+        </statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <hungerRateFactorOffset>0.15</hungerRateFactorOffset>
+		<statOffsets>
+          <MeleeDoorDamageFactor MayRequire="Ludeon.Rimworld.Biotech">0.90</MeleeDoorDamageFactor>
+		  <RestFallRateFactor MayRequire="Ludeon.Rimworld.Biotech">+0.15</RestFallRateFactor>
+        </statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <hungerRateFactorOffset>0.10</hungerRateFactorOffset>
+		<statOffsets>
+          <MeleeDoorDamageFactor MayRequire="Ludeon.Rimworld.Biotech">1.25</MeleeDoorDamageFactor>
+		  <RestFallRateFactor MayRequire="Ludeon.Rimworld.Biotech">+0.1</RestFallRateFactor>
+        </statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <hungerRateFactorOffset>0.05</hungerRateFactorOffset>
+		<statOffsets>
+          <MeleeDoorDamageFactor MayRequire="Ludeon.Rimworld.Biotech">1.5</MeleeDoorDamageFactor>
+		  <RestFallRateFactor MayRequire="Ludeon.Rimworld.Biotech">+0.05</RestFallRateFactor>
+        </statOffsets>
+      </li>
+    </stages>
+	<tags><li>ExtraRightArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>InstallRightExtraOEBionicMArm</defName>
+    <label>install extra OE Advanced Bionic arm (right)</label>
+    <description>Install an extra OE Advanced Bionic arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ProstheticArm_M</ThingDef>
+      <HediffDef>RightExtraOEBionicMArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra OE Advanced Bionic arm (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OE_ProstheticArm_M</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OE_ProstheticArm_M</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraOEBionicMArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraRightArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>RemoveRightExtraOEBionicMArm</defName>
+    <label>remove extra OE Advanced Bionic arm (right)</label>
+    <description>Remove extra OE Advanced Bionic arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ProstheticArm_M</ThingDef>
+      <HediffDef>RightExtraOEBionicMArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra OE Advanced Bionic arm (right).</jobString>
+    <removesHediff>RightExtraOEBionicMArm</removesHediff>
+  </RecipeDef>
+
+<!-- OE_ProstheticArm_CAC (left)-->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>LeftExtraOEBionicCACArm</defName>
+    <label>extra cultist bionic arm (left)</label>
+    <labelNoun>an extra cultist bionic arm (left)</labelNoun>
+    <description>An installed extra cultist bionic arm. \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>OE_ProstheticArm_CAC</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>OE_ProstheticArm_CAC</spawnThingOnRemoved>
+	<comps>
+	 <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>25</power>
+			<armorPenetration>0.4</armorPenetration>
+            <cooldownTime>1.75</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <hungerRateFactorOffset>0.20</hungerRateFactorOffset>
+		<statOffsets>
+          <MeleeDoorDamageFactor MayRequire="Ludeon.Rimworld.Biotech">0.80</MeleeDoorDamageFactor>
+		  <RestFallRateFactor MayRequire="Ludeon.Rimworld.Biotech">+0.2</RestFallRateFactor>
+		  <GlobalLearningFactor>-0.20</GlobalLearningFactor>
+        </statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <hungerRateFactorOffset>0.15</hungerRateFactorOffset>
+		<statOffsets>
+          <MeleeDoorDamageFactor MayRequire="Ludeon.Rimworld.Biotech">1.20</MeleeDoorDamageFactor>
+		  <RestFallRateFactor MayRequire="Ludeon.Rimworld.Biotech">+0.15</RestFallRateFactor>
+		  <GlobalLearningFactor>-0.15</GlobalLearningFactor>
+        </statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <hungerRateFactorOffset>0.10</hungerRateFactorOffset>
+		<statOffsets>
+          <MeleeDoorDamageFactor MayRequire="Ludeon.Rimworld.Biotech">1.5</MeleeDoorDamageFactor>
+		  <RestFallRateFactor MayRequire="Ludeon.Rimworld.Biotech">+0.1</RestFallRateFactor>
+		  <GlobalLearningFactor>-0.1</GlobalLearningFactor>
+        </statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <hungerRateFactorOffset>0.05</hungerRateFactorOffset>
+		<statOffsets>
+          <MeleeDoorDamageFactor MayRequire="Ludeon.Rimworld.Biotech">1.75</MeleeDoorDamageFactor>
+		  <RestFallRateFactor MayRequire="Ludeon.Rimworld.Biotech">+0.05</RestFallRateFactor>
+		  <GlobalLearningFactor>-0.05</GlobalLearningFactor>
+        </statOffsets>
+      </li>
+    </stages>
+	<tags><li>ExtraLeftArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>InstallLeftExtraOEBionicCACArm</defName>
+    <label>install extra cultist bionic arm (left)</label>
+    <description>Install an extra cultist bionic arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ProstheticArm_CAC</ThingDef>
+      <HediffDef>LeftExtraOEBionicCACArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Install an extra cultist bionic arm (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OE_ProstheticArm_CAC</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OE_ProstheticArm_CAC</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraOEBionicCACArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraLeftArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>RemoveLeftExtraOEBionicCACArm</defName>
+    <label>remove extra cultist bionic arm (left)</label>
+    <description>Remove extra cultist bionic arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ProstheticArm_CAC</ThingDef>
+      <HediffDef>LeftExtraOEBionicCACArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra cultist bionic arm (left).</jobString>
+    <removesHediff>LeftExtraOEBionicCACArm</removesHediff>
+  </RecipeDef>
+  
+  <!-- right -->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>RightExtraOEBionicCACArm</defName>
+    <label>extra cultist bionic arm (right)</label>
+    <labelNoun>an extra cultist bionic arm (right)</labelNoun>
+    <description>An installed extra cultist bionic arm. \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>OE_ProstheticArm_CAC</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>OE_ProstheticArm_CAC</spawnThingOnRemoved>
+	<comps>
+	 <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>25</power>
+			<armorPenetration>0.4</armorPenetration>
+            <cooldownTime>1.75</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <hungerRateFactorOffset>0.20</hungerRateFactorOffset>
+		<statOffsets>
+          <MeleeDoorDamageFactor MayRequire="Ludeon.Rimworld.Biotech">0.80</MeleeDoorDamageFactor>
+		  <RestFallRateFactor MayRequire="Ludeon.Rimworld.Biotech">+0.2</RestFallRateFactor>
+		  <GlobalLearningFactor>-0.20</GlobalLearningFactor>
+        </statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <hungerRateFactorOffset>0.15</hungerRateFactorOffset>
+		<statOffsets>
+          <MeleeDoorDamageFactor MayRequire="Ludeon.Rimworld.Biotech">1.20</MeleeDoorDamageFactor>
+		  <RestFallRateFactor MayRequire="Ludeon.Rimworld.Biotech">+0.15</RestFallRateFactor>
+		  <GlobalLearningFactor>-0.15</GlobalLearningFactor>
+        </statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <hungerRateFactorOffset>0.10</hungerRateFactorOffset>
+		<statOffsets>
+          <MeleeDoorDamageFactor MayRequire="Ludeon.Rimworld.Biotech">1.5</MeleeDoorDamageFactor>
+		  <RestFallRateFactor MayRequire="Ludeon.Rimworld.Biotech">+0.1</RestFallRateFactor>
+		  <GlobalLearningFactor>-0.1</GlobalLearningFactor>
+        </statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <hungerRateFactorOffset>0.05</hungerRateFactorOffset>
+		<statOffsets>
+          <MeleeDoorDamageFactor MayRequire="Ludeon.Rimworld.Biotech">1.75</MeleeDoorDamageFactor>
+		  <RestFallRateFactor MayRequire="Ludeon.Rimworld.Biotech">+0.05</RestFallRateFactor>
+		  <GlobalLearningFactor>-0.05</GlobalLearningFactor>
+        </statOffsets>
+      </li>
+    </stages>
+	<tags><li>ExtraRightArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>InstallRightExtraOEBionicCACArm</defName>
+    <label>install extra cultist bionic arm (right)</label>
+    <description>Install an extra cultist bionic arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ProstheticArm_CAC</ThingDef>
+      <HediffDef>RightExtraOEBionicCACArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra cultist bionic arm (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OE_ProstheticArm_CAC</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OE_ProstheticArm_CAC</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraOEBionicCACArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraRightArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>RemoveRightExtraOEBionicCACArm</defName>
+    <label>remove extra cultist bionic arm (right)</label>
+    <description>Remove extra cultist bionic arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ProstheticArm_CAC</ThingDef>
+      <HediffDef>RightExtraOEBionicCACArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra cultist bionic arm (right).</jobString>
+    <removesHediff>RightExtraOEBionicCACArm</removesHediff>
+  </RecipeDef>
+
+<!-- Implant -->
+<!-- OE_ImplantArm_Sting_Acid (left)-->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>LeftExtraOEImplantAcidArm</defName>
+    <label>extra arm implant - Sting (left)</label>
+    <labelNoun>an extra arm implant - Sting (left)</labelNoun>
+    <description>An installed extra arm implant - Sting. \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>OE_ImplantArm_Sting_Acid</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>OE_ImplantArm_Sting_Acid</spawnThingOnRemoved>
+	<comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>sting</label>
+            <capacities>
+              <li>Poke</li>
+            </capacities>
+            <power>5</power>
+            <armorPenetration>0.35</armorPenetration>
+            <cooldownTime>1.75</cooldownTime>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+			<extraMeleeDamages>
+              <li>
+                <def>OTCAcid</def>
+                <amount>15</amount>
+              </li>
+            </extraMeleeDamages>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <hungerRateFactorOffset>0.4</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <hungerRateFactorOffset>0.3</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <hungerRateFactorOffset>0.2</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <hungerRateFactorOffset>0.1</hungerRateFactorOffset>
+      </li>
+    </stages>
+	<tags><li>ExtraLeftArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>InstallLeftExtraOEImplantAcidArm</defName>
+    <label>install extra arm implant - Sting (left)</label>
+    <description>Install an extra arm implant - Sting (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ImplantArm_Sting_Acid</ThingDef>
+      <HediffDef>LeftExtraOEImplantAcidArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Install an extra arm implant - Sting (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OE_ImplantArm_Sting_Acid</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OE_ImplantArm_Sting_Acid</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraOEImplantAcidArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraLeftArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>RemoveLeftExtraOEImplantAcidArm</defName>
+    <label>remove extra arm implant - Sting (left)</label>
+    <description>Remove extra arm implant - Sting (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ImplantArm_Sting_Acid</ThingDef>
+      <HediffDef>LeftExtraOEImplantAcidArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra arm implant - Sting(left).</jobString>
+    <removesHediff>LeftExtraOEImplantAcidArm</removesHediff>
+  </RecipeDef>
+  
+  <!-- right -->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>RightExtraOEImplantAcidArm</defName>
+    <label>extra arm implant - Sting (right)</label>
+    <labelNoun>an extra arm implant - Sting (right)</labelNoun>
+    <description>An installed extra arm implant - Sting \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>OE_ImplantArm_Sting_Acid</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>OE_ImplantArm_Sting_Acid</spawnThingOnRemoved>
+	<comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>sting</label>
+            <capacities>
+              <li>Poke</li>
+            </capacities>
+            <power>5</power>
+            <armorPenetration>0.35</armorPenetration>
+            <cooldownTime>1.75</cooldownTime>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+			<extraMeleeDamages>
+              <li>
+                <def>OTCAcid</def>
+                <amount>15</amount>
+              </li>
+            </extraMeleeDamages>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <hungerRateFactorOffset>0.4</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <hungerRateFactorOffset>0.3</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <hungerRateFactorOffset>0.2</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <hungerRateFactorOffset>0.1</hungerRateFactorOffset>
+      </li>
+    </stages>
+	<tags><li>ExtraRightArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>InstallRightExtraOEImplantAcidArm</defName>
+    <label>install extra arm implant - Sting (right)</label>
+    <description>Install an extra arm implant - Sting (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ImplantArm_Sting_Acid</ThingDef>
+      <HediffDef>RightExtraOEImplantAcidArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra arm implant - Sting (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OE_ImplantArm_Sting_Acid</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OE_ImplantArm_Sting_Acid</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraOEImplantAcidArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraRightArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>RemoveRightExtraOEImplantAcidArm</defName>
+    <label>remove extra arm implant - Sting (right)</label>
+    <description>Remove extra arm implant - Sting (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ImplantArm_Sting_Acid</ThingDef>
+      <HediffDef>RightExtraOEImplantAcidArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra arm implant - Sting (right).</jobString>
+    <removesHediff>RightExtraOEImplantAcidArm</removesHediff>
+  </RecipeDef>
+
+<!-- OE_ImplantArm_Sting_Cryo (left)-->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>LeftExtraOEImplantCryoArm</defName>
+    <label>extra arm implant - Sting (left)</label>
+    <labelNoun>an extra arm implant - Sting (left)</labelNoun>
+    <description>An installed extra arm implant - Sting. \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>OE_ImplantArm_Sting_Cryo</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>OE_ImplantArm_Sting_Cryo</spawnThingOnRemoved>
+	<comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>sting</label>
+            <capacities>
+              <li>Poke</li>
+            </capacities>
+            <power>5</power>
+            <armorPenetration>0.35</armorPenetration>
+            <cooldownTime>1.75</cooldownTime>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+			<extraMeleeDamages>
+              <li>
+                <def>OTCCryo</def>
+                <amount>15</amount>
+              </li>
+            </extraMeleeDamages>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <hungerRateFactorOffset>0.4</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <hungerRateFactorOffset>0.3</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <hungerRateFactorOffset>0.2</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <hungerRateFactorOffset>0.1</hungerRateFactorOffset>
+      </li>
+    </stages>
+	<tags><li>ExtraLeftArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>InstallLeftExtraOEImplantCryoArm</defName>
+    <label>install extra arm implant - Sting (left)</label>
+    <description>Install an extra arm implant - Sting (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ImplantArm_Sting_Cryo</ThingDef>
+      <HediffDef>LeftExtraOEImplantCryoArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Install an extra arm implant - Sting (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OE_ImplantArm_Sting_Cryo</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OE_ImplantArm_Sting_Cryo</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraOEImplantCryoArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraLeftArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>RemoveLeftExtraOEImplantCryoArm</defName>
+    <label>remove extra arm implant - Sting (left)</label>
+    <description>Remove extra arm implant - Sting (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ImplantArm_Sting_Cryo</ThingDef>
+      <HediffDef>LeftExtraOEImplantCryoArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra arm implant - Sting(left).</jobString>
+    <removesHediff>LeftExtraOEImplantCryoArm</removesHediff>
+  </RecipeDef>
+  
+  <!-- right -->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>RightExtraOEImplantCryoArm</defName>
+    <label>extra arm implant - Sting (right)</label>
+    <labelNoun>an extra arm implant - Sting (right)</labelNoun>
+    <description>An installed extra arm implant - Sting \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>OE_ImplantArm_Sting_Cryo</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>OE_ImplantArm_Sting_Cryo</spawnThingOnRemoved>
+	<comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>sting</label>
+            <capacities>
+              <li>Poke</li>
+            </capacities>
+            <power>5</power>
+            <armorPenetration>0.35</armorPenetration>
+            <cooldownTime>1.75</cooldownTime>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+			<extraMeleeDamages>
+              <li>
+                <def>OTCCryo</def>
+                <amount>15</amount>
+              </li>
+            </extraMeleeDamages>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <hungerRateFactorOffset>0.4</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <hungerRateFactorOffset>0.3</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <hungerRateFactorOffset>0.2</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <hungerRateFactorOffset>0.1</hungerRateFactorOffset>
+      </li>
+    </stages>
+	<tags><li>ExtraRightArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>InstallRightExtraOEImplantCryoArm</defName>
+    <label>install extra arm implant - Sting (right)</label>
+    <description>Install an extra arm implant - Sting (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ImplantArm_Sting_Cryo</ThingDef>
+      <HediffDef>RightExtraOEImplantCryoArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra arm implant - Sting (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OE_ImplantArm_Sting_Cryo</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OE_ImplantArm_Sting_Cryo</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraOEImplantCryoArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraRightArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>RemoveRightExtraOEImplantCryoArm</defName>
+    <label>remove extra arm implant - Sting (right)</label>
+    <description>Remove extra arm implant - Sting (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ImplantArm_Sting_Cryo</ThingDef>
+      <HediffDef>RightExtraOEImplantCryoArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra arm implant - Sting (right).</jobString>
+    <removesHediff>RightExtraOEImplantCryoArm</removesHediff>
+  </RecipeDef>
+
+<!-- OE_ImplantArm_Sting_Fire (left)-->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>LeftExtraOEImplantFireArm</defName>
+    <label>extra arm implant - Sting (left)</label>
+    <labelNoun>an extra arm implant - Sting (left)</labelNoun>
+    <description>An installed extra arm implant - Sting. \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>OE_ImplantArm_Sting_Fire</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>OE_ImplantArm_Sting_Fire</spawnThingOnRemoved>
+	<comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>sting</label>
+            <capacities>
+              <li>Poke</li>
+            </capacities>
+            <power>5</power>
+            <armorPenetration>0.35</armorPenetration>
+            <cooldownTime>1.75</cooldownTime>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+			<extraMeleeDamages>
+              <li>
+                <def>Flame</def>
+                <amount>15</amount>
+              </li>
+            </extraMeleeDamages>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <hungerRateFactorOffset>0.4</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <hungerRateFactorOffset>0.3</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <hungerRateFactorOffset>0.2</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <hungerRateFactorOffset>0.1</hungerRateFactorOffset>
+      </li>
+    </stages>
+	<tags><li>ExtraLeftArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>InstallLeftExtraOEImplantFireArm</defName>
+    <label>install extra arm implant - Sting (left)</label>
+    <description>Install an extra arm implant - Sting (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ImplantArm_Sting_Fire</ThingDef>
+      <HediffDef>LeftExtraOEImplantFireArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Install an extra arm implant - Sting (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OE_ImplantArm_Sting_Fire</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OE_ImplantArm_Sting_Fire</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraOEImplantFireArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraLeftArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>RemoveLeftExtraOEImplantFireArm</defName>
+    <label>remove extra arm implant - Sting (left)</label>
+    <description>Remove extra arm implant - Sting (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ImplantArm_Sting_Fire</ThingDef>
+      <HediffDef>LeftExtraOEImplantFireArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra arm implant - Sting(left).</jobString>
+    <removesHediff>LeftExtraOEImplantFireArm</removesHediff>
+  </RecipeDef>
+  
+  <!-- right -->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>RightExtraOEImplantFireArm</defName>
+    <label>extra arm implant - Sting (right)</label>
+    <labelNoun>an extra arm implant - Sting (right)</labelNoun>
+    <description>An installed extra arm implant - Sting \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>OE_ImplantArm_Sting_Fire</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>OE_ImplantArm_Sting_Fire</spawnThingOnRemoved>
+	<comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>sting</label>
+            <capacities>
+              <li>Poke</li>
+            </capacities>
+            <power>5</power>
+            <armorPenetration>0.35</armorPenetration>
+            <cooldownTime>1.75</cooldownTime>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+			<extraMeleeDamages>
+              <li>
+                <def>Flame</def>
+                <amount>15</amount>
+              </li>
+            </extraMeleeDamages>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <hungerRateFactorOffset>0.4</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <hungerRateFactorOffset>0.3</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <hungerRateFactorOffset>0.2</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <hungerRateFactorOffset>0.1</hungerRateFactorOffset>
+      </li>
+    </stages>
+	<tags><li>ExtraRightArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>InstallRightExtraOEImplantFireArm</defName>
+    <label>install extra arm implant - Sting (right)</label>
+    <description>Install an extra arm implant - Sting (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ImplantArm_Sting_Fire</ThingDef>
+      <HediffDef>RightExtraOEImplantFireArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra arm implant - Sting (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OE_ImplantArm_Sting_Fire</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OE_ImplantArm_Sting_Fire</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraOEImplantFireArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraRightArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>RemoveRightExtraOEImplantFireArm</defName>
+    <label>remove extra arm implant - Sting (right)</label>
+    <description>Remove extra arm implant - Sting (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ImplantArm_Sting_Fire</ThingDef>
+      <HediffDef>RightExtraOEImplantFireArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra arm implant - Sting (right).</jobString>
+    <removesHediff>RightExtraOEImplantFireArm</removesHediff>
+  </RecipeDef>
+
+<!-- OE_ImplantArm_Sting_EMP (left)-->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>LeftExtraOEImplantEMPArm</defName>
+    <label>extra arm implant - Sting (left)</label>
+    <labelNoun>an extra arm implant - Sting (left)</labelNoun>
+    <description>An installed extra arm implant - Sting. \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>OE_ImplantArm_Sting_EMP</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>OE_ImplantArm_Sting_EMP</spawnThingOnRemoved>
+	<comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>sting</label>
+            <capacities>
+              <li>Poke</li>
+            </capacities>
+            <power>5</power>
+            <armorPenetration>0.35</armorPenetration>
+            <cooldownTime>1.75</cooldownTime>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+			<extraMeleeDamages>
+              <li>
+                <def>EMP</def>
+                <amount>15</amount>
+              </li>
+            </extraMeleeDamages>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <hungerRateFactorOffset>0.4</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <hungerRateFactorOffset>0.3</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <hungerRateFactorOffset>0.2</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <hungerRateFactorOffset>0.1</hungerRateFactorOffset>
+      </li>
+    </stages>
+	<tags><li>ExtraLeftArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>InstallLeftExtraOEImplantEMPArm</defName>
+    <label>install extra arm implant - Sting (left)</label>
+    <description>Install an extra arm implant - Sting (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ImplantArm_Sting_EMP</ThingDef>
+      <HediffDef>LeftExtraOEImplantEMPArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Install an extra arm implant - Sting (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OE_ImplantArm_Sting_EMP</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OE_ImplantArm_Sting_EMP</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraOEImplantEMPArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraLeftArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>RemoveLeftExtraOEImplantEMPArm</defName>
+    <label>remove extra arm implant - Sting (left)</label>
+    <description>Remove extra arm implant - Sting (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ImplantArm_Sting_EMP</ThingDef>
+      <HediffDef>LeftExtraOEImplantEMPArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra arm implant - Sting(left).</jobString>
+    <removesHediff>LeftExtraOEImplantEMPArm</removesHediff>
+  </RecipeDef>
+  
+  <!-- right -->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>RightExtraOEImplantEMPArm</defName>
+    <label>extra arm implant - Sting (right)</label>
+    <labelNoun>an extra arm implant - Sting (right)</labelNoun>
+    <description>An installed extra arm implant - Sting \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>OE_ImplantArm_Sting_EMP</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>OE_ImplantArm_Sting_EMP</spawnThingOnRemoved>
+	<comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>sting</label>
+            <capacities>
+              <li>Poke</li>
+            </capacities>
+            <power>5</power>
+            <armorPenetration>0.35</armorPenetration>
+            <cooldownTime>1.75</cooldownTime>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+			<extraMeleeDamages>
+              <li>
+                <def>EMP</def>
+                <amount>15</amount>
+              </li>
+            </extraMeleeDamages>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <hungerRateFactorOffset>0.4</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <hungerRateFactorOffset>0.3</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <hungerRateFactorOffset>0.2</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <hungerRateFactorOffset>0.1</hungerRateFactorOffset>
+      </li>
+    </stages>
+	<tags><li>ExtraRightArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>InstallRightExtraOEImplantEMPArm</defName>
+    <label>install extra arm implant - Sting (right)</label>
+    <description>Install an extra arm implant - Sting (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ImplantArm_Sting_EMP</ThingDef>
+      <HediffDef>RightExtraOEImplantEMPArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra arm implant - Sting (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OE_ImplantArm_Sting_EMP</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OE_ImplantArm_Sting_EMP</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraOEImplantEMPArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraRightArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>RemoveRightExtraOEImplantEMPArm</defName>
+    <label>remove extra arm implant - Sting (right)</label>
+    <description>Remove extra arm implant - Sting (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ImplantArm_Sting_EMP</ThingDef>
+      <HediffDef>RightExtraOEImplantEMPArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra arm implant - Sting (right).</jobString>
+    <removesHediff>RightExtraOEImplantEMPArm</removesHediff>
+  </RecipeDef>
+
+<!-- OE_ImplantArm_Demolisher (left)-->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>LeftExtraOEImplantDemolisherArm</defName>
+    <label>extra arm implant - Demolisher (left)</label>
+    <labelNoun>an extra arm implant - Demolisher (left)</labelNoun>
+    <description>An installed extra arm implant - Demolisher. \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>OE_ImplantArm_Demolisher</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>OE_ImplantArm_Demolisher</spawnThingOnRemoved>
+	<comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>drill</label>
+            <capacities>
+              <li>Demolish</li>
+            </capacities>
+            <power>25</power>
+            <armorPenetration>0.45</armorPenetration>
+            <cooldownTime>2.0</cooldownTime>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <hungerRateFactorOffset>0.4</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <hungerRateFactorOffset>0.3</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <hungerRateFactorOffset>0.2</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <hungerRateFactorOffset>0.1</hungerRateFactorOffset>
+      </li>
+    </stages>
+	<tags><li>ExtraLeftArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>InstallLeftExtraOEImplantDemolisherArm</defName>
+    <label>install extra arm implant - Demolisher (left)</label>
+    <description>Install an extra arm implant - Demolisher (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ImplantArm_Demolisher</ThingDef>
+      <HediffDef>LeftExtraOEImplantDemolisherArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Install an extra arm implant - Demolisher (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OE_ImplantArm_Demolisher</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OE_ImplantArm_Demolisher</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraOEImplantDemolisherArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraLeftArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>RemoveLeftExtraOEImplantDemolisherArm</defName>
+    <label>remove extra arm implant - Demolisher (left)</label>
+    <description>Remove extra arm implant - Demolisher (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ImplantArm_Demolisher</ThingDef>
+      <HediffDef>LeftExtraOEImplantDemolisherArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra arm implant - Demolisher(left).</jobString>
+    <removesHediff>LeftExtraOEImplantDemolisherArm</removesHediff>
+  </RecipeDef>
+  
+  <!-- right -->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>RightExtraOEImplantDemolisherArm</defName>
+    <label>extra arm implant - Demolisher (right)</label>
+    <labelNoun>an extra arm implant - Demolisher (right)</labelNoun>
+    <description>An installed extra arm implant - Demolisher \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>OE_ImplantArm_Demolisher</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>OE_ImplantArm_Demolisher</spawnThingOnRemoved>
+	<comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>drill</label>
+            <capacities>
+              <li>Demolish</li>
+            </capacities>
+            <power>25</power>
+            <armorPenetration>0.45</armorPenetration>
+            <cooldownTime>2.0</cooldownTime>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <hungerRateFactorOffset>0.4</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <hungerRateFactorOffset>0.3</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <hungerRateFactorOffset>0.2</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <hungerRateFactorOffset>0.1</hungerRateFactorOffset>
+      </li>
+    </stages>
+	<tags><li>ExtraRightArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>InstallRightExtraOEImplantDemolisherArm</defName>
+    <label>install extra arm implant - Demolisher (right)</label>
+    <description>Install an extra arm implant - Demolisher (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ImplantArm_Demolisher</ThingDef>
+      <HediffDef>RightExtraOEImplantDemolisherArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra arm implant - Demolisher (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OE_ImplantArm_Demolisher</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OE_ImplantArm_Demolisher</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraOEImplantDemolisherArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraRightArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>RemoveRightExtraOEImplantDemolisherArm</defName>
+    <label>remove extra arm implant - Demolisher (right)</label>
+    <description>Remove extra arm implant - Demolisher (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ImplantArm_Demolisher</ThingDef>
+      <HediffDef>RightExtraOEImplantDemolisherArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra arm implant - Demolisher (right).</jobString>
+    <removesHediff>RightExtraOEImplantDemolisherArm</removesHediff>
+  </RecipeDef>
+
+<!-- OE_ImplantArm_Duelist (left)-->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>LeftExtraOEImplantDuelistArm</defName>
+    <label>extra arm implant - Duelist (left)</label>
+    <labelNoun>an extra arm implant - Duelist (left)</labelNoun>
+    <description>An installed extra arm implant - Duelist. \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>OE_ImplantArm_Duelist</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>OE_ImplantArm_Duelist</spawnThingOnRemoved>
+	<comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>5</power>
+            <armorPenetration>0.2</armorPenetration>
+            <cooldownTime>1.75</cooldownTime>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+            <soundMeleeHit>Pawn_Melee_PowerClaw_Hit</soundMeleeHit>
+            <soundMeleeMiss>Pawn_Melee_PowerClaw_Miss</soundMeleeMiss>
+			<extraMeleeDamages>
+              <li>
+                <def>Stun</def>
+                <amount>20</amount>
+              </li>
+            </extraMeleeDamages>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <hungerRateFactorOffset>0.4</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <hungerRateFactorOffset>0.3</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <hungerRateFactorOffset>0.2</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <hungerRateFactorOffset>0.1</hungerRateFactorOffset>
+      </li>
+    </stages>
+	<tags><li>ExtraLeftArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>InstallLeftExtraOEImplantDuelistArm</defName>
+    <label>install extra arm implant - Duelist (left)</label>
+    <description>Install an extra arm implant - Duelist (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ImplantArm_Duelist</ThingDef>
+      <HediffDef>LeftExtraOEImplantDuelistArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Install an extra arm implant - Duelist (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OE_ImplantArm_Duelist</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OE_ImplantArm_Duelist</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraOEImplantDuelistArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraLeftArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>RemoveLeftExtraOEImplantDuelistArm</defName>
+    <label>remove extra arm implant - Duelist (left)</label>
+    <description>Remove extra arm implant - Duelist (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ImplantArm_Duelist</ThingDef>
+      <HediffDef>LeftExtraOEImplantDuelistArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra arm implant - Duelist(left).</jobString>
+    <removesHediff>LeftExtraOEImplantDuelistArm</removesHediff>
+  </RecipeDef>
+  
+  <!-- right -->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>RightExtraOEImplantDuelistArm</defName>
+    <label>extra arm implant - Duelist (right)</label>
+    <labelNoun>an extra arm implant - Duelist (right)</labelNoun>
+    <description>An installed extra arm implant - Duelist \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>OE_ImplantArm_Duelist</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>OE_ImplantArm_Duelist</spawnThingOnRemoved>
+	<comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>5</power>
+            <armorPenetration>0.2</armorPenetration>
+            <cooldownTime>1.75</cooldownTime>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+            <soundMeleeHit>Pawn_Melee_PowerClaw_Hit</soundMeleeHit>
+            <soundMeleeMiss>Pawn_Melee_PowerClaw_Miss</soundMeleeMiss>
+			<extraMeleeDamages>
+              <li>
+                <def>Stun</def>
+                <amount>20</amount>
+              </li>
+            </extraMeleeDamages>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <hungerRateFactorOffset>0.4</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <hungerRateFactorOffset>0.3</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+        <hungerRateFactorOffset>0.2</hungerRateFactorOffset>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <hungerRateFactorOffset>0.1</hungerRateFactorOffset>
+      </li>
+    </stages>
+	<tags><li>ExtraRightArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>InstallRightExtraOEImplantDuelistArm</defName>
+    <label>install extra arm implant - Duelist (right)</label>
+    <description>Install an extra arm implant - Duelist (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ImplantArm_Duelist</ThingDef>
+      <HediffDef>RightExtraOEImplantDuelistArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra arm implant - Duelist (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OE_ImplantArm_Duelist</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OE_ImplantArm_Duelist</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraOEImplantDuelistArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraRightArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ObsidiaExpansion.Core">
+    <defName>RemoveRightExtraOEImplantDuelistArm</defName>
+    <label>remove extra arm implant - Duelist (right)</label>
+    <description>Remove extra arm implant - Duelist (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>OE_ImplantArm_Duelist</ThingDef>
+      <HediffDef>RightExtraOEImplantDuelistArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra arm implant - Duelist (right).</jobString>
+    <removesHediff>RightExtraOEImplantDuelistArm</removesHediff>
+  </RecipeDef>
+
+
+
+</Defs> 

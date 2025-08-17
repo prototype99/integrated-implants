@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThoughtDef>
+    <defName>AteMealWithGourmandTongue</defName>
+    <durationDays>1</durationDays>
+	<stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>ate meal with gourmand tongue</label>
+        <description>I experienced all of the greatest qualities of my meal.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  
+  <!--<ThoughtDef>
+    <defName>PsychicBeguileObsessed</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+	<stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>Obsessed with {0}</label>
+		<description>{1} is perfect! I want to always be near them.</description>
+        <baseOpinionOffset>100</baseOpinionOffset>
+		<baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>-->
+  
+  
+
+</Defs>

@@ -1,0 +1,719 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+<!-- Hell Bionic--> 
+<!-- hellsawArm (left)-->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="ANNOProfi.HellBionics">
+    <defName>LeftExtraHellsawArm</defName>
+    <label>extra Hellsaw Arm (left)</label>
+    <labelNoun>an extra Hellsaw arm (left)</labelNoun>
+    <description>An installed extra Hellsaw arm. \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>HB_HellsawArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>HB_HellsawArm</spawnThingOnRemoved>
+	 <comps>
+         <li Class="HediffCompProperties_VerbGiver">
+          <tools>
+            <li>
+              <label>hellsaw slash</label>
+              <capacities>
+                <li>Cut</li>
+              </capacities>
+              <power>20</power>
+              <cooldownTime>1</cooldownTime>
+              <armorPenetration>0.5</armorPenetration>
+              <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+              <extraMeleeDamages>
+                <li>
+                  <def>Burn</def>
+                  <amount>6</amount>
+                  <chance>100</chance>
+                </li>
+              </extraMeleeDamages>
+            </li>
+          </tools>
+         </li>
+         <li Class="HellBionics.HediffCompProperties_Plasma">
+          <plasmaPerTick>-0.001</plasmaPerTick>
+          <maximumBase>1</maximumBase>
+         </li>
+     </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.15</MeleeCooldownFactor>
+		</statFactors>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.05</MeleeCooldownFactor>
+		</statFactors>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+		  <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+		</statFactors>
+      </li>
+    </stages>
+	<tags><li>ExtraLeftArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ANNOProfi.HellBionics">
+    <defName>InstallLeftExtraHellsawArm</defName>
+    <label>install extra Hellsaw Arm (left)</label>
+    <description>Install an extra Hellsaw Arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>HB_HellsawArm</ThingDef>
+      <HediffDef>LeftExtraHellsawArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Install an extra Hellsaw Arm (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HB_HellsawArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>HB_HellsawArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraHellsawArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraLeftArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ANNOProfi.HellBionics">
+    <defName>RemoveLeftExtraHellsawArm</defName>
+    <label>remove extra Hellsaw Arm (left)</label>
+    <description>Remove extra Hellsaw Arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>HB_HellsawArm</ThingDef>
+      <HediffDef>LeftExtraHellsawArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Hellsaw Arm (left).</jobString>
+    <removesHediff>LeftExtraHellsawArm</removesHediff>
+  </RecipeDef>
+  
+  <!-- right -->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="ANNOProfi.HellBionics">
+    <defName>RightExtraHellsawArm</defName>
+    <label>extra Hellsaw Arm (right)</label>
+    <labelNoun>an extra Hellsaw Arm (right)</labelNoun>
+    <description>An installed extra Hellsaw Arm \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>HB_HellsawArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>HB_HellsawArm</spawnThingOnRemoved>
+	 <comps>
+         <li Class="HediffCompProperties_VerbGiver">
+          <tools>
+            <li>
+              <label>hellsaw slash</label>
+              <capacities>
+                <li>Cut</li>
+              </capacities>
+              <power>20</power>
+              <cooldownTime>1</cooldownTime>
+              <armorPenetration>0.5</armorPenetration>
+              <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+              <extraMeleeDamages>
+                <li>
+                  <def>Burn</def>
+                  <amount>6</amount>
+                  <chance>100</chance>
+                </li>
+              </extraMeleeDamages>
+            </li>
+          </tools>
+         </li>
+         <li Class="HellBionics.HediffCompProperties_Plasma">
+          <plasmaPerTick>-0.001</plasmaPerTick>
+          <maximumBase>1</maximumBase>
+         </li>
+     </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.15</MeleeCooldownFactor>
+		</statFactors>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.05</MeleeCooldownFactor>
+		</statFactors>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+		  <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+		</statFactors>
+      </li>
+    </stages>
+	<tags><li>ExtraRightArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ANNOProfi.HellBionics">
+    <defName>InstallRightExtraHellsawArm</defName>
+    <label>install extra Hellsaw Arm (right)</label>
+    <description>Install an extra Hellsaw Arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>HB_HellsawArm</ThingDef>
+      <HediffDef>RightExtraHellsawArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra Hellsaw Arm (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HB_HellsawArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>HB_HellsawArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraHellsawArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraRightArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ANNOProfi.HellBionics">
+    <defName>RemoveRightExtraHellsawArm</defName>
+    <label>remove extra Hellsaw Arm (right)</label>
+    <description>Remove extra Hellsaw Arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>HB_HellsawArm</ThingDef>
+      <HediffDef>RightExtraHellsawArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Hellsaw Arm (right).</jobString>
+    <removesHediff>RightExtraHellsawArm</removesHediff>
+  </RecipeDef>
+  
+  <!-- HelldrillArm (left)-->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="ANNOProfi.HellBionics">
+    <defName>LeftExtraHelldrillArm</defName>
+    <label>extra Helldrill Arm (left)</label>
+    <labelNoun>an extra Helldrill arm (left)</labelNoun>
+    <description>An installed extra Helldrill arm. \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>HB_HelldrillArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>HB_HelldrillArm</spawnThingOnRemoved>
+	 <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>helldrill stab</label>
+            <capacities>
+              <li>Stab</li>
+            </capacities>
+            <power>30</power>
+            <cooldownTime>3</cooldownTime>
+            <armorPenetration>0.45</armorPenetration>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+            <extraMeleeDamages>
+                <li>
+                  <def>Burn</def>
+                  <amount>6</amount>
+                  <chance>100</chance>
+                </li>
+            </extraMeleeDamages>
+          </li>
+        </tools>
+      </li>
+      <li Class="HellBionics.HediffCompProperties_Plasma">
+        <plasmaPerTick>-0.001</plasmaPerTick>
+        <maximumBase>1</maximumBase>
+      </li>
+    </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <statOffsets>
+          <MiningSpeed>0.20</MiningSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.45</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statOffsets>
+          <MiningSpeed>0.80</MiningSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.3</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+		<statOffsets>
+          <MiningSpeed>1.20</MiningSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.15</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statOffsets>
+          <MiningSpeed>1.80</MiningSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.08</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+	<tags><li>ExtraLeftArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ANNOProfi.HellBionics">
+    <defName>InstallLeftExtraHelldrillArm</defName>
+    <label>install extra Helldrill Arm (left)</label>
+    <description>Install an extra Helldrill Arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>HB_HelldrillArm</ThingDef>
+      <HediffDef>LeftExtraHelldrillArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Install an extra Helldrill Arm (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HB_HelldrillArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>HB_HelldrillArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraHelldrillArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraLeftArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ANNOProfi.HellBionics">
+    <defName>RemoveLeftExtraHelldrillArm</defName>
+    <label>remove extra Helldrill Arm (left)</label>
+    <description>Remove extra Helldrill Arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>HB_HelldrillArm</ThingDef>
+      <HediffDef>LeftExtraHelldrillArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Helldrill Arm (left).</jobString>
+    <removesHediff>LeftExtraHelldrillArm</removesHediff>
+  </RecipeDef>
+  
+  <!-- right -->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="ANNOProfi.HellBionics">
+    <defName>RightExtraHelldrillArm</defName>
+    <label>extra Helldrill Arm (right)</label>
+    <labelNoun>an extra Helldrill Arm (right)</labelNoun>
+    <description>An installed extra Helldrill Arm \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>HB_HelldrillArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>HB_HelldrillArm</spawnThingOnRemoved>
+	 <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>helldrill stab</label>
+            <capacities>
+              <li>Stab</li>
+            </capacities>
+            <power>30</power>
+            <cooldownTime>3</cooldownTime>
+            <armorPenetration>0.45</armorPenetration>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+            <extraMeleeDamages>
+                <li>
+                  <def>Burn</def>
+                  <amount>6</amount>
+                  <chance>100</chance>
+                </li>
+            </extraMeleeDamages>
+          </li>
+        </tools>
+      </li>
+      <li Class="HellBionics.HediffCompProperties_Plasma">
+        <plasmaPerTick>-0.001</plasmaPerTick>
+        <maximumBase>1</maximumBase>
+      </li>
+    </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <statOffsets>
+          <MiningSpeed>0.20</MiningSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.45</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statOffsets>
+          <MiningSpeed>0.80</MiningSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.3</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+		<statOffsets>
+          <MiningSpeed>1.20</MiningSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.15</offset>
+          </li>
+        </capMods>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statOffsets>
+          <MiningSpeed>1.80</MiningSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.08</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+	<tags><li>ExtraRightArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ANNOProfi.HellBionics">
+    <defName>InstallRightExtraHelldrillArm</defName>
+    <label>install extra Helldrill Arm (right)</label>
+    <description>Install an extra Helldrill Arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>HB_HelldrillArm</ThingDef>
+      <HediffDef>RightExtraHelldrillArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra Helldrill Arm (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HB_HelldrillArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>HB_HelldrillArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraHelldrillArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraRightArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ANNOProfi.HellBionics">
+    <defName>RemoveRightExtraHelldrillArm</defName>
+    <label>remove extra Helldrill Arm (right)</label>
+    <description>Remove extra Helldrill Arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>HB_HelldrillArm</ThingDef>
+      <HediffDef>RightExtraHelldrillArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Helldrill Arm (right).</jobString>
+    <removesHediff>RightExtraHelldrillArm</removesHediff>
+  </RecipeDef>
+
+<!-- HellclawArm (left)-->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="ANNOProfi.HellBionics">
+    <defName>LeftExtraHellclawArm</defName>
+    <label>extra Hellclaw Arm (left)</label>
+    <labelNoun>an extra Hellclaw arm (left)</labelNoun>
+    <description>An installed extra Hellclaw arm. \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>HB_HellclawArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>HB_HellclawArm</spawnThingOnRemoved>
+	 <comps>
+         <li Class="HediffCompProperties_VerbGiver">
+          <tools>
+            <li>
+                <label>hellclaw slash</label>
+                <capacities>
+                  <li>Cut</li>
+                </capacities>
+                <power>15</power>
+                <cooldownTime>1</cooldownTime>
+                <armorPenetration>0.5</armorPenetration>
+                <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+                <extraMeleeDamages>
+                  <li>
+                    <def>Burn</def>
+                    <amount>6</amount>
+                    <chance>100</chance>
+                  </li>
+                </extraMeleeDamages>
+                <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+                <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+              </li>
+          </tools>
+         </li>
+         <li Class="HellBionics.HediffCompProperties_Plasma">
+          <plasmaPerTick>-0.001</plasmaPerTick>
+          <maximumBase>1</maximumBase>
+        </li>
+     </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.15</MeleeCooldownFactor>
+		</statFactors>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.05</MeleeCooldownFactor>
+		</statFactors>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+		  <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+		</statFactors>
+      </li>
+    </stages>
+	<tags><li>ExtraLeftArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ANNOProfi.HellBionics">
+    <defName>InstallLeftExtraHellclawArm</defName>
+    <label>install extra Hellclaw Arm (left)</label>
+    <description>Install an extra Hellclaw Arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>HB_HellclawArm</ThingDef>
+      <HediffDef>LeftExtraHellclawArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Install an extra Hellclaw Arm (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HB_HellclawArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>HB_HellclawArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraHellclawArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraLeftArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ANNOProfi.HellBionics">
+    <defName>RemoveLeftExtraHellclawArm</defName>
+    <label>remove extra Hellclaw Arm (left)</label>
+    <description>Remove extra Hellclaw Arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>HB_HellclawArm</ThingDef>
+      <HediffDef>LeftExtraHellclawArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Hellclaw Arm (left).</jobString>
+    <removesHediff>LeftExtraHellclawArm</removesHediff>
+  </RecipeDef>
+  
+  <!-- right -->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="ANNOProfi.HellBionics">
+    <defName>RightExtraHellclawArm</defName>
+    <label>extra Hellclaw Arm (right)</label>
+    <labelNoun>an extra Hellclaw Arm (right)</labelNoun>
+    <description>An installed extra Hellclaw Arm \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>HB_HellclawArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>HB_HellclawArm</spawnThingOnRemoved>
+	 <comps>
+         <li Class="HediffCompProperties_VerbGiver">
+          <tools>
+            <li>
+                <label>hellclaw slash</label>
+                <capacities>
+                  <li>Cut</li>
+                </capacities>
+                <power>15</power>
+                <cooldownTime>1</cooldownTime>
+                <armorPenetration>0.5</armorPenetration>
+                <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+                <extraMeleeDamages>
+                  <li>
+                    <def>Burn</def>
+                    <amount>6</amount>
+                    <chance>100</chance>
+                  </li>
+                </extraMeleeDamages>
+                <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+                <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+              </li>
+          </tools>
+         </li>
+         <li Class="HellBionics.HediffCompProperties_Plasma">
+          <plasmaPerTick>-0.001</plasmaPerTick>
+          <maximumBase>1</maximumBase>
+        </li>
+     </comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.15</MeleeCooldownFactor>
+		</statFactors>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statFactors>
+		  <MeleeCooldownFactor>1.05</MeleeCooldownFactor>
+		</statFactors>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statFactors>
+		  <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+		</statFactors>
+      </li>
+    </stages>
+	<tags><li>ExtraRightArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ANNOProfi.HellBionics">
+    <defName>InstallRightExtraHellclawArm</defName>
+    <label>install extra Hellclaw Arm (right)</label>
+    <description>Install an extra Hellclaw Arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>HB_HellclawArm</ThingDef>
+      <HediffDef>RightExtraHellclawArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra Hellclaw Arm (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HB_HellclawArm</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>HB_HellclawArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraHellclawArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraRightArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ANNOProfi.HellBionics">
+    <defName>RemoveRightExtraHellclawArm</defName>
+    <label>remove extra Hellclaw Arm (right)</label>
+    <description>Remove extra Hellclaw Arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>HB_HellclawArm</ThingDef>
+      <HediffDef>RightExtraHellclawArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Hellclaw Arm (right).</jobString>
+    <removesHediff>RightExtraHellclawArm</removesHediff>
+  </RecipeDef>
+
+
+  
+  </Defs>

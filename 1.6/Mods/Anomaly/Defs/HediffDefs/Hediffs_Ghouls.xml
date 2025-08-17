@@ -1,0 +1,1024 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Nerve Shredder Claws -->
+  
+  <HediffDef ParentName="AddedBodyPartBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>NerveShredderClaw</defName>
+    <label>nerve shredder claw</label>
+    <labelNoun>a nerve shredder claw</labelNoun>
+    <description>A bioferrite power claw has been surgically implanted on this ghoul. It's jagged bioferrite digits are coated in a paralytic biotoxin.</description>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.1</offset>
+          </li>
+		</capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>nerve shredder claw</label>
+            <capacities>
+              <li>ScratchNerve</li>
+            </capacities>
+            <power>22</power>
+            <cooldownTime>2</cooldownTime>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+            <soundMeleeHit>Pawn_Melee_PowerClaw_Hit</soundMeleeHit>
+            <soundMeleeMiss>Pawn_Melee_PowerClaw_Miss</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <addedPartProps>
+      <isGoodWeapon>true</isGoodWeapon>
+      <solid>true</solid>
+	  <partEfficiency>0.8</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+  </HediffDef>
+
+  <ThingDef ParentName="BodyPartGhoulBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>NerveShredderClaw</defName>
+    <label>nerve shredder claw</label>
+    <description>A bioferrite power claw that can be surgically installed on a ghoul, granting it a powerful, paralytic attack. Each of the nerve shredder's jagged digits contain a resevoir of paralytic biotoxin. These clawed hands are harder to hold things with.\n\nDue to the extremely painful nature of the prosthetic, only ghouls can tolerate this enhancement.</description>
+    <descriptionHyperlinks><RecipeDef>InstallNerveShredderClaw</RecipeDef></descriptionHyperlinks>
+    <statBases>
+      <Mass>0.3</Mass>
+      <WorkToMake>9000</WorkToMake>
+    </statBases>
+    <techHediffsTags>
+      <li>Ghoul</li>
+    </techHediffsTags>
+    <costList>
+      <Bioferrite>50</Bioferrite>
+	  <ComponentIndustrial>5</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedHealthItemGhoul</unfinishedThingDef>
+      <researchPrerequisite>LTS_AdvancedGhoulEnhancements</researchPrerequisite>
+      <recipeUsers>
+        <li>BioferriteShaper</li>
+      </recipeUsers>
+      <displayPriority>140</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>InstallNerveShredderClaw</defName>
+    <label>install nerve shredder claw</label>
+    <description>Install nerve shredder claw.</description>
+    <descriptionHyperlinks>
+      <ThingDef>NerveShredderClaw</ThingDef>
+      <HediffDef>NerveShredderClaw</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing nerve shredder claw.</jobString>
+    <skillRequirements Inherit="false" />
+    <anesthetize>false</anesthetize>
+    <surgeryOutcomeEffect IsNull="True" /> <!-- Always succeeds -->
+    <mutantPrerequisite>
+      <li>Ghoul</li>
+    </mutantPrerequisite>
+    <ingredients Inherit="false">
+      <li>
+        <filter>
+          <thingDefs>
+            <li>NerveShredderClaw</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>NerveShredderClaw</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Hand</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>NerveShredderClaw</addsHediff>
+  </RecipeDef>
+  
+  <!-- Deadlife Venom Claws -->
+  
+  <HediffDef ParentName="AddedBodyPartBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>DeadlifeVenomClaw</defName>
+    <label>deadlife venom claw</label>
+    <labelNoun>a deadlife venom claw</labelNoun>
+    <description>A bioferrite power claw has been surgically implanted on this ghoul. It's jagged bioferrite digits are coated in a deadlife venom.</description>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.1</offset>
+          </li>
+		</capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>deadlife venom claw</label>
+            <capacities>
+              <li>ScratchDeadlife</li>
+            </capacities>
+            <power>22</power>
+            <cooldownTime>2</cooldownTime>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+            <soundMeleeHit>Pawn_Melee_PowerClaw_Hit</soundMeleeHit>
+            <soundMeleeMiss>Pawn_Melee_PowerClaw_Miss</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <addedPartProps>
+      <isGoodWeapon>true</isGoodWeapon>
+      <solid>true</solid>
+      <partEfficiency>0.8</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+  </HediffDef>
+  
+  <HediffDef MayRequire="ludeon.rimworld.anomaly">
+    <defName>DeadlifeVenom</defName>
+    <label>deadlife venom</label>
+    <description>This creature has corrupt archites in their bloodstream. While this doesn't inherently harm them, they will immediately begin to raise as a shambler upon death.</description>
+	<hediffClass>LTS_Implants.LTS_Hediff_DeathRaiseAsShambler</hediffClass>
+	<duplicationAllowed>false</duplicationAllowed>
+	<comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>7200</disappearsAfterTicks> <!-- 6 hours -->
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+	</comps>
+  </HediffDef>
+
+  <ThingDef ParentName="BodyPartGhoulBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>DeadlifeVenomClaw</defName>
+    <label>deadlife venom claw</label>
+    <description>A bioferrite power claw that can be surgically installed on a ghoul, granting it a powerful attack. Each of the nerve shredder's jagged digits contain a resevoir of deadlife dust filled fluid that, while not inherently harmful, will raise anyone killed with it as a shambler allied to the ghoul. These clawed hands are harder to hold things with.\n\nDue to the extremely painful nature of the prosthetic, only ghouls can tolerate this enhancement.</description>
+    <descriptionHyperlinks><RecipeDef>InstallDeadlifeVenomClaw</RecipeDef></descriptionHyperlinks>
+    <statBases>
+      <Mass>0.3</Mass>
+      <WorkToMake>9000</WorkToMake>
+    </statBases>
+    <techHediffsTags>
+      <li>Ghoul</li>
+    </techHediffsTags>
+    <costList>
+      <Bioferrite>50</Bioferrite>
+	  <ComponentIndustrial>5</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedHealthItemGhoul</unfinishedThingDef>
+      <researchPrerequisite>LTS_AdvancedGhoulEnhancements</researchPrerequisite>
+      <recipeUsers>
+        <li>BioferriteShaper</li>
+      </recipeUsers>
+      <displayPriority>140</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>InstallDeadlifeVenomClaw</defName>
+    <label>install deadlife venom claw</label>
+    <description>Install deadlife venom claw.</description>
+    <descriptionHyperlinks>
+      <ThingDef>DeadlifeVenomClaw</ThingDef>
+      <HediffDef>DeadlifeVenomClaw</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing deadlife venom claw.</jobString>
+    <skillRequirements Inherit="false" />
+    <anesthetize>false</anesthetize>
+    <surgeryOutcomeEffect IsNull="True" /> <!-- Always succeeds -->
+    <mutantPrerequisite>
+      <li>Ghoul</li>
+    </mutantPrerequisite>
+    <ingredients Inherit="false">
+      <li>
+        <filter>
+          <thingDefs>
+            <li>DeadlifeVenomClaw</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>DeadlifeVenomClaw</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Hand</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>DeadlifeVenomClaw</addsHediff>
+  </RecipeDef>
+  
+  <!-- Ghoul Metabolic Engine -->
+  
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>GhoulMetabolicEngine</defName>
+    <label>metabolic engine</label>
+    <description>A bioferrite engine has been surgically installed in this ghoul.</description>
+    <stages>
+      <li>
+        <hungerRateFactor>1.5</hungerRateFactor>
+		<statFactors>
+		  <MeleeCooldownFactor>0.75</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <MoveSpeed>1</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+	<renderNodeProperties>
+      <li>
+        <texPath>Things/Pawn/Attachments/MetabolicEngine</texPath>
+        <!--<baseLayer>61</baseLayer>-->
+		<baseLayer>48</baseLayer>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+
+  <ThingDef ParentName="BodyPartGhoulBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>GhoulMetabolicEngine</defName>
+    <label>metabolic engine</label>
+    <description>A bioferrite combustion engine that can be surgically installed in a ghoul, increasing it's speed. The engine burns a portion of the ghoul's naturally generated bioferrite to increase it's movement and attack speed. This consumption of bioferrite drastically increases the ghoul's appetite.\n\nDue to the extremely painful nature of the prosthetic, only ghouls can tolerate this enhancement.</description>
+    <descriptionHyperlinks><RecipeDef>InstallGhoulMetabolicEngine</RecipeDef></descriptionHyperlinks>
+    <statBases>
+      <Mass>0.3</Mass>
+      <WorkToMake>9000</WorkToMake>
+    </statBases>
+    <techHediffsTags>
+      <li>Ghoul</li>
+    </techHediffsTags>
+    <costList>
+      <Bioferrite>100</Bioferrite>
+	  <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedHealthItemGhoul</unfinishedThingDef>
+      <researchPrerequisite>LTS_AdvancedGhoulEnhancements</researchPrerequisite>
+      <recipeUsers>
+        <li>BioferriteShaper</li>
+      </recipeUsers>
+      <displayPriority>140</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>InstallGhoulMetabolicEngine</defName>
+    <label>install metabolic engine</label>
+    <description>Install metabolic engine.</description>
+    <descriptionHyperlinks>
+      <ThingDef>GhoulMetabolicEngine</ThingDef>
+      <HediffDef>GhoulMetabolicEngine</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing metabolic engine.</jobString>
+    <skillRequirements Inherit="false" />
+    <anesthetize>false</anesthetize>
+    <surgeryOutcomeEffect IsNull="True" /> <!-- Always succeeds -->
+    <mutantPrerequisite>
+      <li>Ghoul</li>
+    </mutantPrerequisite>
+    <ingredients Inherit="false">
+      <li>
+        <filter>
+          <thingDefs>
+            <li>GhoulMetabolicEngine</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>GhoulMetabolicEngine</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>GhoulMetabolicEngine</addsHediff>
+  </RecipeDef>
+  
+  <!-- Stalker Skull -->
+  
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>StalkerSkull</defName>
+    <label>stalker skull</label>
+	<hediffClass>LTS_Implants.LTS_Hediff_HeadFitter</hediffClass>
+    <description>A bioferrite helmet has been surgically attached to this ghoul.</description>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>-0.2</MoveSpeed>
+		  <!--<ArmorRating_Sharp>0.8</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.5</ArmorRating_Blunt>
+		  <MeleeHitChance>0.2</MeleeHitChance>
+		  <MeleeDodgeChance>0.2</MeleeDodgeChance>-->
+        </statOffsets>
+		<capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>0.2</offset>
+          </li>
+		</capMods>
+      </li>
+    </stages>
+	
+	<aptitudes>
+	  <Melee>4</Melee>
+	</aptitudes>
+	<comps>
+		<li Class="AthenaFramework.HediffCompProperties_Armored" MayRequire="smartkar.athenaframework">
+			<metallicBlock>false</metallicBlock>
+			<armorStats>
+				<ArmorRating_Sharp>0.8</ArmorRating_Sharp>
+				<ArmorRating_Blunt>0.4</ArmorRating_Blunt>
+				<ArmorRating_Heat>0.25</ArmorRating_Heat>
+			</armorStats>
+		</li>
+	</comps>
+	
+	<renderNodeProperties>
+      <li>
+        <debugLabel>Ghoul stalker skull</debugLabel>
+        <workerClass>PawnRenderNodeWorker_Head</workerClass>
+        <texPaths>
+          <li>Things/Pawn/Attachments/StalkerSkull/StalkerSkull_A</li>
+          <li>Things/Pawn/Attachments/StalkerSkull/StalkerSkull_B</li>
+		  <li>Things/Pawn/Attachments/StalkerSkull/StalkerSkull_C</li>
+        </texPaths>
+		<parentTagDef>Head</parentTagDef>
+        <texSeed>1</texSeed>
+		<drawData>
+          <defaultData>
+            <layer>72</layer>
+            <offset>(0, 0, -0.4)</offset>
+          </defaultData>
+          <dataWest>
+            <flip>true</flip>
+          </dataWest>
+        </drawData>
+      </li>
+    </renderNodeProperties>
+	
+	<modExtensions>
+      <li Class="LTS_Implants.LTS_IModExtension">
+		<LTS_HeadTypeDef>Female_NarrowWide</LTS_HeadTypeDef>
+	  </li>
+    </modExtensions>
+	
+  </HediffDef>
+
+  <ThingDef ParentName="BodyPartGhoulBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>StalkerSkull</defName>
+    <label>stalker skull</label>
+    <description>A bioferrite helmet fitted with advanced optics that can be surgically attached to a ghoul, improving it's vision and protecting it's head. This irremovable helmet performs complex combat calculations and utilises a brute force biogel nerve-link to influence it's user's movements. Some find it's lifeless mechanical lense less unsettling that the twisted, ghoulified face of someone they once knew.\n\nDue to the extremely painful nature of the prosthetic, only ghouls can tolerate this enhancement.</description>
+    <descriptionHyperlinks><RecipeDef>InstallStalkerSkull</RecipeDef></descriptionHyperlinks>
+    <statBases>
+      <Mass>0.3</Mass>
+      <WorkToMake>9000</WorkToMake>
+    </statBases>
+    <techHediffsTags>
+      <li>Ghoul</li>
+    </techHediffsTags>
+    <costList>
+      <Bioferrite>50</Bioferrite>
+	  <ComponentSpacer>3</ComponentSpacer>
+	  <Uranium>25</Uranium>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedHealthItemGhoul</unfinishedThingDef>
+      <researchPrerequisite>LTS_AdvancedGhoulEnhancements</researchPrerequisite>
+      <recipeUsers>
+        <li>BioferriteShaper</li>
+      </recipeUsers>
+      <displayPriority>140</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>InstallStalkerSkull</defName>
+    <label>install stalker skull</label>
+    <description>Install stalker skull.</description>
+    <descriptionHyperlinks>
+      <ThingDef>StalkerSkull</ThingDef>
+      <HediffDef>StalkerSkull</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing stalker skull.</jobString>
+    <skillRequirements Inherit="false" />
+    <anesthetize>false</anesthetize>
+    <surgeryOutcomeEffect IsNull="True" /> <!-- Always succeeds -->
+    <mutantPrerequisite>
+      <li>Ghoul</li>
+    </mutantPrerequisite>
+    <ingredients Inherit="false">
+      <li>
+        <filter>
+          <thingDefs>
+            <li>StalkerSkull</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>StalkerSkull</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Head</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>StalkerSkull</addsHediff>
+  </RecipeDef>
+  
+  <!-- Ghoul Bioferrite Extractor -->
+  
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>GhoulBioferriteExtractor</defName>
+    <label>ghoul bioferrite extractor</label>
+    <description>A miniatureised bioferrite harvestor has been surgically installed on this ghoul.</description>
+    <stages>
+      <li>
+        <hungerRateFactor>1.25</hungerRateFactor>
+        <statOffsets>
+          <MoveSpeed>-0.4</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+	<comps>
+      <li Class="LTS_Implants.LTS_HediffCompProperties_SpawnItemAtInterval">
+        <item>Bioferrite</item>
+        <itemCount>1</itemCount>
+		<intervalTicks>60000</intervalTicks>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <ThingDef ParentName="BodyPartGhoulBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>GhoulBioferriteExtractor</defName>
+    <label>ghoul bioferrite extractor</label>
+    <description>A bulky, miniaturised bioferrite harvester that can be surgically installed on a ghoul. A series of tubes implanted throughout the body slowly drain excess biomass to be converted into bioferrite. This consumption of bioferrite increases the ghoul's appetite.\n\nDue to the extremely painful nature of the prosthetic, only ghouls can tolerate this enhancement.</description>
+    <descriptionHyperlinks><RecipeDef>InstallGhoulBioferriteExtractor</RecipeDef></descriptionHyperlinks>
+    <statBases>
+      <Mass>0.3</Mass>
+      <WorkToMake>9000</WorkToMake>
+    </statBases>
+    <techHediffsTags>
+      <li>Ghoul</li>
+    </techHediffsTags>
+    <costList>
+      <Bioferrite>40</Bioferrite>
+	  <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedHealthItemGhoul</unfinishedThingDef>
+      <researchPrerequisite>LTS_AdvancedGhoulEnhancements</researchPrerequisite>
+      <recipeUsers>
+        <li>BioferriteShaper</li>
+      </recipeUsers>
+      <displayPriority>140</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>InstallGhoulBioferriteExtractor</defName>
+    <label>install ghoul bioferrite extractor</label>
+    <description>Install ghoul bioferrite extractor.</description>
+    <descriptionHyperlinks>
+      <ThingDef>GhoulBioferriteExtractor</ThingDef>
+      <HediffDef>GhoulBioferriteExtractor</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing ghoul bioferrite extractor.</jobString>
+    <skillRequirements Inherit="false" />
+    <anesthetize>false</anesthetize>
+    <surgeryOutcomeEffect IsNull="True" /> <!-- Always succeeds -->
+    <mutantPrerequisite>
+      <li>Ghoul</li>
+    </mutantPrerequisite>
+    <ingredients Inherit="false">
+      <li>
+        <filter>
+          <thingDefs>
+            <li>GhoulBioferriteExtractor</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>GhoulBioferriteExtractor</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>GhoulBioferriteExtractor</addsHediff>
+  </RecipeDef>
+  
+  <!-- Ghoul Powered Plating -->
+  
+  <HediffDef Name="GhoulPowerPlating" ParentName="ImplantHediffBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>GhoulPowerPlating</defName>
+    <label>ghoul power plating</label>
+    <description>A number of large bioferrite plates connected by neuro-memetic assistors have been surgically attached to this ghoul.</description>
+    <stages>
+      <li>
+        <statFactors>
+          <IncomingDamageFactor>0.5</IncomingDamageFactor>
+        </statFactors>
+        <statOffsets>
+		  <ArmorRating_Sharp>0.8</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.5</ArmorRating_Blunt>
+          <MoveSpeed>-0.8</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+    <tags><li>GhoulPlating</li></tags>
+	<hediffClass>HediffWithComps</hediffClass>
+	<comps>
+	  <li Class="LTS_Implants.LTS_HediffCompProperties_HediffApparel">
+        <compClass>LTS_Implants.LTS_HediffComp_HediffApparel</compClass>
+		<maleHediffDef>GhoulPowerPlating</maleHediffDef>
+		<femaleHediffDef>GhoulPowerPlatingFemale</femaleHediffDef>
+		<thinHediffDef>GhoulPowerPlatingThin</thinHediffDef>
+		<hulkHediffDef>GhoulPowerPlatingHulk</hulkHediffDef>
+		<fatHediffDef>GhoulPowerPlatingFat</fatHediffDef>
+      </li>
+	</comps>
+	<renderNodeProperties>
+      <li>
+        <texPath>Things/Pawn/Attachments/GhoulPowerPlate/Male/GhoulPowerPlate</texPath>
+        <baseLayer>47</baseLayer>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+
+  <HediffDef ParentName="GhoulPowerPlating" MayRequire="ludeon.rimworld.anomaly">
+    <defName>GhoulPowerPlatingFemale</defName>
+	<renderNodeProperties Inherit="False">
+      <li>
+        <texPath>Things/Pawn/Attachments/GhoulPowerPlate/Female/GhoulPowerPlate</texPath>
+        <baseLayer>47</baseLayer>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+  
+  <HediffDef ParentName="GhoulPowerPlating" MayRequire="ludeon.rimworld.anomaly">
+    <defName>GhoulPowerPlatingThin</defName>
+	<renderNodeProperties Inherit="False">
+      <li>
+        <texPath>Things/Pawn/Attachments/GhoulPowerPlate/Thin/GhoulPowerPlate</texPath>
+        <baseLayer>47</baseLayer>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+  
+  <HediffDef ParentName="GhoulPowerPlating" MayRequire="ludeon.rimworld.anomaly">
+    <defName>GhoulPowerPlatingHulk</defName>
+	<renderNodeProperties Inherit="False">
+      <li>
+        <texPath>Things/Pawn/Attachments/GhoulPowerPlate/Hulk/GhoulPowerPlate</texPath>
+        <baseLayer>47</baseLayer>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+  
+  <HediffDef ParentName="GhoulPowerPlating" MayRequire="ludeon.rimworld.anomaly">
+    <defName>GhoulPowerPlatingFat</defName>
+	<renderNodeProperties Inherit="False">
+      <li>
+        <texPath>Things/Pawn/Attachments/GhoulPowerPlate/Fat/GhoulPowerPlate</texPath>
+        <baseLayer>47</baseLayer>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+ 
+  <ThingDef ParentName="BodyPartGhoulBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>GhoulPowerPlating</defName>
+    <label>ghoul power plating</label>
+    <description>Bioferrite plates and neuro-memetic assistors that can be surgically attached to a ghoul, protecting vulnerable areas. The plates will reduce incoming damage significantly but also slow the ghoul down.\n\nDue to the extremely painful nature of the prosthetic, only ghouls can tolerate this enhancement.</description>
+    <descriptionHyperlinks><RecipeDef>InstallGhoulPowerPlating</RecipeDef></descriptionHyperlinks>
+    <statBases>
+      <Mass>0.3</Mass>
+      <WorkToMake>9000</WorkToMake>
+    </statBases>
+    <techHediffsTags>
+      <li>Ghoul</li>
+    </techHediffsTags>
+    <costList>
+      <Bioferrite>120</Bioferrite>
+	  <ComponentSpacer>6</ComponentSpacer>
+	  <Uranium>50</Uranium>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedHealthItemGhoul</unfinishedThingDef>
+      <researchPrerequisite>LTS_AdvancedGhoulEnhancements</researchPrerequisite>
+      <recipeUsers>
+        <li>BioferriteShaper</li>
+      </recipeUsers>
+      <displayPriority>140</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>InstallGhoulPowerPlating</defName>
+    <label>install ghoul power plating</label>
+    <description>Install ghoul power plating.</description>
+    <descriptionHyperlinks>
+      <ThingDef>GhoulPowerPlating</ThingDef>
+      <HediffDef>GhoulPowerPlating</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing ghoul power plating.</jobString>
+    <skillRequirements Inherit="false" />
+    <anesthetize>false</anesthetize>
+    <surgeryOutcomeEffect IsNull="True" /> <!-- Always succeeds -->
+    <mutantPrerequisite>
+      <li>Ghoul</li>
+    </mutantPrerequisite>
+    <ingredients Inherit="false">
+      <li>
+        <filter>
+          <thingDefs>
+            <li>GhoulPowerPlating</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>GhoulPowerPlating</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>GhoulPowerPlating</addsHediff>
+	<incompatibleWithHediffTags><li>GhoulPlating</li></incompatibleWithHediffTags>
+  </RecipeDef>
+  
+  <!-- Ghoul Telescopic Barbs --><!-- This isn't cool, interesting or necissary -->
+  
+  <!--<HediffDef ParentName="ImplantHediffBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>GhoulTelescopicBarbs</defName>
+    <label>ghoul telescopic barbs</label>
+    <description>A number of barbed, retractable bioferrite spikes have been surgically attached to this ghoul.</description>
+    <stages>
+      <li>
+        <statFactors>
+          <MeleeDamageFactor>1.75</MeleeDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <MoveSpeed>-0.1</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+	<tags><li>GhoulBarbs</li></tags>
+  </HediffDef>
+
+  <ThingDef ParentName="BodyPartGhoulBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>GhoulTelescopicBarbs</defName>
+    <label>ghoul telescopic barbs</label>
+    <description>A number of barbed, telescopic bioferrite spikes that can be surgically attached to a ghoul. They drastically increase a ghoul's melee damage but also limit its range of motion while extended, slowing it down.\n\nDue to the extremely painful nature of the prosthetic, only ghouls can tolerate this enhancement.</description>
+    <descriptionHyperlinks><RecipeDef>InstallGhoulTelescopicBarbs</RecipeDef></descriptionHyperlinks>
+    <statBases>
+      <Mass>0.3</Mass>
+      <WorkToMake>6000</WorkToMake>
+    </statBases>
+    <techHediffsTags>
+      <li>Ghoul</li>
+    </techHediffsTags>
+    <costList>
+      <Bioferrite>60</Bioferrite>
+	  <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedHealthItemGhoul</unfinishedThingDef>
+      <researchPrerequisite>LTS_AdvancedGhoulEnhancements</researchPrerequisite>
+      <recipeUsers>
+        <li>BioferriteShaper</li>
+      </recipeUsers>
+      <displayPriority>150</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>InstallGhoulTelescopicBarbs</defName>
+    <label>install ghoul telescopic barbs</label>
+    <description>Install ghoul telescopic barbs.</description>
+    <descriptionHyperlinks>
+      <ThingDef>GhoulTelescopicBarbs</ThingDef>
+      <HediffDef>GhoulTelescopicBarbs</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing ghoul telescopic barbs.</jobString>
+    <skillRequirements Inherit="false" />
+    <anesthetize>false</anesthetize>
+    <surgeryOutcomeEffect IsNull="True" />
+    <mutantPrerequisite>
+      <li>Ghoul</li>
+    </mutantPrerequisite>
+    <ingredients Inherit="false">
+      <li>
+        <filter>
+          <thingDefs>
+            <li>GhoulTelescopicBarbs</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>GhoulTelescopicBarbs</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>GhoulTelescopicBarbs</addsHediff>
+	<incompatibleWithHediffTags><li>GhoulBarbs</li></incompatibleWithHediffTags>
+  </RecipeDef>-->
+  
+  <!-- Ghoul Implant Scrapping Surgeries -->
+  
+  <RecipeDef Name="SurgeryRemoveImplantBase" ParentName="SurgeryFlesh" Abstract="True">
+    <workerClass>Recipe_RemoveImplant</workerClass>
+    <workAmount>2500</workAmount>
+    <isViolation>true</isViolation>
+    <skillRequirements>
+      <Medicine>4</Medicine>
+    </skillRequirements>
+    <recipeUsers>
+      <li>Human</li>
+      <li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>
+    </recipeUsers>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>ScrapGhoulPlating</defName>
+    <label>scrap ghoul plating</label>
+    <description>Scrap ghoul plating.</description>
+    <descriptionHyperlinks>
+      <ThingDef>Bioferrite</ThingDef>
+      <HediffDef>GhoulPlating</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Scrapping ghoul plating.</jobString>
+    <removesHediff>GhoulPlating</removesHediff>
+	<products>
+	  <Bioferrite>35</Bioferrite>
+    </products>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>ScrapGhoulBarbs</defName>
+    <label>scrap ghoul barbs</label>
+    <description>Scrap ghoul barbs.</description>
+    <descriptionHyperlinks>
+      <ThingDef>Bioferrite</ThingDef>
+      <HediffDef>GhoulBarbs</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Scrapping ghoul barbs.</jobString>
+    <removesHediff>GhoulBarbs</removesHediff>
+	<products>
+	  <Bioferrite>20</Bioferrite>
+    </products>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>ScrapAdrenalHeart</defName>
+    <label>scrap adrenal heart</label>
+    <description>Scrap adrenal heart.</description>
+    <descriptionHyperlinks>
+      <ThingDef>Bioferrite</ThingDef>
+      <HediffDef>AdrenalHeart</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Scrapping adrenal heart.</jobString>
+    <removesHediff>AdrenalHeart</removesHediff>
+	<products>
+	  <Bioferrite>10</Bioferrite>
+    </products>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>ScrapCorrosiveHeart</defName>
+    <label>scrap corrosive heart</label>
+    <description>Scrap corrosive heart.</description>
+    <descriptionHyperlinks>
+      <ThingDef>Bioferrite</ThingDef>
+      <HediffDef>CorrosiveHeart</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Scrapping corrosive heart.</jobString>
+    <removesHediff>CorrosiveHeart</removesHediff>
+	<products>
+	  <Bioferrite>10</Bioferrite>
+    </products>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>ScrapMetalbloodHeart</defName>
+    <label>scrap metalblood heart</label>
+    <description>Scrap metalblood heart.</description>
+    <descriptionHyperlinks>
+      <ThingDef>Bioferrite</ThingDef>
+      <HediffDef>MetalbloodHeart</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Scrapping metalblood heart.</jobString>
+    <removesHediff>MetalbloodHeart</removesHediff>
+	<products>
+	  <Bioferrite>10</Bioferrite>
+    </products>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>ScrapNerveShredderClaw</defName>
+    <label>scrap nerve shredder claw</label>
+    <description>Scrap nerve shredder claw.</description>
+    <descriptionHyperlinks>
+      <ThingDef>Bioferrite</ThingDef>
+      <HediffDef>NerveShredderClaw</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Scrapping nerve shredder claw.</jobString>
+    <removesHediff>NerveShredderClaw</removesHediff>
+	<products>
+	  <Bioferrite>25</Bioferrite>
+    </products>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>ScrapDeadlifeVenomClaw</defName>
+    <label>scrap deadlife venom claw</label>
+    <description>Scrap deadlife venom claw.</description>
+    <descriptionHyperlinks>
+      <ThingDef>Bioferrite</ThingDef>
+      <HediffDef>DeadlifeVenomClaw</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Scrapping deadlife venom claw.</jobString>
+    <removesHediff>DeadlifeVenomClaw</removesHediff>
+	<products>
+	  <Bioferrite>25</Bioferrite>
+    </products>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>ScrapGhoulMetabolicEngine</defName>
+    <label>scrap metabolic engine</label>
+    <description>Scrap metabolic engine.</description>
+    <descriptionHyperlinks>
+      <ThingDef>Bioferrite</ThingDef>
+      <HediffDef>GhoulMetabolicEngine</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Scrapping metabolic engine.</jobString>
+    <removesHediff>GhoulMetabolicEngine</removesHediff>
+	<products>
+	  <Bioferrite>50</Bioferrite>
+    </products>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>ScrapStalkerSkull</defName>
+    <label>scrap stalker skull</label>
+    <description>Scrap stalker skull.</description>
+    <descriptionHyperlinks>
+      <ThingDef>Bioferrite</ThingDef>
+      <HediffDef>StalkerSkull</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Scrapping stalker skull.</jobString>
+    <removesHediff>StalkerSkull</removesHediff>
+	<products>
+	  <Bioferrite>25</Bioferrite>
+    </products>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>ScrapGhoulPowerPlating</defName>
+    <label>scrap ghoul power plating</label>
+    <description>Scrap ghoul power plating.</description>
+    <descriptionHyperlinks>
+      <ThingDef>Bioferrite</ThingDef>
+      <HediffDef>GhoulPowerPlating</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Scrapping ghoul power plating.</jobString>
+    <removesHediff>GhoulPowerPlating</removesHediff>
+	<products>
+	  <Bioferrite>60</Bioferrite>
+    </products>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>ScrapGhoulPowerPlatingFemale</defName>
+    <label>scrap ghoul power plating</label>
+    <description>Scrap ghoul power plating.</description>
+    <descriptionHyperlinks>
+      <ThingDef>Bioferrite</ThingDef>
+      <HediffDef>GhoulPowerPlatingFemale</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Scrapping ghoul power plating.</jobString>
+    <removesHediff>GhoulPowerPlating</removesHediff>
+	<products>
+	  <Bioferrite>60</Bioferrite>
+    </products>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>ScrapGhoulPowerPlatingThin</defName>
+    <label>scrap ghoul power plating</label>
+    <description>Scrap ghoul power plating.</description>
+    <descriptionHyperlinks>
+      <ThingDef>Bioferrite</ThingDef>
+      <HediffDef>GhoulPowerPlating</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Scrapping ghoul power plating.</jobString>
+    <removesHediff>GhoulPowerPlatingThin</removesHediff>
+	<products>
+	  <Bioferrite>60</Bioferrite>
+    </products>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>ScrapGhoulPowerPlatingHulk</defName>
+    <label>scrap ghoul power plating</label>
+    <description>Scrap ghoul power plating.</description>
+    <descriptionHyperlinks>
+      <ThingDef>Bioferrite</ThingDef>
+      <HediffDef>GhoulPowerPlating</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Scrapping ghoul power plating.</jobString>
+    <removesHediff>GhoulPowerPlatingHulk</removesHediff>
+	<products>
+	  <Bioferrite>60</Bioferrite>
+    </products>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>ScrapGhoulPowerPlatingFat</defName>
+    <label>scrap ghoul power plating</label>
+    <description>Scrap ghoul power plating.</description>
+    <descriptionHyperlinks>
+      <ThingDef>Bioferrite</ThingDef>
+      <HediffDef>GhoulPowerPlating</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Scrapping ghoul power plating.</jobString>
+    <removesHediff>GhoulPowerPlatingFat</removesHediff>
+	<products>
+	  <Bioferrite>60</Bioferrite>
+    </products>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>ScrapGhoulBioferriteExtractor</defName>
+    <label>scrap ghoul bioferrite extractor</label>
+    <description>Scrap ghoul bioferrite extractor.</description>
+    <descriptionHyperlinks>
+      <ThingDef>Bioferrite</ThingDef>
+      <HediffDef>GhoulBioferriteExtractor</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Scrapping ghoul bioferrite extractor.</jobString>
+    <removesHediff>GhoulBioferriteExtractor</removesHediff>
+	<products>
+	  <Bioferrite>20</Bioferrite>
+    </products>
+  </RecipeDef>
+  
+</Defs>

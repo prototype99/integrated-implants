@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  
+  <DamageDef ParentName="Scratch">
+    <defName>ScratchNerve</defName>
+    <label>nerve</label>
+    <workerClass>DamageWorker_Nerve</workerClass>
+    <deathMessage>{0} has been killed by nerve shock.</deathMessage>
+  </DamageDef>
+  
+  <DamageDef ParentName="Scratch">
+    <defName>ScratchDeadlife</defName>
+    <label>deadlife scratch</label>
+    <additionalHediffs>
+      <li>
+        <hediff>DeadlifeVenom</hediff>
+        <severityPerDamageDealt>0.015</severityPerDamageDealt>
+        <victimSeverityScaling>ToxicResistance</victimSeverityScaling>
+        <inverseStatScaling>true</inverseStatScaling>
+      </li>
+    </additionalHediffs>
+  </DamageDef>
+
+</Defs>

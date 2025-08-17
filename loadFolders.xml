@@ -1,0 +1,42 @@
+<loadFolders>
+	<v1.5>
+		<li>/</li>
+		<li>1.5</li>
+		<li IfModActive="ludeon.rimworld.anomaly">1.5/Mods/Anomaly</li>
+		<li IfModActive="ludeon.rimworld.biotech">1.5/Mods/Biotech</li>
+		<li IfModActive="vanillaracesexpanded.sanguophage">1.5/Mods/VanillaRacesExpandedSanguophage</li>
+		<li IfModActive="MSE2.Core">1.5/Mods/MedicalSystemExpansion2</li>
+		<li IfModNotActive="MSE2.Core">1.5/Mods/MedicalSystemExpansion2Absent</li>
+		<li IfModActive="smartkar.athenaframework">1.5/Mods/AthenaFramework</li>
+		<!--<li IfModNotActive="smartkar.athenaframework">1.5/Mods/NotAthenaFramework</li>-->
+		<li IfModActive="OskarPotocki.VFE.Deserters">1.5/Mods/VanillaFactionsExpandedDeserters</li>
+		<li IfModActive="OskarPotocki.VFE.Pirates">1.5/Mods/VanillaFactionsExpandedPirates</li>
+		<li IfModActive="FrozenSnowFox.AdvancedBionicsExpansion">1.5/Mods/FrozenSnowFoxAdvancedBionicsExpansion</li>
+		<li IfModNotActive="FrozenSnowFox.AdvancedBionicsExpansion">1.5/Mods/FrozenSnowFoxAdvancedBionicsExpansionAbsent</li>
+		<li IfModNotActive="MSE2.Core" IfModActive="FrozenSnowFox.AdvancedBionicsExpansion">1.5/Mods/MedicalSystemExpansion2Absent/Mods/FrozenSnowFoxAdvancedBionicsExpansion</li>
+		<li IfModNotActive="MSE2.Core,FrozenSnowFox.AdvancedBionicsExpansion">1.5/Mods/MedicalSystemExpansion2Absent/Mods/FrozenSnowFoxAdvancedBionicsExpansionAbsent</li>
+		<li IfModNotActive="Mlie.XNDTurretExtensions">1.5/Mods/XNDTurretExtensionsAbsent</li>
+		<!--<li IfModNotActive="MSE2.Core" IfModActive="OskarPotocki.VFE.Pirates">1.5/Mods/VanillaFactionsExpandedPirates</li>-->
+		<li IfModNotActive="kentington.saveourship2,Teok25.ArchotechExpanded,Teok25.ArchotechExpanded.Prosthetics,FrozenSnowFox.VanillaBionicsExpansion,FrozenSnowFox.AdvancedBionicsExpansion">1.5/Mods/ArchotechProstheticsAbsent</li>
+	</v1.5>
+	<v1.6>
+		<li>/</li>
+		<li>1.6</li>
+		<li IfModActive="ludeon.rimworld.anomaly">1.6/Mods/Anomaly</li>
+		<li IfModActive="ludeon.rimworld.biotech">1.6/Mods/Biotech</li>
+		<li IfModActive="disabled">1.6/Mods/VanillaRacesExpandedSanguophage</li>
+		<li IfModActive="MSE2.Core">1.6/Mods/MedicalSystemExpansion2</li>
+		<li IfModNotActive="MSE2.Core">1.6/Mods/MedicalSystemExpansion2Absent</li>
+		<li IfModActive="disabled">1.6/Mods/AthenaFramework</li>
+		<li IfModActive="disabled">1.6/Mods/VanillaFactionsExpandedDeserters</li>
+		<li IfModActive="disabled">1.6/Mods/VanillaFactionsExpandedPirates</li>
+		<li IfModNotActive="MSE2.Core" IfModActive="disabled">1.6/Mods/MedicalSystemExpansion2Absent/Mods/FrozenSnowFoxAdvancedBionicsExpansion</li>
+		<li IfModNotActive="MSE2.Core,FrozenSnowFox.AdvancedBionicsExpansion">1.6/Mods/MedicalSystemExpansion2Absent/Mods/FrozenSnowFoxAdvancedBionicsExpansionAbsent</li>
+		<li IfModNotActive="Mlie.XNDTurretExtensions">1.6/Mods/XNDTurretExtensionsAbsent</li>
+		<li IfModNotActive="kentington.saveourship2,Teok25.ArchotechExpanded,Teok25.ArchotechExpanded.Prosthetics,FrozenSnowFox.VanillaBionicsExpansion,FrozenSnowFox.AdvancedBionicsExpansion">1.6/Mods/ArchotechProstheticsAbsent</li>
+	</v1.6>
+</loadFolders>
+
+
+
+

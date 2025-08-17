@@ -1,0 +1,1864 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--Greater Dark Archotech Implants-->
+  
+  <!--Dreadheart-->
+  
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>Dreadheart</defName>
+    <label>dreadheart</label>
+    <description>An installed bio-mechanical organ that allows the user to temporarily gain impossibly fast regeneration. The implant is crafted from a modified dreadmeld core, using archotech shards to control the growth mechanisms. The user can unbind the functions of the core, causing new flesh to sprout in place of their wounds. However, if used too frequently, there's a chance of the regeneration going rampant, incapacitating the user as huge masses of flesh sprout from their body, becoming fleshbeasts.</description>
+	<abilities>
+      <li>DreadheartRegeneration</li>
+    </abilities>
+	<spawnThingOnRemoved>Dreadheart</spawnThingOnRemoved><duplicationAllowed>false</duplicationAllowed>
+  </HediffDef>
+  
+  <ThingDef ParentName="BodyPartBionicBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>Dreadheart</defName>
+    <label>dreadheart</label>
+    <description>A bio-mechanical organ that allows the user to temporarily gain impossible regeneration. The implant is crafted from a modified dreadmeld core, using archotech shards to control the growth mechanisms. The user can unbind the functions of the core, causing new flesh to sprout in place of their wounds. However, if used too frequently, there's a chance of the regeneration going rampant, incapacitating the user as huge masses of flesh sprout from their body, becoming fleshbeasts.</description>
+    <descriptionHyperlinks><RecipeDef>InstallDreadheart</RecipeDef></descriptionHyperlinks>
+    <statBases>
+      <Mass>0.3</Mass>
+      <WorkToMake>24000</WorkToMake>
+    </statBases>
+    <techHediffsTags>
+      <li>Anomaly</li>
+    </techHediffsTags>
+    <costList>
+      <Bioferrite>10</Bioferrite>
+      <Shard>2</Shard>
+      <DreadmeldCore>1</DreadmeldCore>
+    </costList>
+    <tradeTags Inherit="false" />
+    <recipeMaker Inherit="false">
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedHealthItemBionic</unfinishedThingDef>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>DreadheartRegeneration</researchPrerequisite>
+      <recipeUsers>
+        <li>BioferriteShaper</li>
+      </recipeUsers>
+      <displayPriority>160</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>InstallDreadheart</defName>
+    <label>install dreadheart</label>
+    <description>Install dreadheart.</description>
+    <descriptionHyperlinks>
+      <ThingDef>Dreadheart</ThingDef>
+      <HediffDef>Dreadheart</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing dreadheart.</jobString>
+    <surgeryOutcomeEffect IsNull="True" />
+    <mutantBlacklist>
+      <li>Ghoul</li>
+    </mutantBlacklist>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Dreadheart</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Dreadheart</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>Dreadheart</addsHediff>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>RemoveDreadheart</defName>
+    <label>remove dreadheart</label>
+    <description>Remove dreadheart.</description>
+    <descriptionHyperlinks>
+      <ThingDef>Dreadheart</ThingDef>
+      <HediffDef>Dreadheart</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing dreadheart.</jobString>
+    <removesHediff>Dreadheart</removesHediff>
+  </RecipeDef>
+  
+  <!--Psychic Agonizer-->
+  
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>PsychicAgonizer</defName>
+    <label>psychic agonizer</label>
+    <description>An installed implant that allows the user to project a pulse of pure mental pain. The implant is crafted from a modified nociosphere emitter, using archotech shards to harness its psychic capabilities. The user can release a wave of psychic agony, briefly incapacitating all creatures nearby. However, while the user is in pain, the implant also constantly causes a feedback loop of psychic pain to all creatures that spend too much time in the user's presence.</description>
+    <abilities>
+      <li>PsychicAgonyPulse</li>
+    </abilities>
+	<spawnThingOnRemoved>PsychicAgonizer</spawnThingOnRemoved><duplicationAllowed>false</duplicationAllowed>
+	<comps>
+      <li Class="LTS_Implants.HediffCompProperties_PsychicPainFeedbackLoop">
+        <range>30</range>
+        <hediff>PsychicPainFeedbackLoop</hediff>
+      </li>
+    </comps>
+  </HediffDef>
+  
+  <HediffDef>
+    <hediffClass>LTS_Implants.Hediff_PainFeedbackLoop</hediffClass>
+    <defName>PsychicPainFeedbackLoop</defName>
+    <label>psychic pain feedback loop</label>
+    <description>This person's brain is experiencing a psychic feedback loop of intensifying pain.</description>
+    <initialSeverity>0.001</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <isBad>false</isBad>
+    <stages>
+      <li>
+        <label>very mild</label>
+        <becomeVisible>false</becomeVisible>
+      </li>
+      <li>
+        <label>mild</label>
+        <minSeverity>0.2</minSeverity>
+		<painOffset>0.05</painOffset>
+      </li>
+      <li>
+        <label>moderate</label>
+        <minSeverity>0.5</minSeverity>
+		<painOffset>0.15</painOffset>
+      </li>
+	  <li>
+        <label>serious</label>
+        <minSeverity>0.8</minSeverity>
+		<painOffset>0.25</painOffset>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThingDef ParentName="BodyPartBionicBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>PsychicAgonizer</defName>
+    <label>psychic agonizer</label>
+    <description>An implant that allows the user to project a pulse of pure mental pain. The implant is crafted from a modified nociosphere emitter, using archotech shards to harness its psychic capabilities. The user can release a wave of psychic agony, briefly incapacitating all creatures nearby. However, while the user is in pain, the implant also constantly causes a feedback loop of psychic pain to all creatures that spend too much time in the user's presence.</description>
+    <descriptionHyperlinks><RecipeDef>InstallPsychicAgonizer</RecipeDef></descriptionHyperlinks>
+    <statBases>
+      <Mass>0.3</Mass>
+      <WorkToMake>24000</WorkToMake>
+    </statBases>
+    <techHediffsTags>
+      <li>Anomaly</li>
+    </techHediffsTags>
+    <costList>
+      <Bioferrite>10</Bioferrite>
+      <Shard>2</Shard>
+      <NociosphereEmitter>1</NociosphereEmitter>
+    </costList>
+    <tradeTags Inherit="false" />
+    <recipeMaker Inherit="false">
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedHealthItemBionic</unfinishedThingDef>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>PsychicAgonizer</researchPrerequisite>
+      <recipeUsers>
+        <li>BioferriteShaper</li>
+      </recipeUsers>
+      <displayPriority>160</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>InstallPsychicAgonizer</defName>
+    <label>install psychic agonizer</label>
+    <description>Install psychic agonizer.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PsychicAgonizer</ThingDef>
+      <HediffDef>PsychicAgonizer</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing psychic agonizer.</jobString>
+    <surgeryOutcomeEffect IsNull="True" />
+    <mutantBlacklist>
+      <li>Ghoul</li>
+    </mutantBlacklist>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PsychicAgonizer</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PsychicAgonizer</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Brain</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PsychicAgonizer</addsHediff>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>RemovePsychicAgonizer</defName>
+    <label>remove psychic agonizer</label>
+    <description>Remove psychic agonizer.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PsychicAgonizer</ThingDef>
+      <HediffDef>PsychicAgonizer</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing psychic agonizer.</jobString>
+    <removesHediff>PsychicAgonizer</removesHediff>
+  </RecipeDef>
+  
+  <!--Blacksight Device-->
+  
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>BlacksightDevice</defName>
+    <label>blacksight device</label>
+    <description>An installed implant that allows the user to temporarily partially shift into the void. The implant is crafted from modified noctolith sensors, using archotech shards to control the phase mechanisms. The user can activate the device, causing them to move and attack far faster in darkness. However, the inverse is true in light. While active, the user is unthreatened by unnatural darkness.</description>
+    <abilities>
+      <li>Blacksight</li>
+    </abilities>
+	<spawnThingOnRemoved>BlacksightDevice</spawnThingOnRemoved><duplicationAllowed>false</duplicationAllowed>
+  </HediffDef>
+
+  <ThingDef ParentName="BodyPartBionicBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>BlacksightDevice</defName>
+    <label>blacksight device</label>
+    <description>An implant that allows the user to temporarily partially shift into the void. The implant is crafted from modified noctolith sensors, using archotech shards to control the phase mechanisms. The user can activate the device, causing them to move and attack far faster in darkness. However, the inverse is true in light. While active, the user is unthreatened by unnatural darkness.</description>
+    <descriptionHyperlinks><RecipeDef>InstallBlacksightDevice</RecipeDef></descriptionHyperlinks>
+    <statBases>
+      <Mass>0.3</Mass>
+      <WorkToMake>24000</WorkToMake>
+    </statBases>
+    <techHediffsTags>
+      <li>Anomaly</li>
+    </techHediffsTags>
+    <costList>
+      <Bioferrite>10</Bioferrite>
+      <Shard>2</Shard>
+      <NoctolithSensor>3</NoctolithSensor>
+    </costList>
+    <tradeTags Inherit="false" />
+    <recipeMaker Inherit="false">
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedHealthItemBionic</unfinishedThingDef>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>BlacksightDevice</researchPrerequisite>
+      <recipeUsers>
+        <li>BioferriteShaper</li>
+      </recipeUsers>
+      <displayPriority>160</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>InstallBlacksightDevice</defName>
+    <label>install blacksight device</label>
+    <description>Install blacksight device.</description>
+    <descriptionHyperlinks>
+      <ThingDef>BlacksightDevice</ThingDef>
+      <HediffDef>BlacksightDevice</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing blacksight device.</jobString>
+    <surgeryOutcomeEffect IsNull="True" />
+    <mutantBlacklist>
+      <li>Ghoul</li>
+    </mutantBlacklist>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>BlacksightDevice</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>BlacksightDevice</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Brain</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>BlacksightDevice</addsHediff>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>RemoveBlacksightDevice</defName>
+    <label>remove blacksight device</label>
+    <description>Remove blacksight device.</description>
+    <descriptionHyperlinks>
+      <ThingDef>BlacksightDevice</ThingDef>
+      <HediffDef>BlacksightDevice</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing blacksight device.</jobString>
+    <removesHediff>BlacksightDevice</removesHediff>
+  </RecipeDef>
+  
+  <!--psychic beguiler-->
+  
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>PsychicBeguiler</defName>
+    <label>psychic beguiler</label>
+    <description>An installed implant that allows the user to enthrall another person. The implant is crafted from a modified golden cube, using archotech shards to control its psychic influence. The user radiates an aura of perfection and beauty, enhanced by their psychic sensitivity, and gains the ability to focus this psychic field into the mind of another, rapidly captivating and luring them into the user's faction. The victim will always feel strong positive emotions for the beguiler but will enter a berserk rage when they die.</description>
+    <hediffClass>LTS_Implants.LTS_Hediff_ObsessionBerserkOnDeath</hediffClass>
+	<abilities>
+      <li>PsychicBeguile</li>
+    </abilities>
+	<spawnThingOnRemoved>PsychicBeguiler</spawnThingOnRemoved><duplicationAllowed>false</duplicationAllowed>
+	<stages>
+	  <li>
+        <statOffsets>
+          <PawnBeauty>1</PawnBeauty>
+        </statOffsets>
+        <statOffsetEffectMultiplier>PsychicSensitivity</statOffsetEffectMultiplier>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThingDef ParentName="BodyPartBionicBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>PsychicBeguiler</defName>
+    <label>psychic beguiler</label>
+    <description>An implant that allows the user to enthrall another person. The implant is crafted from a modified golden cube, using archotech shards to control its psychic influence. The user radiates an aura of perfection and beauty, enhanced by their psychic sensitivity, and gains the ability to focus this psychic field into the mind of another, rapidly captivating and luring them into the user's faction. The victim will always feel strong positive emotions for the beguiler but will enter a berserk rage when they die.</description>
+    <descriptionHyperlinks><RecipeDef>InstallPsychicBeguiler</RecipeDef></descriptionHyperlinks>
+    <statBases>
+      <Mass>0.3</Mass>
+      <WorkToMake>24000</WorkToMake>
+    </statBases>
+    <techHediffsTags>
+      <li>Anomaly</li>
+    </techHediffsTags>
+    <costList>
+      <Bioferrite>10</Bioferrite>
+      <Shard>2</Shard>
+      <GoldenCube>1</GoldenCube>
+    </costList>
+    <tradeTags Inherit="false" />
+    <recipeMaker Inherit="false">
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedHealthItemBionic</unfinishedThingDef>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <!--<researchPrerequisite>PsychicBeguiler</researchPrerequisite>-->
+	  <researchPrerequisite>PsychicBeguiler</researchPrerequisite>
+      <recipeUsers>
+        <li>BioferriteShaper</li>
+      </recipeUsers>
+      <displayPriority>160</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>InstallPsychicBeguiler</defName>
+    <label>install psychic beguiler</label>
+    <description>Install psychic beguiler.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PsychicBeguiler</ThingDef>
+      <HediffDef>PsychicBeguiler</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing psychic beguiler.</jobString>
+    <surgeryOutcomeEffect IsNull="True" />
+    <mutantBlacklist>
+      <li>Ghoul</li>
+    </mutantBlacklist>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PsychicBeguiler</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PsychicBeguiler</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Brain</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PsychicBeguiler</addsHediff>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>RemovePsychicBeguiler</defName>
+    <label>remove psychic beguiler</label>
+    <description>Remove psychic beguiler.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PsychicBeguiler</ThingDef>
+      <HediffDef>PsychicBeguiler</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing psychic beguiler.</jobString>
+    <removesHediff>PsychicBeguiler</removesHediff>
+  </RecipeDef>
+  
+  <!--Lesser Dark Archotech Implants-->
+  
+  <!--MetalhorrorSymbiont-->
+  
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>MetalhorrorSymbiont</defName>
+    <label>metalhorror symbiont</label>
+    <description>An installed implant that enhances the combative capabilities of its host. The implant is crafted from the archometallic seed of a metalhorror, using an archotech shard to control and manipulate the growth of the creature. The symbiont’s metallic filaments weave through the host’s body, forming a second musculature system and the metalblood flowing through the host’s veins hardens in response to physical trauma. Due to the symbiont’s presence, any attempt by other metalhorrors to colonise the host will be rapidly destroyed. Upon death, the mechanisms that slave the metalhorror to the host will fail, allowing it to immediately tear free of the corpse.</description>
+	<hediffClass>LTS_Implants.LTS_Hediff_OnRemovalSpawner</hediffClass>
+	<everCurableByItem>false</everCurableByItem>
+	<stages>
+      <li>
+		<statFactors>
+		  <MeleeDamageFactor>1.25</MeleeDamageFactor>
+          <IncomingDamageFactor>0.75</IncomingDamageFactor>
+        </statFactors>
+        <damageFactors>
+          <Flame>1.33</Flame>
+          <Burn>1.33</Burn>
+        </damageFactors>
+      </li>
+    </stages>
+	<duplicationAllowed>false</duplicationAllowed>
+	<comps>
+		<li Class="HediffCompProperties_DisappearsOnDeath"/>
+	</comps>
+  </HediffDef>
+
+  <ThingDef ParentName="BodyPartBionicBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>MetalhorrorSymbiont</defName>
+    <label>metalhorror symbiont</label>
+    <description>An implant that enhances the combative capabilities of its host. The implant is crafted from the archometallic seed of a metalhorror, using an archotech shard to control and manipulate the growth of the creature. The symbiont’s metallic filaments weave through the host’s body, forming a second musculature system and the metalblood flowing through the host’s veins hardens in response to physical trauma. Due to the symbiont’s presence, any attempt by other metalhorrors to colonise the host will be rapidly destroyed. Upon death, the mechanisms that slave the metalhorror to the host will fail, allowing it to immediately tear free of the corpse.</description>
+    <descriptionHyperlinks><RecipeDef>InstallMetalhorrorSymbiont</RecipeDef></descriptionHyperlinks>
+    <statBases>
+      <Mass>0.3</Mass>
+      <WorkToMake>24000</WorkToMake>
+    </statBases>
+    <techHediffsTags>
+      <li>Anomaly</li>
+    </techHediffsTags>
+    <costList>
+      <Bioferrite>50</Bioferrite>
+      <Shard>1</Shard>
+    </costList>
+    <tradeTags Inherit="false" />
+    <recipeMaker Inherit="false">
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedHealthItemBionic</unfinishedThingDef>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>MetalhorrorSymbiont</researchPrerequisite>
+      <recipeUsers>
+        <li>BioferriteShaper</li>
+      </recipeUsers>
+      <displayPriority>160</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>InstallMetalhorrorSymbiont</defName>
+    <label>install metalhorror symbiont</label>
+    <description>Install metalhorror symbiont.</description>
+    <descriptionHyperlinks>
+      <ThingDef>MetalhorrorSymbiont</ThingDef>
+      <HediffDef>MetalhorrorSymbiont</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing metalhorror symbiont.</jobString>
+    <surgeryOutcomeEffect IsNull="True" />
+    <!--<mutantBlacklist>
+      <li>Ghoul</li>
+    </mutantBlacklist>-->
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>MetalhorrorSymbiont</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>MetalhorrorSymbiont</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>MetalhorrorSymbiont</addsHediff>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>RemoveMetalhorrorSymbiont</defName>
+    <label>remove metalhorror symbiont</label>
+    <description>Remove metalhorror symbiont.</description>
+    <descriptionHyperlinks>
+      <ThingDef>MetalhorrorSymbiont</ThingDef>
+      <HediffDef>MetalhorrorSymbiont</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing metalhorror symbiont.</jobString>
+    <removesHediff>MetalhorrorSymbiont</removesHediff>
+  </RecipeDef>
+  
+  <!--DeacidifierMembrane-->
+  
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>DeacidifierMembrane</defName>
+    <label>alkalicoat implant</label>
+    <description>An installed implant that grants its user immunity to acid. The implant is crafted from the archite stomach lining that prevents devourers from digesting themselves and maintained by the influence of an archotech shard. By implanting a thin layer of these archites between the dermal layers, the user gains immunity to acid damage, and cannot be digested.</description>
+	<stages>
+      <li>
+        <damageFactors>
+          <AcidBurn>0</AcidBurn>
+        </damageFactors>
+      </li>
+    </stages>
+	<spawnThingOnRemoved>DeacidifierMembrane</spawnThingOnRemoved><duplicationAllowed>false</duplicationAllowed>
+  </HediffDef>
+
+  <ThingDef ParentName="BodyPartBionicBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>DeacidifierMembrane</defName>
+    <label>alkalicoat implant</label>
+    <description>An implant that grants its user immunity to acid. The implant is crafted from the archite stomach lining that prevents devourers from digesting themselves and maintained by the influence of an archotech shard. By implanting a thin layer of these archites between the dermal layers, the user gains immunity to acid damage, and cannot be digested.</description>
+    <descriptionHyperlinks><RecipeDef>InstallDeacidifierMembrane</RecipeDef></descriptionHyperlinks>
+    <statBases>
+      <Mass>0.3</Mass>
+      <WorkToMake>24000</WorkToMake>
+    </statBases>
+    <techHediffsTags>
+      <li>Anomaly</li>
+    </techHediffsTags>
+    <costList>
+      <Bioferrite>10</Bioferrite>
+	  <Meat_Twisted>40</Meat_Twisted>
+      <Shard>1</Shard>
+    </costList>
+    <tradeTags Inherit="false" />
+    <recipeMaker Inherit="false">
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedHealthItemBionic</unfinishedThingDef>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>HyperalkalaicArchites</researchPrerequisite>
+      <recipeUsers>
+        <li>BioferriteShaper</li>
+      </recipeUsers>
+      <displayPriority>160</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>InstallDeacidifierMembrane</defName>
+    <label>install alkalicoat implant</label>
+    <description>Install alkalicoat implant.</description>
+    <descriptionHyperlinks>
+      <ThingDef>DeacidifierMembrane</ThingDef>
+      <HediffDef>DeacidifierMembrane</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing alkalicoat implant.</jobString>
+    <surgeryOutcomeEffect IsNull="True" />
+    <!--<mutantBlacklist>
+      <li>Ghoul</li>
+    </mutantBlacklist>-->
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>DeacidifierMembrane</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>DeacidifierMembrane</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>DeacidifierMembrane</addsHediff>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>RemoveDeacidifierMembrane</defName>
+    <label>remove alkalicoat implant</label>
+    <description>Remove alkalicoat implant.</description>
+    <descriptionHyperlinks>
+      <ThingDef>DeacidifierMembrane</ThingDef>
+      <HediffDef>DeacidifierMembrane</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing alkalicoat implant.</jobString>
+    <removesHediff>DeacidifierMembrane</removesHediff>
+  </RecipeDef>
+  
+  <!--Deadlife Coil-->
+  
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>DeadlifeCollar</defName>
+    <label>deadlife coil</label>
+    <description>An installed implant that makes the user far stronger as a shambler, and revives them as one upon death. The implant consists of a strange archo-organ surrounded by twisting bioferrite pipes and uses an archotech shard at it's core to maintain and supercharge any deadlife archites present in the user’s body.</description>
+	<hediffClass>LTS_Implants.LTS_Hediff_DeathRaiseAsShambler</hediffClass>
+	<spawnThingOnRemoved>DeadlifeCollar</spawnThingOnRemoved><duplicationAllowed>false</duplicationAllowed>
+  </HediffDef>
+  
+  <HediffDef MayRequire="ludeon.rimworld.anomaly">
+    <defName>LTS_SuperShambler</defName>
+    <label>greater shambler</label>
+    <description>This dead creature has been re-animated by corrupted archites. Greater shamblers are mindless but stronger, faster and tougher than they were in life. Due to the influence of the deadlife coil supercharging and maintaining the shambler's archites, greater shamblers will not die from metabolic exhaustion.</description>
+    <hediffClass>Hediff_Shambler</hediffClass>
+    <everCurableByItem>false</everCurableByItem>
+    <duplicationAllowed>false</duplicationAllowed>
+    <keepOnBodyPartRestoration>True</keepOnBodyPartRestoration>
+    <stages>
+      <li>
+        <naturalHealingFactor>0</naturalHealingFactor>
+		<regeneration>100</regeneration>
+        <painFactor>0</painFactor>
+        <statFactors>
+          <MeleeCooldownFactor>0.5</MeleeCooldownFactor>
+          <PsychicSensitivity>0</PsychicSensitivity>
+          <MoveSpeed>2</MoveSpeed>
+          <IncomingDamageFactor>0.5</IncomingDamageFactor>
+		  <MeleeDamageFactor>1.5</MeleeDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <ComfyTemperatureMin>-60</ComfyTemperatureMin>
+          <ComfyTemperatureMax>30</ComfyTemperatureMax>
+          <MinimumContainmentStrength>75</MinimumContainmentStrength>
+          <ToxicResistance>1</ToxicResistance>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Talking</capacity>
+            <postFactor>0</postFactor>
+          </li>
+          <li>
+            <capacity>Consciousness</capacity>
+            <postFactor>0.7</postFactor>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_DisappearsOnDeath" />
+      <li Class="HediffCompProperties_AttachPoints" />
+    </comps>
+  </HediffDef>
+
+  <ThingDef ParentName="BodyPartBionicBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>DeadlifeCollar</defName>
+    <label>deadlife coil</label>
+    <description>An implant that makes the user far stronger as a shambler, and revives them as one upon death. The implant consists of a strange archo-organ surrounded by twisting bioferrite pipes and uses an archotech shard at it's core to maintain and supercharge any deadlife archites present in the user’s body.</description>
+    <descriptionHyperlinks><RecipeDef>InstallDeadlifeCollar</RecipeDef></descriptionHyperlinks>
+    <statBases>
+      <Mass>0.3</Mass>
+      <WorkToMake>24000</WorkToMake>
+    </statBases>
+    <techHediffsTags>
+      <li>Anomaly</li>
+    </techHediffsTags>
+    <costList>
+      <Bioferrite>50</Bioferrite>
+      <Shard>1</Shard>
+    </costList>
+    <tradeTags Inherit="false" />
+    <recipeMaker Inherit="false">
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedHealthItemBionic</unfinishedThingDef>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>DeadlifeCoil</researchPrerequisite>
+      <recipeUsers>
+        <li>BioferriteShaper</li>
+      </recipeUsers>
+      <displayPriority>160</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>InstallDeadlifeCollar</defName>
+    <label>install deadlife coil</label>
+    <description>Install deadlife coil.</description>
+    <descriptionHyperlinks>
+      <ThingDef>DeadlifeCollar</ThingDef>
+      <HediffDef>DeadlifeCollar</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing deadlife coil.</jobString>
+    <surgeryOutcomeEffect IsNull="True" />
+    <mutantBlacklist>
+      <li>Ghoul</li>
+    </mutantBlacklist>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>DeadlifeCollar</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>DeadlifeCollar</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>DeadlifeCollar</addsHediff>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>RemoveDeadlifeCollar</defName>
+    <label>remove deadlife coil</label>
+    <description>Remove deadlife coil.</description>
+    <descriptionHyperlinks>
+      <ThingDef>DeadlifeCollar</ThingDef>
+      <HediffDef>DeadlifeCollar</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing deadlife coil.</jobString>
+    <removesHediff>DeadlifeCollar</removesHediff>
+  </RecipeDef>
+  
+  <!--Gorehulk spines-->
+  
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>DefensiveImpaler</defName>
+    <label>retributive impaler</label>
+    <!--<description>An installed implant that forms retractable keratin spines under the skin. The implant is crafted from samples of gorehulk archo-DNA, using an archotech shard to safely mutate the user. The retractable spines extend from the user's flesh to impale those who harm them in melee range.</description>-->
+	<description>An installed implant that is formed of hundreds of telescopic, subdermally implanted bioferrite quills and connected to implanted nerves. The implant is crafted from harvested gorehulk nervous systems, using an archotech shard to safely fuse with the user. The retractable spines extend from the user's flesh to impale those who harm them in melee range.</description>
+	<hediffClass>LTS_Implants.LTS_Hediff_DefensiveImpaler</hediffClass>
+	<everCurableByItem>false</everCurableByItem>
+	<spawnThingOnRemoved>DefensiveImpaler</spawnThingOnRemoved><duplicationAllowed>false</duplicationAllowed>
+  </HediffDef>
+
+  <ThingDef ParentName="BodyPartBionicBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>DefensiveImpaler</defName>
+    <label>retributive impaler</label>
+    <description>An implant that is formed of hundreds of telescopic, subdermally implanted bioferrite quills and connected to implanted nerves. The implant is crafted from harvested gorehulk nervous systems, using an archotech shard to safely fuse with the user. The retractable spines extend from the user's flesh to impale those who harm them in melee range.</description>
+    <descriptionHyperlinks><RecipeDef>InstallDefensiveImpaler</RecipeDef></descriptionHyperlinks>
+    <statBases>
+      <Mass>0.3</Mass>
+      <WorkToMake>24000</WorkToMake>
+    </statBases>
+    <techHediffsTags>
+      <li>Anomaly</li>
+    </techHediffsTags>
+    <costList>
+      <Bioferrite>20</Bioferrite>
+	  <Meat_Twisted>30</Meat_Twisted>
+      <Shard>1</Shard>
+    </costList>
+    <tradeTags Inherit="false" />
+    <recipeMaker Inherit="false">
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedHealthItemBionic</unfinishedThingDef>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>DefensiveImpaler</researchPrerequisite>
+      <recipeUsers>
+        <li>BioferriteShaper</li>
+      </recipeUsers>
+      <displayPriority>160</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>InstallDefensiveImpaler</defName>
+    <label>install retributive impaler</label>
+    <description>Install retributive impaler.</description>
+    <descriptionHyperlinks>
+      <ThingDef>DefensiveImpaler</ThingDef>
+      <HediffDef>DefensiveImpaler</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing retributive impaler.</jobString>
+    <surgeryOutcomeEffect IsNull="True" />
+    <!--<mutantBlacklist>
+      <li>Ghoul</li>
+    </mutantBlacklist>-->
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>DefensiveImpaler</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>DefensiveImpaler</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>DefensiveImpaler</addsHediff>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>RemoveDefensiveImpaler</defName>
+    <label>remove retributive impaler</label>
+    <description>Remove retributive impaler.</description>
+    <descriptionHyperlinks>
+      <ThingDef>DefensiveImpaler</ThingDef>
+      <HediffDef>DefensiveImpaler</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing retributive impaler.</jobString>
+    <removesHediff>DefensiveImpaler</removesHediff>
+  </RecipeDef>
+  
+  <!--Chimera rage-->
+  
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>HyperAdrenalineGland</defName>
+    <label>hyper-adrenaline gland</label>
+    <description>An installed implant that enhances the speed and pain resistance of the user after taking damage. The implant is crafted from the archotechnological adrenal glands of a chimera, using an archotech shard to stimulate the release procedure. By pumping a combination of synthetic superadrenaline and archites into the bloodstream, the user is able to move much faster and ignore their pain for a period of time after recieving enough damage. Unfortunately, the presence of hyper-adrenaline in the body boosts aggression levels, leading to increased chances of social fights.</description>
+	<hediffClass>LTS_Implants.LTS_Hediff_HyperAdrenalineGland</hediffClass>
+	<everCurableByItem>false</everCurableByItem>
+	<spawnThingOnRemoved>HyperAdrenalineGland</spawnThingOnRemoved><duplicationAllowed>false</duplicationAllowed>
+    <stages>
+      <li>
+        <socialFightChanceFactor>2</socialFightChanceFactor>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThingDef ParentName="BodyPartBionicBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>HyperAdrenalineGland</defName>
+    <label>hyper-adrenaline gland</label>
+    <description>An implant that enhances the speed and pain resistance of the user after taking damage. The implant is crafted from the archotechnological adrenal glands of a chimera, using an archotech shard to stimulate the release procedure. By pumping a combination of synthetic superadrenaline and archites into the bloodstream, the user is able to move much faster and ignore their pain for a period of time after recieving enough damage. Unfortunately, the presence of hyper-adrenaline in the body boosts aggression levels, leading to increased chances of social fights.</description>
+    <descriptionHyperlinks><RecipeDef>InstallHyperAdrenalineGland</RecipeDef></descriptionHyperlinks>
+    <statBases>
+      <Mass>0.3</Mass>
+      <WorkToMake>24000</WorkToMake>
+    </statBases>
+    <techHediffsTags>
+      <li>Anomaly</li>
+    </techHediffsTags>
+    <costList>
+      <Bioferrite>10</Bioferrite>
+	  <Meat_Twisted>40</Meat_Twisted>
+      <Shard>1</Shard>
+    </costList>
+    <tradeTags Inherit="false" />
+    <recipeMaker Inherit="false">
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedHealthItemBionic</unfinishedThingDef>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>HyperAdrenalineGland</researchPrerequisite>
+      <recipeUsers>
+        <li>BioferriteShaper</li>
+      </recipeUsers>
+      <displayPriority>160</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>InstallHyperAdrenalineGland</defName>
+    <label>install hyper-adrenaline gland</label>
+    <description>Install hyper-adrenaline gland.</description>
+    <descriptionHyperlinks>
+      <ThingDef>HyperAdrenalineGland</ThingDef>
+      <HediffDef>HyperAdrenalineGland</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing hyper-adrenaline gland.</jobString>
+    <surgeryOutcomeEffect IsNull="True" />
+    <!--<mutantBlacklist>
+      <li>Ghoul</li>
+    </mutantBlacklist>-->
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HyperAdrenalineGland</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>HyperAdrenalineGland</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>HyperAdrenalineGland</addsHediff>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>RemoveHyperAdrenalineGland</defName>
+    <label>remove hyper-adrenaline gland</label>
+    <description>Remove hyper-adrenaline gland.</description>
+    <descriptionHyperlinks>
+      <ThingDef>HyperAdrenalineGland</ThingDef>
+      <HediffDef>HyperAdrenalineGland</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing hyper-adrenaline gland.</jobString>
+    <removesHediff>HyperAdrenalineGland</removesHediff>
+  </RecipeDef>
+  
+  <!--MortalCollar-->
+  
+  <!--<HediffDef ParentName="ImplantHediffBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>MortalCollar</defName>
+    <label>mortal collar</label>
+    <description>An installed implant that briefly attunes the user to the void as they return from death. The implant is formed of a ring of jagged, chaotic void metal and uses an archotech shard to recieve small glimpses into a vast mind of inhuman rage as the user's body reforms, boosting psychic sensitivity for 5 days after using death refusal.\n\nMortal collars serve as a symbol of eternal servitude among worshippers of Horax.</description>
+	<everCurableByItem>false</everCurableByItem>
+	<spawnThingOnRemoved>BiochameleonDevice</spawnThingOnRemoved><duplicationAllowed>false</duplicationAllowed>
+  </HediffDef>
+  
+  <HediffDef MayRequire="ludeon.rimworld.anomaly">
+    <defName>LTS_HoraxianKnowledge</defName>
+	<hediffClass>HediffWithComps</hediffClass>
+    <label>horaxian glimpse</label>
+    <description>this person has glimpsed beyond the veil and seen the impossible patterns of an insane machine mind during their reconstruction. They will be far more in tune with the void until their mind can purge such memories.</description>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+	  <li>
+        <statOffsets>
+          <PsychicSensitivity>1</PsychicSensitivity>
+		  <StudyEfficiency>1</StudyEfficiency>
+		  <EntityStudyRate>0.5</EntityStudyRate>
+        </statOffsets>
+      </li>
+    </stages>
+	<spawnThingOnRemoved>BiochameleonDevice</spawnThingOnRemoved><duplicationAllowed>false</duplicationAllowed>
+	<comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>300000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+	</comps>
+  </HediffDef>
+  
+  <ThoughtDef MayRequire="ludeon.rimworld.anomaly">
+    <defName>LTS_HoraxianKnowledge</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>LTS_HoraxianKnowledge</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
+    <stages>
+      <li>
+        <label>horaxian glimpse</label>
+        <description>I have seen the impossible patterns of the void.</description>
+        <baseMoodEffect>-10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThingDef ParentName="BodyPartBionicBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>MortalCollar</defName>
+    <label>mortal collar</label>
+    <description>An implant that briefly attunes the user to the void as they return from death. The implant is formed of a ring of jagged, chaotic void metal and uses an archotech shard to recieve small glimpses into a vast mind of inhuman rage as the user's body reforms, boosting psychic sensitivity for 5 days after using death refusal.\n\nMortal collars serve as a symbol of eternal servitude among worshippers of Horax.</description>
+    <descriptionHyperlinks><RecipeDef>InstallMortalCollar</RecipeDef></descriptionHyperlinks>
+    <statBases>
+      <Mass>0.3</Mass>
+      <WorkToMake>24000</WorkToMake>
+    </statBases>
+    <techHediffsTags>
+      <li>Anomaly</li>
+    </techHediffsTags>
+    <costList>
+      <Bioferrite>10</Bioferrite>
+	  <Meat_Twisted>40</Meat_Twisted>
+      <Shard>1</Shard>
+    </costList>
+    <tradeTags Inherit="false" />
+    <recipeMaker Inherit="false">
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedHealthItemBionic</unfinishedThingDef>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>NecroticCharge</researchPrerequisite>
+      <recipeUsers>
+        <li>BioferriteShaper</li>
+      </recipeUsers>
+      <displayPriority>160</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>InstallMortalCollar</defName>
+    <label>install mortal collar</label>
+    <description>Install mortal collar.</description>
+    <descriptionHyperlinks>
+      <ThingDef>MortalCollar</ThingDef>
+      <HediffDef>MortalCollar</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing mortal collar.</jobString>
+    <surgeryOutcomeEffect IsNull="True" />
+    <mutantBlacklist>
+      <li>Ghoul</li>
+    </mutantBlacklist>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>MortalCollar</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>MortalCollar</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Neck</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>MortalCollar</addsHediff>
+  </RecipeDef>-->
+  
+  <!--SlayersCollar-->
+  
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>SlayersCollar</defName>
+    <label>slayer's collar</label>
+    <description>An installed implant that allows its user escape death by causing it. The implant is formed of a ring of jagged, chaotic void metal and uses an archotech shard to flay a corpse of it's lingering psychic energy. After murdering 50 humanoids, the collar gains enough psychic energy to produce a seed of death refusal archites.\n\nSlayers collars serve as a symbol of eternal servitude among worshippers of Horax.</description>
+	<hediffClass>LTS_Implants.LTS_Hediff_SlayersCollar</hediffClass>
+	<everCurableByItem>false</everCurableByItem>
+	<spawnThingOnRemoved>SlayersCollar</spawnThingOnRemoved><duplicationAllowed>false</duplicationAllowed>
+	<minSeverity>0</minSeverity>
+    <maxSeverity>1</maxSeverity>
+    <initialSeverity>0</initialSeverity>
+	<stages>
+	  <li>
+        <label>onyx</label>
+      </li>
+	  <li>
+        <label>dull</label>
+        <minSeverity>0.2</minSeverity>
+      </li>
+	  <li>
+        <label>ruby</label>
+        <minSeverity>0.4</minSeverity>
+      </li>
+	  <li>
+        <label>crimson</label>
+        <minSeverity>0.6</minSeverity>
+      </li>
+	  <li>
+        <label>sanguine</label>
+        <minSeverity>0.8</minSeverity>
+      </li>
+	  <li>
+        <label>radiant</label>
+        <minSeverity>1</minSeverity>
+      </li>
+	</stages>
+  </HediffDef>
+
+  <ThingDef ParentName="BodyPartBionicBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>SlayersCollar</defName>
+    <label>slayer's collar</label>
+    <description>An implant that allows its user escape death by causing it. The implant is formed of a ring of jagged, chaotic void metal and uses an archotech shard to flay a corpse of it's lingering psychic energy. After murdering 50 humanoids, the collar gains enough psychic energy to produce a seed of death refusal archites.\n\nSlayers collars serve as a symbol of eternal servitude among worshippers of Horax.</description>
+    <descriptionHyperlinks><RecipeDef>InstallSlayersCollar</RecipeDef></descriptionHyperlinks>
+    <statBases>
+      <Mass>0.3</Mass>
+      <WorkToMake>24000</WorkToMake>
+    </statBases>
+    <techHediffsTags>
+      <li>Anomaly</li>
+    </techHediffsTags>
+    <costList>
+      <Bioferrite>50</Bioferrite>
+      <Shard>1</Shard>
+    </costList>
+    <tradeTags Inherit="false" />
+    <recipeMaker Inherit="false">
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedHealthItemBionic</unfinishedThingDef>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>SlayersCollar</researchPrerequisite>
+      <recipeUsers>
+        <li>BioferriteShaper</li>
+      </recipeUsers>
+      <displayPriority>160</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>InstallSlayersCollar</defName>
+    <label>install slayer's collar</label>
+    <description>Install slayer's collar.</description>
+    <descriptionHyperlinks>
+      <ThingDef>SlayersCollar</ThingDef>
+      <HediffDef>SlayersCollar</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing slayer's collar.</jobString>
+    <surgeryOutcomeEffect IsNull="True" />
+    <!--<mutantBlacklist>
+      <li>Ghoul</li>
+    </mutantBlacklist>-->
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>SlayersCollar</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>SlayersCollar</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Neck</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>SlayersCollar</addsHediff>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>RemoveSlayersCollar</defName>
+    <label>remove slayer's collar</label>
+    <description>Remove slayer's collar.</description>
+    <descriptionHyperlinks>
+      <ThingDef>SlayersCollar</ThingDef>
+      <HediffDef>SlayersCollar</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing slayer's collar.</jobString>
+    <removesHediff>SlayersCollar</removesHediff>
+  </RecipeDef>
+  
+  <!--PsychicSustainer-->
+  
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>PsychicSustainer</defName>
+    <label>psychic sustainer</label>
+    <description>An installed implant that sustains the user during meditation and rituals. The implant uses dark archotechnology to allow its user to tap into the ambient psychic field of a distant archotech, enabling to enter a psychic trance that sustains their body.</description>
+	<hediffClass>LTS_Implants.LTS_Hediff_PsychicSustainer</hediffClass>
+	<everCurableByItem>false</everCurableByItem>
+	<spawnThingOnRemoved>PsychicSustainer</spawnThingOnRemoved><duplicationAllowed>false</duplicationAllowed>
+  </HediffDef>
+  
+  <HediffDef MayRequire="ludeon.rimworld.anomaly">
+    <defName>LTS_PsychicTrance</defName>
+    <label>psychic trance</label>
+    <hediffClass>HediffWithComps</hediffClass>
+    <description>This person's mind is linked with an ambient psychic field from a distant archotech. They have been placed in a trance-like state. The unnatural influence sustains them - they have almost no need for food or rest.</description>
+    <isBad>false</isBad>
+    <stages>
+      <li>
+        <hungerRateFactor>0.1</hungerRateFactor>
+        <statOffsets>
+          <RestFallRateFactor>-0.9</RestFallRateFactor>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_DisappearsOnDeath" />
+    </comps>
+  </HediffDef>
+
+  <ThingDef ParentName="BodyPartBionicBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>PsychicSustainer</defName>
+    <label>psychic sustainer</label>
+    <description>An implant that sustains the user during meditation and psychic rituals. The implant uses dark archotechnology to allow its user to tap into the ambient psychic field of a distant archotech, enabling to enter a psychic trance that sustains their body.</description>
+    <descriptionHyperlinks><RecipeDef>InstallPsychicSustainer</RecipeDef></descriptionHyperlinks>
+    <statBases>
+      <Mass>0.3</Mass>
+      <WorkToMake>24000</WorkToMake>
+    </statBases>
+    <techHediffsTags>
+      <li>Anomaly</li>
+    </techHediffsTags>
+    <costList>
+	  <Meat_Twisted>40</Meat_Twisted>
+      <Bioferrite>10</Bioferrite>
+      <Shard>1</Shard>
+    </costList>
+    <tradeTags Inherit="false" />
+    <recipeMaker Inherit="false">
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedHealthItemBionic</unfinishedThingDef>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>PsychicSustainer</researchPrerequisite>
+      <recipeUsers>
+        <li>BioferriteShaper</li>
+      </recipeUsers>
+      <displayPriority>160</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>InstallPsychicSustainer</defName>
+    <label>install psychic sustainer</label>
+    <description>Install psychic sustainer.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PsychicSustainer</ThingDef>
+      <HediffDef>PsychicSustainer</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing psychic sustainer.</jobString>
+    <surgeryOutcomeEffect IsNull="True" />
+    <mutantBlacklist>
+      <li>Ghoul</li>
+    </mutantBlacklist>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PsychicSustainer</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PsychicSustainer</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Brain</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PsychicSustainer</addsHediff>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>RemovePsychicSustainer</defName>
+    <label>remove psychic sustainer</label>
+    <description>Remove psychic sustainer.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PsychicSustainer</ThingDef>
+      <HediffDef>PsychicSustainer</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing psychic sustainer.</jobString>
+    <removesHediff>PsychicSustainer</removesHediff>
+  </RecipeDef>
+  
+  <!--Voidlink-->
+  
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>LTS_Voidlink</defName>
+    <label>voidlink</label>
+    <description>An installed implant that attunes its user to the monolith. The implant uses dark archotechnology to allow its user to hear the whispers of the void. The greater the void's link to reality, the greater the user's psychic sensitivity and madness grows.</description>
+	<hediffClass>LTS_Implants.LTS_Hediff_Voidlink</hediffClass>
+	<everCurableByItem>false</everCurableByItem>
+	<spawnThingOnRemoved>LTS_Voidlink</spawnThingOnRemoved>
+	<duplicationAllowed>false</duplicationAllowed>
+	<minSeverity>0</minSeverity>
+    <initialSeverity>0</initialSeverity>
+	<stages>
+	  <li>
+        <label>silent</label>
+      </li>
+	  <li>
+        <label>humming</label>
+        <minSeverity>1</minSeverity>
+		<statOffsets>
+          <MentalBreakThreshold>0.03</MentalBreakThreshold>
+		  <PsychicSensitivity>0.1</PsychicSensitivity>
+        </statOffsets>
+      </li>
+	  <li>
+        <label>pulsing</label>
+        <minSeverity>2</minSeverity>
+		<statOffsets>
+          <MentalBreakThreshold>0.06</MentalBreakThreshold>
+		  <PsychicSensitivity>0.2</PsychicSensitivity>
+        </statOffsets>
+      </li>
+	  <li>
+        <label>roaring</label>
+        <minSeverity>3</minSeverity>
+		<statOffsets>
+          <MentalBreakThreshold>0.09</MentalBreakThreshold>
+		  <PsychicSensitivity>0.3</PsychicSensitivity>
+        </statOffsets>
+      </li>
+	  <li>
+        <label>screaming</label>
+        <minSeverity>4</minSeverity>
+		<statOffsets>
+          <MentalBreakThreshold>0.12</MentalBreakThreshold>
+		  <PsychicSensitivity>0.4</PsychicSensitivity>
+        </statOffsets>
+      </li>
+	  <li>
+        <label>cacophonous</label>
+        <minSeverity>5</minSeverity>
+		<statOffsets>
+          <MentalBreakThreshold>0.15</MentalBreakThreshold>
+		  <PsychicSensitivity>0.5</PsychicSensitivity>
+        </statOffsets>
+      </li>
+	  <li>
+        <label>silent</label>
+        <minSeverity>6</minSeverity>
+      </li>
+	</stages>
+  </HediffDef>
+
+  <ThingDef ParentName="BodyPartBionicBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>LTS_Voidlink</defName>
+    <label>voidlink</label>
+    <description>An implant that attunes its user to the monolith. The implant uses dark archotechnology to allow its user to hear the whispers of the void. The greater the void's link to reality, the greater the user's psychic sensitivity and madness grows.</description>
+    <descriptionHyperlinks><RecipeDef>LTS_InstallVoidlink</RecipeDef></descriptionHyperlinks>
+    <statBases>
+      <Mass>0.3</Mass>
+      <WorkToMake>24000</WorkToMake>
+    </statBases>
+    <techHediffsTags>
+      <li>Anomaly</li>
+    </techHediffsTags>
+    <costList>
+      <Bioferrite>50</Bioferrite>
+      <Shard>1</Shard>
+    </costList>
+    <tradeTags Inherit="false" />
+    <recipeMaker Inherit="false">
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedHealthItemBionic</unfinishedThingDef>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>PsychicSustainer</researchPrerequisite>
+      <recipeUsers>
+        <li>BioferriteShaper</li>
+      </recipeUsers>
+      <displayPriority>160</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ludeon.rimworld.anomaly">
+    <defName>LTS_InstallVoidlink</defName>
+    <label>install voidlink</label>
+    <description>Install voidlink.</description>
+    <descriptionHyperlinks>
+      <ThingDef>LTS_Voidlink</ThingDef>
+      <HediffDef>LTS_Voidlink</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing voidlink.</jobString>
+    <surgeryOutcomeEffect IsNull="True" />
+    <mutantBlacklist>
+      <li>Ghoul</li>
+    </mutantBlacklist>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>LTS_Voidlink</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>LTS_Voidlink</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Brain</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LTS_Voidlink</addsHediff>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>LTS_RemoveVoidlink</defName>
+    <label>remove voidlink</label>
+    <description>LTS_Remove voidlink.</description>
+    <descriptionHyperlinks>
+      <ThingDef>LTS_Voidlink</ThingDef>
+      <HediffDef>LTS_Voidlink</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing voidlink.</jobString>
+    <removesHediff>LTS_Voidlink</removesHediff>
+  </RecipeDef>
+  
+  <!--PsychicReaper-->
+  
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="ludeon.rimworld.anomaly,ludeon.rimworld.royalty">
+    <defName>LTS_PsychicReaper</defName>
+    <label>psychic reaper</label>
+    <description>An installed implant that attunes its user to rip the psychic energies from slain foes. The implant uses dark archotechnology to harvest psyfocus from death, allowing its user to repurpose this energy, if they are capable.</description>
+	<hediffClass>LTS_Implants.LTS_Hediff_PsychicReaper</hediffClass>
+	<everCurableByItem>false</everCurableByItem>
+	<spawnThingOnRemoved>LTS_PsychicReaper</spawnThingOnRemoved>
+	<duplicationAllowed>false</duplicationAllowed>
+	<stages>
+	  <li>
+		<statOffsets>
+          <PsyfocusPerKill>0.05</PsyfocusPerKill>
+        </statOffsets>
+	  </li>
+	</stages>
+  </HediffDef>
+
+  <ThingDef ParentName="BodyPartBionicBase" MayRequire="ludeon.rimworld.anomaly,ludeon.rimworld.royalty">
+    <defName>LTS_PsychicReaper</defName>
+    <label>psychic reaper</label>
+    <description>An implant that attunes its user to rip the psychic energies from slain foes. The implant uses dark archotechnology to harvest psyfocus from death, allowing its user to repurpose this energy, if they are capable.</description>
+    <descriptionHyperlinks><RecipeDef>LTS_InstallPsychicReaper</RecipeDef></descriptionHyperlinks>
+    <statBases>
+      <Mass>0.3</Mass>
+      <WorkToMake>24000</WorkToMake>
+    </statBases>
+    <techHediffsTags>
+      <li>Anomaly</li>
+    </techHediffsTags>
+    <costList>
+      <Bioferrite>50</Bioferrite>
+      <Shard>1</Shard>
+    </costList>
+    <tradeTags Inherit="false" />
+    <recipeMaker Inherit="false">
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedHealthItemBionic</unfinishedThingDef>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>PsychicSustainer</researchPrerequisite>
+      <recipeUsers>
+        <li>BioferriteShaper</li>
+      </recipeUsers>
+      <displayPriority>160</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ludeon.rimworld.anomaly,ludeon.rimworld.royalty">
+    <defName>LTS_InstallPsychicReaper</defName>
+    <label>install psychic reaper</label>
+    <description>Install psychic reaper.</description>
+    <descriptionHyperlinks>
+      <ThingDef>LTS_PsychicReaper</ThingDef>
+      <HediffDef>LTS_PsychicReaper</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing psychic reaper.</jobString>
+    <surgeryOutcomeEffect IsNull="True" />
+    <mutantBlacklist>
+      <li>Ghoul</li>
+    </mutantBlacklist>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>LTS_PsychicReaper</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>LTS_PsychicReaper</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Brain</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LTS_PsychicReaper</addsHediff>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ludeon.rimworld.anomaly,ludeon.rimworld.royalty">
+    <defName>LTS_RemovePsychicReaper</defName>
+    <label>remove psychic reaper</label>
+    <description>LTS_Remove psychic reaper.</description>
+    <descriptionHyperlinks>
+      <ThingDef>LTS_PsychicReaper</ThingDef>
+      <HediffDef>LTS_PsychicReaper</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing psychic reaper.</jobString>
+    <removesHediff>LTS_PsychicReaper</removesHediff>
+  </RecipeDef>
+
+  <!--RevenantVertebrae-->
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>RemoveRevenantVertebrae</defName>
+    <label>remove revenant vertebrae</label>
+    <description>Remove revenant vertebrae.</description>
+    <descriptionHyperlinks>
+      <ThingDef>RevenantVertebrae</ThingDef>
+      <HediffDef>RevenantVertebrae</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing revenant vertebrae.</jobString>
+    <removesHediff>RevenantVertebrae</removesHediff>
+  </RecipeDef>
+  
+  <!--Bioferrite surgeries-->
+  
+  <!--Hulkification Surgery-->
+  
+  <HediffDef MayRequire="ludeon.rimworld.anomaly">
+    <defName>HulkificationSurgery</defName>
+    <label>hulkification</label>
+    <hediffClass>LTS_Implants.LTS_Hediff_MakeHulk</hediffClass>
+    <description>This person has been physically mutated with bioferrite, making them monsterously stronger but hideously deformed.</description>
+    <stages>
+      <li>
+        <statOffsets>
+          <Beauty>-2</Beauty>
+		  <MoveSpeed>-0.8</MoveSpeed>
+          <CarryingCapacity>50</CarryingCapacity>
+		  <VEF_MassCarryCapacity MayRequire="oskarpotocki.vanillafactionsexpanded.core">50</VEF_MassCarryCapacity>
+        </statOffsets>
+		<statFactors>
+		  <MeleeDamageFactor>1.5</MeleeDamageFactor>
+		</statFactors>
+      </li>
+    </stages>
+	<tags><li>BioferriteBodyDeformation</li></tags>
+  </HediffDef>
+  
+  <RecipeDef ParentName="SurgeryFlesh" MayRequire="ludeon.rimworld.anomaly">
+    <defName>HulkificationSurgery</defName>
+    <label>hulkification surgery</label>
+    <description>Hideously mutate a human's body with bioferrite. Bulging, tumerous muscle mass and an overbearing, deformed stature grant the victim monsterous strength at the cost of a laboured, uneven gait and a nausiatingly horrific visage.</description>
+    <workerClass>Recipe_AddHediff</workerClass>
+    <addsHediff>HulkificationSurgery</addsHediff>
+    <jobString>Performing hulkification on TargetA.</jobString>
+    <workAmount>1200</workAmount>
+    <hideBodyPartNames>true</hideBodyPartNames>
+    <targetsBodyPart>false</targetsBodyPart>
+    <isViolation>true</isViolation>
+    <deathOnFailedSurgeryChance>0.1</deathOnFailedSurgeryChance>
+    <developmentalStageFilter>Child, Adult</developmentalStageFilter>
+	<recipeUsers>
+      <li>Human</li>
+      <li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Medicine>4</Medicine>
+    </skillRequirements>
+    <researchPrerequisite>
+      <li>HulkificationSurgery</li>
+    </researchPrerequisite>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>Medicine</li>
+          </categories>
+        </filter>
+        <count>2</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Bioferrite</li>
+          </thingDefs>
+        </filter>
+        <count>120</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Bioferrite</li>
+      </thingDefs>
+      <categories>
+        <li>Medicine</li>
+      </categories>
+    </fixedIngredientFilter>
+	<incompatibleWithHediffTags><li>BioferriteBodyDeformation</li></incompatibleWithHediffTags>
+  </RecipeDef>
+  
+  <!--Stalkerizing Surgery-->
+  
+  <HediffDef MayRequire="ludeon.rimworld.anomaly">
+    <defName>StalkerizingSurgery</defName>
+    <label>emacification</label>
+    <hediffClass>LTS_Implants.LTS_Hediff_MakeThin</hediffClass>
+    <description>This person has been physically mutated with bioferrite, making them unsettlingly nimble but disturbingly deformed.</description>
+    <stages>
+      <li>
+        <statOffsets>
+          <Beauty>-2</Beauty>
+		  <MoveSpeed>1.2</MoveSpeed>
+        </statOffsets>
+		<statFactors>
+		  <MeleeCooldownFactor>0.5</MeleeCooldownFactor>
+		  <IncomingDamageFactor>1.25</IncomingDamageFactor>
+		</statFactors>
+      </li>
+    </stages>
+	<tags><li>BioferriteBodyDeformation</li></tags>
+  </HediffDef>
+  
+  <RecipeDef ParentName="SurgeryFlesh" MayRequire="ludeon.rimworld.anomaly">
+    <defName>StalkerizingSurgery</defName>
+    <label>emacification surgery</label>
+    <description>Hideously mutate a human's body with bioferrite. Extended bones, absent fat and tight skin grant the victim incredible speed and make them deadly in a frenzied melee, but makes them easier to harm and gives them the appearence of a dessicated, oversized corpse.</description>
+    <workerClass>Recipe_AddHediff</workerClass>
+    <addsHediff>StalkerizingSurgery</addsHediff>
+    <jobString>Performing emacification on TargetA.</jobString>
+    <workAmount>1200</workAmount>
+    <hideBodyPartNames>true</hideBodyPartNames>
+    <targetsBodyPart>false</targetsBodyPart>
+    <isViolation>true</isViolation>
+    <deathOnFailedSurgeryChance>0.1</deathOnFailedSurgeryChance>
+    <developmentalStageFilter>Child, Adult</developmentalStageFilter>
+	<recipeUsers>
+      <li>Human</li>
+      <li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Medicine>4</Medicine>
+    </skillRequirements>
+    <researchPrerequisite>
+      <li>StalkerizingSurgery</li>
+    </researchPrerequisite>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>Medicine</li>
+          </categories>
+        </filter>
+        <count>2</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Bioferrite</li>
+          </thingDefs>
+        </filter>
+        <count>120</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Bioferrite</li>
+      </thingDefs>
+      <categories>
+        <li>Medicine</li>
+      </categories>
+    </fixedIngredientFilter>
+	<incompatibleWithHediffTags><li>BioferriteBodyDeformation</li></incompatibleWithHediffTags>
+  </RecipeDef>
+  
+  <!--Nullification Lobotomy-->
+  
+  <HediffDef MayRequire="ludeon.rimworld.anomaly">
+    <defName>NullificationLobotomy</defName>
+    <label>nullification lobotomy</label>
+    <hediffClass>Hediff</hediffClass>
+    <description>This person has been psychically lobotomized, rendering them deaf to the influences of psychic phenomena.</description>
+    <stages>
+      <li>
+		<statFactors>
+          <PsychicSensitivity>0</PsychicSensitivity>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+  
+  <RecipeDef ParentName="SurgeryFlesh" MayRequire="ludeon.rimworld.anomaly">
+    <defName>NullificationLobotomy</defName>
+    <label>nullification lobotomy</label>
+    <description>Remove part of a person's brain, incinerating their psychic receptors and rendering them deaf to the influences of psychic phenomena. There is a moderate chance of death if the procedure fails.</description>
+    <workerClass>Recipe_AddHediff</workerClass>
+    <addsHediff>NullificationLobotomy</addsHediff>
+    <jobString>Performing nullification lobotomy on TargetA.</jobString>
+    <workAmount>1200</workAmount>
+    <hideBodyPartNames>true</hideBodyPartNames>
+    <targetsBodyPart>false</targetsBodyPart>
+    <isViolation>true</isViolation>
+    <deathOnFailedSurgeryChance>0.5</deathOnFailedSurgeryChance>
+    <developmentalStageFilter>Child, Adult</developmentalStageFilter>
+	<recipeUsers>
+      <li>Human</li>
+      <li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Medicine>8</Medicine>
+    </skillRequirements>
+    <researchPrerequisite>
+      <li>NullificationLobotomy</li>
+    </researchPrerequisite>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>Medicine</li>
+          </categories>
+        </filter>
+        <count>2</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Bioferrite</li>
+          </thingDefs>
+        </filter>
+        <count>120</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Bioferrite</li>
+      </thingDefs>
+      <categories>
+        <li>Medicine</li>
+      </categories>
+    </fixedIngredientFilter>
+  </RecipeDef>
+  
+  <!--Drone Lobotomy-->
+  
+  <HediffDef MayRequire="ludeon.rimworld.anomaly">
+    <defName>DroneLobotomy</defName>
+    <label>sangfroidian lobotomy</label>
+    <hediffClass>Hediff</hediffClass>
+    <description>This person has been psychically lobotomized, rendering them unable to feel the full range of human emotion, and crippling their desire to learn.</description>
+    <stages>
+      <li>
+	    <!--<blocksMentalBreaks>true</blocksMentalBreaks>
+        <blocksInspirations>true</blocksInspirations>
+        <pctAllThoughtNullification>0.8</pctAllThoughtNullification>-->
+		<overrideMoodBase>0.5</overrideMoodBase>
+		<statFactors>
+		  <I_MoodFactor>0.25</I_MoodFactor>
+		  <GlobalLearningFactor>0.5</GlobalLearningFactor>
+		  <CertaintyLossFactor MayRequire="ludeon.rimworld.ideology">0.5</CertaintyLossFactor>
+		</statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+  
+  <ThoughtDef MayRequire="ludeon.rimworld.anomaly">
+    <defName>DroneLobotomy</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>DroneLobotomy</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
+    <stages>
+      <li>
+        <label>sangfroidian lobotomy</label>
+        <description>I don't really feel anything anymore...</description>
+        <baseMoodEffect>-8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  
+  <RecipeDef ParentName="SurgeryFlesh" MayRequire="ludeon.rimworld.anomaly">
+    <defName>DroneLobotomy</defName>
+    <label>sangfroidian lobotomy</label>
+    <description>Remove part of a person's brain, making them unable to feel the full range of human emotions. They will experience emotions in a far more dulled and distant state. This procedure cripples the victims ability to learn and adapt, and there is a very high chance of death if the procedure fails.</description>
+    <workerClass>Recipe_AddHediff</workerClass>
+    <addsHediff>DroneLobotomy</addsHediff>
+    <jobString>Performing sangfroidian lobotomy on TargetA.</jobString>
+    <workAmount>1200</workAmount>
+    <hideBodyPartNames>true</hideBodyPartNames>
+    <targetsBodyPart>false</targetsBodyPart>
+    <isViolation>true</isViolation>
+    <deathOnFailedSurgeryChance>0.9</deathOnFailedSurgeryChance>
+    <developmentalStageFilter>Child, Adult</developmentalStageFilter>
+	<recipeUsers>
+      <li>Human</li>
+      <li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Medicine>12</Medicine>
+    </skillRequirements>
+    <researchPrerequisite>
+      <li>DroneLobotomy</li>
+    </researchPrerequisite>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>Medicine</li>
+          </categories>
+        </filter>
+        <count>2</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Bioferrite</li>
+          </thingDefs>
+        </filter>
+        <count>180</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Bioferrite</li>
+      </thingDefs>
+      <categories>
+        <li>Medicine</li>
+      </categories>
+    </fixedIngredientFilter>
+  </RecipeDef>
+  
+</Defs>

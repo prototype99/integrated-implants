@@ -1,0 +1,482 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  
+  <ResearchProjectDef>
+    <defName>LTS_AdvancedGhoulEnhancements</defName>
+    <label>advanced ghoul enhancements</label>
+    <description>Craft bioferrite bionics to make ghouls stronger.</description>
+    <tab>LTS_Anomaly</tab>
+    <prerequisites>
+      <li>GhoulEnhancements</li>
+    </prerequisites>
+    <knowledgeCost>60</knowledgeCost>
+    <knowledgeCategory>Advanced</knowledgeCategory>
+    <researchViewX>6.50</researchViewX>
+    <researchViewY>5.70</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->bionic ghoul enhancements</li>
+		
+		<li>subject_story->tried to raise an army of the dead using technology</li>
+        <li>subject_story->was stalked by a creature of flesh and steel</li>
+        <li>subject_story->lost their mind trying to save dying soldiers using bionics</li>
+
+        <li>subject_gerund->enhancing a ghoul with bioferrite bionics</li>
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef>
+    <defName>DreadheartRegeneration</defName>
+    <label>dreadheart regeneration</label>
+    <description>Modify a dreadmeld core so that it can be implanted in a human, allowing them to temporarily gain incredible regeneration.</description>
+    <tab>LTS_Anomaly</tab>
+    <prerequisites>
+      <li>DisruptorFlares</li>
+    </prerequisites>
+    <knowledgeCost>40</knowledgeCost>
+    <knowledgeCategory>Advanced</knowledgeCategory>
+    <researchViewX>6.50</researchViewX>
+    <researchViewY>0.10</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->regeneration</li>
+		<li>subject->flesh-shaping</li>
+		
+		<li>subject_story->visited a tribe that subsisted on an evergrowing mass of flesh</li>
+        <li>subject_story->watched a person explode into an infinite mass of flesh</li>
+        <li>subject_story->cut out the heart of an immortal god-king in their sleep</li>
+
+        <li>subject_gerund->adapting a dreadmeld core</li>
+        <li>subject_gerund->implanting a dreadmeld core into a human</li>
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef>
+    <defName>PsychicAgonizer</defName>
+    <label>psychic agonizer</label>
+    <description>Modify a nociosphere emitter so that it can be implanted in a human, allowing them to project a wave of crippling pain.</description>
+    <tab>LTS_Anomaly</tab>
+    <prerequisites>
+      <li>DisruptorFlares</li>
+    </prerequisites>
+    <knowledgeCost>40</knowledgeCost>
+    <knowledgeCategory>Advanced</knowledgeCategory>
+    <researchViewX>6.50</researchViewX>
+    <researchViewY>0.70</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->agony</li>
+		
+		<li>subject_story->knew pain like none ever had before</li>
+        <li>subject_story->became trapped in a shifting contraption of dark archotechnology</li>
+        <li>subject_story->perfected the art of torture with the guidance of dark whispers</li>
+
+        <li>subject_gerund->adapting a nociosphere emitter</li>
+        <li>subject_gerund->implanting a nociosphere emitter into a human</li>
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef>
+    <defName>BlacksightDevice</defName>
+    <label>blacksight device</label>
+    <description>Modify noctolith sensors so that they can be implanted in a human, allowing them to partially enter the void.</description>
+    <tab>LTS_Anomaly</tab>
+    <prerequisites>
+      <li>DisruptorFlares</li>
+    </prerequisites>
+    <knowledgeCost>40</knowledgeCost>
+    <knowledgeCategory>Advanced</knowledgeCategory>
+    <researchViewX>6.50</researchViewX>
+    <researchViewY>1.30</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->blacksight</li>
+		
+		<li>subject_story->wandered a hell of jagged metal and felt at home</li>
+        <li>subject_story->assassinated an urbworld oligarch's entire family in a single night</li>
+        <li>subject_story->found a strange, evil device and was never seen again</li>
+
+        <li>subject_gerund->adapting noctolith sensors</li>
+        <li>subject_gerund->implanting noctolith sensors into a human</li>
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef>
+    <defName>MetalhorrorSymbiont</defName>
+    <label>metalhorror symbiosis</label>
+    <description>Modify a metalhorror seed so that it can be implanted in a human, enhancing their combative capabilities.</description>
+    <tab>LTS_Anomaly</tab>
+    <prerequisites>
+      <li>DisruptorFlares</li>
+    </prerequisites>
+    <knowledgeCost>30</knowledgeCost>
+    <knowledgeCategory>Advanced</knowledgeCategory>
+    <researchViewX>4.50</researchViewX>
+    <researchViewY>0.10</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->symbiosis</li>
+		
+		<li>subject_story->had archometalic parasites injected into POWs to learn how to enhance their soldiers</li>
+        <li>subject_story->knew that his friends and family had been replaced by monsters</li>
+        <li>subject_story->watched in horror as a creature cut it's way out of their body</li>
+
+        <li>subject_gerund->adapting a metalhorror seed</li>
+        <li>subject_gerund->implanting a metalhorror seed into a human</li>
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef>
+    <defName>HyperalkalaicArchites</defName>
+    <label>hyperalkalaic archites</label>
+    <description>Modify the hyperalkalaic archites lining a devourer's stomach so that they can be implanted in a human, protecting them from acid.</description>
+    <tab>LTS_Anomaly</tab>
+    <prerequisites>
+      <li>BioferriteShaping</li>
+    </prerequisites>
+    <knowledgeCost>30</knowledgeCost>
+    <knowledgeCategory>Advanced</knowledgeCategory>
+    <researchViewX>4.5</researchViewX>
+    <researchViewY>0.7</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->acid</li>
+		<li>subject->archites</li>
+		
+		<li>subject_story->wrote a book about an inventor who thought they had become immune to the monster haunting their town. they only prolonged their suffering</li>
+        <li>subject_story->documented the strange effects on those who choosed to tattoo themselves with archites</li>
+        <li>subject_story->was ordered to dissolve hundreds of human bodies</li>
+
+        <li>subject_gerund->adapting hyperalkalaic archites</li>
+        <li>subject_gerund->implanting hyperalkalaic archites into a human</li>
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef>
+    <defName>PsychicBeguiler</defName>
+    <label>psychic beguiler</label>
+    <description>Modify a golden cube so that it can be implanted in a human, granting them manipulative powers.</description>
+    <tab>LTS_Anomaly</tab>
+    <prerequisites>
+      <li>BioferriteShaping</li>
+    </prerequisites>
+    <knowledgeCost>40</knowledgeCost>
+    <knowledgeCategory>Advanced</knowledgeCategory>
+    <researchViewX>6.5</researchViewX>
+    <researchViewY>1.9</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->beauty</li>
+		<li>subject->cube</li>
+		
+		<li>subject_story->lived in constant fear after their righteous ruler was seduced by a beautiful traveller and convinced to behead hundreds for her pleasure</li>
+        <li>subject_story->stumbled upon a strange, cube worshiping cult in the depths of their urbworld hyperstructure</li>
+        <li>subject_story->achieved great political success through beguilment and seduction</li>
+
+        <li>subject_gerund->implanting a golden cube</li>
+        <li>subject_gerund->implanting a golden cube into a human</li>
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef>
+    <defName>HulkificationSurgery</defName>
+    <label>hulkification surgery</label>
+    <description>Perform a surgery that deforms a person, making them hideous and slow but incredibly strong.</description>
+    <tab>LTS_Anomaly</tab>
+    <prerequisites>
+      <li>BioferriteShaping</li>
+    </prerequisites>
+    <knowledgeCost>25</knowledgeCost>
+    <knowledgeCategory>Basic</knowledgeCategory>
+    <researchViewX>0.1</researchViewX>
+    <researchViewY>0.1</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->deformation</li>
+		<li>subject->mutation</li>
+		
+		<li>subject_story->deformed their body by injecting all manner of strange concoctions and materials while attempting to become their world's top athlete</li>
+        <li>subject_story->witnessed an inhumanly large but deformed soldier heroically carry their injured comrades to safety</li>
+        <li>subject_story->wondered what actually seperated humans and gorehulks</li>
+
+        <li>subject_gerund->performing surgeries</li>
+        <li>subject_gerund->enhancing bodies</li>
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef>
+    <defName>HyperAdrenalineGland</defName>
+    <label>hyper-adrenaline</label>
+    <description>Modify a hyper-adrenal gland so that it can be implanted in a human, granting them incredible speed and pain resistance when injured.</description>
+    <tab>LTS_Anomaly</tab>
+    <prerequisites>
+      <li>BioferriteShaping</li>
+    </prerequisites>
+    <knowledgeCost>30</knowledgeCost>
+    <knowledgeCategory>Advanced</knowledgeCategory>
+    <researchViewX>4.5</researchViewX>
+    <researchViewY>1.3</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->adrenaline</li>
+		
+		<li>subject_story->mutilated themselves by replacing parts of their body with animal equivalents using glitterworld surgery techniques</li>
+        <li>subject_story->was hunted by a pack of strange, unnatural beasts in the jungles of their home planet</li>
+        <li>subject_story->read a thesis on archo-biological organs</li>
+
+        <li>subject_gerund->implanting a hyper-adrenaline gland</li>
+        <li>subject_gerund->implanting a hyper-adrenaline gland into a human</li>
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef>
+    <defName>DefensiveImpaler</defName>
+    <label>retributive impaler</label>
+    <description>Modify gorehulk nervous systems so that it can be implanted in a human, granting them retractable bionic quills.</description>
+    <tab>LTS_Anomaly</tab>
+    <prerequisites>
+      <li>BioferriteShaping</li>
+    </prerequisites>
+    <knowledgeCost>30</knowledgeCost>
+    <knowledgeCategory>Advanced</knowledgeCategory>
+    <researchViewX>5.5</researchViewX>
+    <researchViewY>0.1</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->retribution</li>
+		<li>subject->impaling</li>
+		
+		<li>subject_story->loved their pet hedge-hog, and wondered if humans could reach such levels of perfection</li>
+        <li>subject_story->found the residents of their home villiage replaced with strange not-quite-humans</li>
+        <li>subject_story->wanted to never be hurt again</li>
+
+        <li>subject_gerund->implanting gorehulk nervous systems</li>
+        <li>subject_gerund->implanting gorehulk nervous systems into a human</li>
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef>
+    <defName>DeadlifeCoil</defName>
+    <label>deadlife coil</label>
+    <description>Modify deadlife dust present in a human, granting them a far more powerful shambler form.</description>
+    <tab>LTS_Anomaly</tab>
+    <prerequisites>
+      <li>DeadlifeDust</li>
+    </prerequisites>
+    <knowledgeCost>30</knowledgeCost>
+    <knowledgeCategory>Advanced</knowledgeCategory>
+    <researchViewX>5.5</researchViewX>
+    <researchViewY>0.7</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->retribution</li>
+		<li>subject->impaling</li>
+		
+		<li>subject_story->uncovered what they thought to be the secret to immortality inscribed upon a strange monolith on a deadworld</li>
+        <li>subject_story->desired an arky that would continue to fight for them, even after death</li>
+        <li>subject_story->discovered a collection of archotech made organs that did not match any known xenotype in a deep urbworld black market</li>
+
+        <li>subject_gerund->implanting gorehulk archo-DNA</li>
+        <li>subject_gerund->implanting gorehulk archo-DNA into a human</li>
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <!--<ResearchProjectDef>
+    <defName>NecroticCharge</defName>
+    <label>mortal collar</label>
+    <description>Modify necrotic archotechnology so that it can be implanted in a human, granting them brief glimpses into the mind of a machine god.</description>
+    <tab>LTS_Anomaly</tab>
+    <prerequisites>
+      <li>BioferriteShaping</li>
+    </prerequisites>
+    <knowledgeCost>30</knowledgeCost>
+    <knowledgeCategory>Advanced</knowledgeCategory>
+    <researchViewX>4.5</researchViewX>
+    <researchViewY>3.1</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->death</li>
+		<li>subject->impossible knowledge</li>
+		
+		<li>subject_story->read a story about a priest who gleamed otherworldy knowledge between their death and resussitation</li>
+        <li>subject_story->endured the harsh, deadly and grotesque initiation rituals to join the cult of horax</li>
+        <li>subject_story->sought the knowledge hidden within death, and butchered many of their followers to find it</li>
+
+        <li>subject_gerund->implanting necrotic archotechnology</li>
+        <li>subject_gerund->implanting necrotic archotechnology into a human</li>
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>-->
+  
+  <ResearchProjectDef>
+    <defName>SlayersCollar</defName>
+    <label>slayer's collar</label>
+    <description>Modify necrotic archotechnology so that it can be implanted in a human, letting them to cheat death by causing it.</description>
+    <tab>LTS_Anomaly</tab>
+    <prerequisites>
+      <li>BioferriteShaping</li>
+    </prerequisites>
+    <knowledgeCost>30</knowledgeCost>
+    <knowledgeCategory>Advanced</knowledgeCategory>
+    <researchViewX>5.5</researchViewX>
+    <researchViewY>1.3</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->death</li>
+		<li>subject->immortality</li>
+		
+		<li>subject_story->read a story about a hero who was corrupted by their own unending bloodlust</li>
+        <li>subject_story->endured the harsh, deadly and grotesque initiation rituals to join the cult of horax</li>
+        <li>subject_story->tracked down and shot a serial killer over and over, only for them to reappear later</li>
+
+        <li>subject_gerund->implanting necrotic archotechnology</li>
+        <li>subject_gerund->implanting necrotic archotechnology into a human</li>
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef>
+    <defName>StalkerizingSurgery</defName>
+    <label>emacification surgery</label>
+    <description>Perform a surgery that deforms a person, making them disturbingly thin and brittle but inhumanly fast.</description>
+    <tab>LTS_Anomaly</tab>
+    <prerequisites>
+      <li>BioferriteShaping</li>
+    </prerequisites>
+    <knowledgeCost>25</knowledgeCost>
+    <knowledgeCategory>Basic</knowledgeCategory>
+    <researchViewX>0.1</researchViewX>
+    <researchViewY>0.7</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->deformation</li>
+		<li>subject->mutation</li>
+		
+		<li>subject_story->deformed their body by injecting all manner of strange concoctions and materials while attempting to become their world's top athlete</li>
+        <li>subject_story->wondered just how much of a human body could be removed without reducing it's effectiveness</li>
+        <li>subject_story->had themself surgically altered to disguise themself among a tribe of mutated humanoids</li>
+
+        <li>subject_gerund->performing surgeries</li>
+        <li>subject_gerund->enhancing bodies</li>
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef>
+    <defName>NullificationLobotomy</defName>
+    <label>nullification lobotomy</label>
+    <description>Perform a surgery that lobotomizes a person, rendering them deaf to psychic phenomena</description>
+    <tab>LTS_Anomaly</tab>
+    <prerequisites>
+      <li>BioferriteShaping</li>
+    </prerequisites>
+    <knowledgeCost>35</knowledgeCost>
+    <knowledgeCategory>Basic</knowledgeCategory>
+    <researchViewX>1.1</researchViewX>
+    <researchViewY>0.1</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->lobotomy</li>
+		
+		<li>subject_story->deformed their body by injecting all manner of strange concoctions and materials while attempting to become their world's top athlete</li>
+        <li>subject_story->witnessed an inhumanly large but deformed soldier heroically carry their injured comrades to safety</li>
+        <li>subject_story->wondered what actually seperated humans and gorehulks</li>
+
+        <li>subject_gerund->performing lobotomies</li>
+        <li>subject_gerund->excising brain tissue</li>
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef>
+    <defName>DroneLobotomy</defName>
+    <label>sangfroidian lobotomy</label>
+    <description>Perform a surgery that lobotomizes a person, rendering them unable to feel the full range of human emotion, while crippling their will to learn.</description>
+    <tab>LTS_Anomaly</tab>
+    <prerequisites>
+      <li>BioferriteShaping</li>
+    </prerequisites>
+    <knowledgeCost>50</knowledgeCost>
+    <knowledgeCategory>Advanced</knowledgeCategory>
+    <researchViewX>2.1</researchViewX>
+    <researchViewY>0.1</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->lobotomy</li>
+		
+		<li>subject_story->made a fortune lobotomizing the work force of an urbworld megacorporation</li>
+        <li>subject_story->decided to make a world where no one would ever be sad</li>
+        <li>subject_story->graduated their neuroscience course full of new ideas</li>
+
+        <li>subject_gerund->performing lobotomies</li>
+        <li>subject_gerund->excising brain tissue</li>
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <!--<ResearchProjectDef>
+    <defName>PsychicSustainer</defName>
+    <label>psychic sustainer</label>
+    <description>Modify archotechnology so that it can be implanted in a human, letting them access the ambient psychic field of a distant archotech.</description>
+    <tab>LTS_Anomaly</tab>
+    <prerequisites>
+      <li>BioferriteShaping</li>
+    </prerequisites>
+    <knowledgeCost>30</knowledgeCost>
+    <knowledgeCategory>Advanced</knowledgeCategory>
+    <researchViewX>5.5</researchViewX>
+    <researchViewY>1.9</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->meditation</li>
+		
+		<li>subject_story->discovered the ruins of an ancient cult deep within a jungle world, inhabited only by statues knelt in prayer</li>
+        <li>subject_story->descended into madness while researching psychic fields</li>
+        <li>subject_story->was captured by a gruesom blood cult who's members never ate or slept</li>
+
+        <li>subject_gerund->implanting dark archotechnology</li>
+        <li>subject_gerund->implanting dark archotechnology into a human</li>
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>-->
+  
+  <ResearchProjectDef>
+    <defName>PsychicSustainer</defName>
+    <label>occultist implants</label>
+    <description>Modify archotechnology so that it can be implanted in a human, enhancing their unnatural powers.</description>
+    <tab>LTS_Anomaly</tab>
+    <prerequisites>
+      <li>BioferriteShaping</li>
+    </prerequisites>
+    <knowledgeCost>50</knowledgeCost>
+    <knowledgeCategory>Advanced</knowledgeCategory>
+    <researchViewX>5.50</researchViewX>
+    <researchViewY>5.70</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->meditation</li>
+		
+		<li>subject_story->discovered the ruins of an ancient cult deep within a jungle world, inhabited only by statues knelt in prayer</li>
+        <li>subject_story->descended into madness while researching psychic fields</li>
+        <li>subject_story->was captured by a gruesom blood cult who's members never ate or slept</li>
+
+        <li>subject_gerund->implanting dark archotechnology</li>
+        <li>subject_gerund->implanting dark archotechnology into a human</li>
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+  
+  <!---->
+
+</Defs>

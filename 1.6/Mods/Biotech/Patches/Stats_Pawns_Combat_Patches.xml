@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+	<Operation Class="PatchOperationSequence">
+	  <operations>
+	    <li Class="PatchOperationAdd" MayRequire="ludeon.rimworld.biotech,Mlie.XNDTurretExtensions">
+		  <xpath>/Defs/StatDef[defName="ShootingAccuracyPawn"]/parts</xpath>
+		  <value>
+			  <li Class="StatPart_OverseerStatOffset">
+				<stat>ShootingAccuracyPawnOffsetMech</stat>
+				<label>Offset from mechanitor</label>
+			  </li>
+		  </value>
+		</li>
+		<li Class="PatchOperationAdd" MayRequire="ludeon.rimworld.biotech,Mlie.XNDTurretExtensions">
+		  <xpath>/Defs/StatDef[defName="AimingDelayFactor"]/parts</xpath>
+		  <value>
+			  <li Class="StatPart_OverseerStatOffset">
+				<stat>AimingDelayFactorOffsetMech</stat>
+				<label>Offset from mechanitor</label>
+			  </li>
+		  </value>
+		</li>
+		<li Class="PatchOperationAdd" MayRequire="ludeon.rimworld.biotech,Mlie.XNDTurretExtensions">
+		  <xpath>/Defs/StatDef[defName="MeleeHitChance"]/parts</xpath>
+		  <value>
+			  <li Class="StatPart_OverseerStatOffset">
+				<stat>MeleeHitChanceOffsetMech</stat>
+				<label>Offset from mechanitor</label>
+			  </li>
+		  </value>
+		</li>
+		<li Class="PatchOperationAdd" MayRequire="ludeon.rimworld.biotech,Mlie.XNDTurretExtensions">
+		  <xpath>/Defs/StatDef[defName="MeleeDodgeChance"]</xpath>
+		  <value>
+			<parts>
+			  <li Class="StatPart_OverseerStatOffset">
+				<stat>MeleeDodgeChanceOffsetMech</stat>
+				<label>Offset from mechanitor</label>
+			  </li>
+			</parts>
+		  </value>
+		</li>
+	  </operations>
+	</Operation>
+</Patch>

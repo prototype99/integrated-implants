@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  
+  <!--archotech--><!--ear, heart, jaw, spine, stomach? lung?? kidney?? liver??-->
+  
+  <!-- Archotech ear -->
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>LTS_ArchotechEar</defName>
+    <label>archotech ear</label>
+    <labelNoun>an archotech ear</labelNoun>
+    <description>An installed archotech ear. It perceives infrasound and ultrasound frequencies and is sensitive enough to make out a whispered conversation across a construction site. Its internal workings are a mystery to human minds.</description>
+    <descriptionHyperlinks><ThingDef>LTS_ArchotechEar</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>LTS_ArchotechEar</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.50</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+  </HediffDef>
+
+  <ThingDef ParentName="BodyPartArchotechBase">
+    <defName>LTS_ArchotechEar</defName>
+    <label>archotech ear</label>
+    <description>An artificial ear built by an archotech. It perceives infrasound and ultrasound frequencies and is sensitive enough to make out a whispered conversation across a construction site. Its internal workings are a mystery to human minds.</description>
+    <descriptionHyperlinks><RecipeDef>InstallLTS_ArchotechEar</RecipeDef></descriptionHyperlinks>
+    <statBases>
+      <MarketValue>2800</MarketValue>
+      <Mass>0.3</Mass>
+    </statBases>
+    <thingSetMakerTags>
+      <li>RewardStandardCore</li>
+    </thingSetMakerTags>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallBodyPartArtificialBase">
+    <defName>InstallLTS_ArchotechEar</defName>
+    <label>install archotech ear</label>
+    <description>Install an archotech ear.</description>
+    <descriptionHyperlinks>
+      <ThingDef>LTS_ArchotechEar</ThingDef>
+      <HediffDef>LTS_ArchotechEar</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing archotech ear.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>LTS_ArchotechEar</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>LTS_ArchotechEar</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Ear</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LTS_ArchotechEar</addsHediff>
+  </RecipeDef>
+  
+  <!-- Archotech heart -->
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>LTS_ArchotechHeart</defName>
+    <label>archotech heart</label>
+    <labelNoun>an archotech heart</labelNoun>
+    <description>An installed archotech heart. It looks and feels like natural flesh, but can somehow pump far more blood throughout the body without puttin additional strain on the cardiovascular system. Its internal workings are a mystery to human minds.</description>
+    <descriptionHyperlinks><ThingDef>LTS_ArchotechHeart</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>LTS_ArchotechHeart</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.50</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+  </HediffDef>
+
+  <ThingDef ParentName="BodyPartArchotechBase">
+    <defName>LTS_ArchotechHeart</defName>
+    <label>archotech heart</label>
+    <description>An artificial heart built by an archotech. It looks and feels like natural flesh, but can somehow pump far more blood throughout the body without puttin additional strain on the cardiovascular system. Its internal workings are a mystery to human minds.</description>
+    <descriptionHyperlinks><RecipeDef>InstallLTS_ArchotechHeart</RecipeDef></descriptionHyperlinks>
+    <statBases>
+      <MarketValue>2800</MarketValue>
+      <Mass>0.3</Mass>
+    </statBases>
+    <thingSetMakerTags>
+      <li>RewardStandardCore</li>
+    </thingSetMakerTags>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallBodyPartArtificialBase">
+    <defName>InstallLTS_ArchotechHeart</defName>
+    <label>install archotech heart</label>
+    <description>Install an archotech heart.</description>
+    <descriptionHyperlinks>
+      <ThingDef>LTS_ArchotechHeart</ThingDef>
+      <HediffDef>LTS_ArchotechHeart</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing archotech heart.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>LTS_ArchotechHeart</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>LTS_ArchotechHeart</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Heart</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LTS_ArchotechHeart</addsHediff>
+  </RecipeDef>
+  
+  <!-- Archotech jaw -->
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>LTS_ArchotechJaw</defName>
+    <label>archotech jaw</label>
+    <labelNoun>an archotech jaw</labelNoun>
+    <description>An installed archotech jaw. It looks and feels like natural flesh, but it's harder to damage than plasteel and is strong enough to crush steel. Its internal workings are a mystery to human minds.</description>
+    <descriptionHyperlinks><ThingDef>LTS_ArchotechJaw</ThingDef></descriptionHyperlinks>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>teeth</label>
+            <capacities>
+              <li>Bite</li>
+            </capacities>
+            <power>14</power>
+            <cooldownTime>2</cooldownTime>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<spawnThingOnRemoved>LTS_ArchotechJaw</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.50</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+  </HediffDef>
+
+  <ThingDef ParentName="BodyPartArchotechBase">
+    <defName>LTS_ArchotechJaw</defName>
+    <label>archotech jaw</label>
+    <description>An artificial jaw built by an archotech. It looks and feels like natural flesh, but it's harder to damage than plasteel and is strong enough to crush steel. Its internal workings are a mystery to human minds.</description>
+    <descriptionHyperlinks><RecipeDef>InstallLTS_ArchotechJaw</RecipeDef></descriptionHyperlinks>
+    <statBases>
+      <MarketValue>2800</MarketValue>
+      <Mass>0.3</Mass>
+    </statBases>
+    <thingSetMakerTags>
+      <li>RewardStandardCore</li>
+    </thingSetMakerTags>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallBodyPartArtificialBase">
+    <defName>InstallLTS_ArchotechJaw</defName>
+    <label>install archotech jaw</label>
+    <description>Install an archotech jaw.</description>
+    <descriptionHyperlinks>
+      <ThingDef>LTS_ArchotechJaw</ThingDef>
+      <HediffDef>LTS_ArchotechJaw</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing archotech jaw.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>LTS_ArchotechJaw</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>LTS_ArchotechJaw</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Jaw</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LTS_ArchotechJaw</addsHediff>
+  </RecipeDef>
+  
+  <!-- Archotech spine -->
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>LTS_ArchotechSpine</defName>
+    <label>archotech spine</label>
+    <labelNoun>an archotech spine</labelNoun>
+    <description>An installed archotech spine. It looks and feels like natural bone, but can hold the weight of most cars, and it's harder to damage than plasteel. Its internal workings are a mystery to human minds.</description>
+    <descriptionHyperlinks><ThingDef>LTS_ArchotechSpine</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>LTS_ArchotechSpine</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.50</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+  </HediffDef>
+
+  <ThingDef ParentName="BodyPartArchotechBase">
+    <defName>LTS_ArchotechSpine</defName>
+    <label>archotech spine</label>
+    <description>An artificial spine built by an archotech. It looks and feels like natural bone, but can hold the weight of most cars, and it's harder to damage than plasteel. Its internal workings are a mystery to human minds.</description>
+    <descriptionHyperlinks><RecipeDef>InstallLTS_ArchotechSpine</RecipeDef></descriptionHyperlinks>
+    <statBases>
+      <MarketValue>2800</MarketValue>
+      <Mass>0.3</Mass>
+    </statBases>
+    <thingSetMakerTags>
+      <li>RewardStandardCore</li>
+    </thingSetMakerTags>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallBodyPartArtificialBase">
+    <defName>InstallLTS_ArchotechSpine</defName>
+    <label>install archotech spine</label>
+    <description>Install an archotech spine.</description>
+    <descriptionHyperlinks>
+      <ThingDef>LTS_ArchotechSpine</ThingDef>
+      <HediffDef>LTS_ArchotechSpine</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing archotech spine.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>LTS_ArchotechSpine</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>LTS_ArchotechSpine</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Spine</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LTS_ArchotechSpine</addsHediff>
+  </RecipeDef>
+  
+</Defs>

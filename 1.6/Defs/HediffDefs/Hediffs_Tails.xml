@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--ScorpionTail-->
+  
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="ludeon.rimworld.royalty">
+    <defName>LTS_ScorpionTail</defName>
+    <label>venom tail</label>
+    <labelNoun>a venom tail</labelNoun>
+    <description>An installed venom tail.</description>
+    <descriptionHyperlinks><ThingDef>LTS_ScorpionTail</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>LTS_ScorpionTail</spawnThingOnRemoved>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>toxic stab</label>
+            <capacities>
+              <li>StabToxic</li>
+            </capacities>
+            <power>22</power>
+            <armorPenetration>0.38</armorPenetration>
+            <cooldownTime>2.6</cooldownTime>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+            <soundMeleeHit>MeleeHit_BionicSlash</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicSlash</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<renderNodeProperties>
+      <li>
+        <workerClass>PawnRenderNodeWorker_AttachmentBody</workerClass>
+        <texPath>Things/Pawn/Attachments/Tails/VenomTail/VenomTail</texPath>
+        <overrideMeshSize>(1, 1)</overrideMeshSize>
+		<drawSize>0.8,0.8</drawSize>
+        <parentTagDef>Body</parentTagDef>
+        <drawData>
+          <scaleOffsetByBodySize>true</scaleOffsetByBodySize>
+          <defaultData>
+            <layer>-2</layer>
+          </defaultData>
+          <dataNorth>
+            <offset>(0, 0, -0)</offset>
+            <layer>90</layer>
+          </dataNorth>
+          <dataSouth>
+            <offset>(-0, 0, -0)</offset>
+          </dataSouth>
+          <dataEast>
+            <offset>(-0.45, 0, -0)</offset>
+          </dataEast>
+          <dataWest>
+            <offset>(0.45, 0, -0)</offset>
+          </dataWest>
+        </drawData>
+      </li>
+    </renderNodeProperties>
+	<duplicationAllowed>false</duplicationAllowed>
+	<tags><li>LTS_BionicTail</li></tags>
+  </HediffDef>
+  
+  <ThingDef ParentName="BodyPartBionicBase" MayRequire="ludeon.rimworld.royalty">
+    <defName>LTS_ScorpionTail</defName>
+    <label>venom tail</label>
+    <description>An advanced artificial tail. Silenced mini-servos give great strength, while a biogel nerve-extension spliced into the tailbone gives exquisit control. The user can stab the stinger into their enemies and inject venom into the wound.</description>
+    <descriptionHyperlinks><RecipeDef>LTS_InstallScorpionTail</RecipeDef></descriptionHyperlinks>
+    <thingSetMakerTags><li>RewardStandardLowFreq</li></thingSetMakerTags>
+    <costList>
+      <Plasteel>30</Plasteel>
+      <ComponentSpacer>5</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites Inherit="False"><li>I_BionicTails</li><li>VenomSynthesis</li></researchPrerequisites>
+	  <researchPrerequisite Inherit="False"></researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
+  
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="ludeon.rimworld.royalty">
+    <defName>LTS_InstallScorpionTail</defName>
+    <label>install venom tail</label>
+    <description>Install a venom tail.</description>
+    <descriptionHyperlinks>
+      <ThingDef>LTS_ScorpionTail</ThingDef>
+      <HediffDef>LTS_ScorpionTail</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing venom tail.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>LTS_ScorpionTail</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>LTS_ScorpionTail</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LTS_ScorpionTail</addsHediff>
+	<incompatibleWithHediffTags><li>LTS_BionicTail</li></incompatibleWithHediffTags>
+	<!--<modExtensions>
+      <li Class="LTS_Implants.LTS_IModExtension">
+		<LTS_Genes><li>Tail_Furry</li><li>Tail_Smooth</li></LTS_Genes>
+		<LTS_GenePreventsInstall>true</LTS_GenePreventsInstall>
+	  </li>
+    </modExtensions>
+	<workerClass>LTS_Implants.Recipe_InstallImplantNeedingGene</workerClass>-->
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="ludeon.rimworld.royalty">
+    <defName>LTS_RemoveScorpionTail</defName>
+    <label>remove venom tail</label>
+    <description>Remove venom tail.</description>
+    <descriptionHyperlinks>
+      <ThingDef>LTS_ScorpionTail</ThingDef>
+      <HediffDef>LTS_ScorpionTail</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing venom tail.</jobString>
+    <removesHediff>LTS_ScorpionTail</removesHediff>
+  </RecipeDef>
+  
+  <!--Bionic Tail-->
+  
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>LTS_BionicTail</defName>
+    <label>bionic tail</label>
+    <labelNoun>a bionic tail</labelNoun>
+    <description>An installed bionic tail.</description>
+    <descriptionHyperlinks><ThingDef>LTS_BionicTail</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>LTS_BionicTail</spawnThingOnRemoved>
+	
+	<stages>
+	  <li>
+		<statFactors>
+		  <MeleeDodgeChance>1.2</MeleeDodgeChance>
+		</statFactors>
+		<capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>0.1</offset>
+          </li>
+		  <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.1</offset>
+			
+          </li>
+        </capMods>
+      </li>
+    </stages>
+	
+	<renderNodeProperties>
+      <li>
+        <workerClass>PawnRenderNodeWorker_AttachmentBody</workerClass>
+		<subworkerClasses><li>LTS_Implants.LTS_PawnRenderSubWorker_ChangeColourToApparel</li></subworkerClasses>
+        <texPath>Things/Pawn/Attachments/Tails/BionicTail</texPath>
+        <overrideMeshSize>(1, 1)</overrideMeshSize>
+		<drawSize>1,1</drawSize>
+        <parentTagDef>Body</parentTagDef>
+        <drawData>
+          <scaleOffsetByBodySize>true</scaleOffsetByBodySize>
+          <defaultData>
+            <layer>-2</layer>
+          </defaultData>
+          <dataNorth>
+            <offset>(0, 0, -0.4)</offset>
+            <layer>90</layer>
+          </dataNorth>
+          <dataSouth>
+            <offset>(-0, 0, -0.2)</offset>
+          </dataSouth>
+          <dataEast>
+            <offset>(-0.45, 0, -0.2)</offset>
+          </dataEast>
+          <dataWest>
+            <offset>(0.45, 0, -0.2)</offset>
+          </dataWest>
+        </drawData>
+		<tagDef>LTS_ColourableRenderNode</tagDef>
+      </li>
+    </renderNodeProperties>
+	<comps>
+	  <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>bionic tail</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>18</power>
+            <cooldownTime>2.5</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+	<duplicationAllowed>false</duplicationAllowed>
+	<tags><li>LTS_BionicTail</li></tags>
+  </HediffDef>
+  
+  <ThingDef ParentName="BodyPartBionicBase">
+    <defName>LTS_BionicTail</defName>
+    <label>bionic tail</label>
+    <description>An advanced artificial tail. Silenced mini-servos give great strength, while a biogel nerve-extension on the Coccyx gives exquisit control.</description>
+    <descriptionHyperlinks><RecipeDef>LTS_InstallBionicTail</RecipeDef></descriptionHyperlinks>
+    <thingSetMakerTags><li>RewardStandardLowFreq</li></thingSetMakerTags>
+    <costList>
+      <Plasteel>30</Plasteel>
+      <ComponentSpacer>5</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+	  <researchPrerequisite>I_BionicTails</researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
+  
+  <RecipeDef ParentName="SurgeryInstallImplantBase">
+    <defName>LTS_InstallBionicTail</defName>
+    <label>install bionic tail</label>
+    <description>Install a bionic tail.</description>
+    <descriptionHyperlinks>
+      <ThingDef>LTS_BionicTail</ThingDef>
+      <HediffDef>LTS_BionicTail</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing bionic tail.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>LTS_BionicTail</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>LTS_BionicTail</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LTS_BionicTail</addsHediff>
+	<incompatibleWithHediffTags><li>LTS_BionicTail</li></incompatibleWithHediffTags>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>LTS_RemoveBionicTail</defName>
+    <label>remove bionic tail</label>
+    <description>Remove bionic tail.</description>
+    <descriptionHyperlinks>
+      <ThingDef>LTS_BionicTail</ThingDef>
+      <HediffDef>LTS_BionicTail</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing bionic tail.</jobString>
+    <removesHediff>LTS_BionicTail</removesHediff>
+  </RecipeDef>
+  
+  <!--Manipulator Tail-->
+  
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>LTS_ManipulationTail</defName>
+    <label>claw tail</label>
+    <labelNoun>a claw tail</labelNoun>
+    <description>An installed claw tail.</description>
+    <descriptionHyperlinks><ThingDef>LTS_ManipulationTail</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>LTS_ManipulationTail</spawnThingOnRemoved>
+	<stages>
+	  <li>
+		<capMods>
+		  <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.25</offset>
+          </li>
+        </capMods>
+		<statOffsets>
+          <CarryingCapacity>25</CarryingCapacity>
+		  <VEF_MassCarryCapacity MayRequire="oskarpotocki.vanillafactionsexpanded.core">25</VEF_MassCarryCapacity>
+        </statOffsets>
+      </li>
+    </stages>
+	<renderNodeProperties>
+      <li>
+        <workerClass>PawnRenderNodeWorker_AttachmentBody</workerClass>
+        <texPath>Things/Pawn/Attachments/Tails/ManipulationTail</texPath>
+        <overrideMeshSize>(1, 1)</overrideMeshSize>
+		<drawSize>1,1</drawSize>
+        <parentTagDef>Body</parentTagDef>
+        <drawData>
+          <scaleOffsetByBodySize>true</scaleOffsetByBodySize>
+          <defaultData>
+            <layer>-2</layer>
+          </defaultData>
+          <dataNorth>
+            <offset>(0, 0, -0)</offset>
+            <layer>90</layer>
+          </dataNorth>
+          <dataSouth>
+            <offset>(-0, 0, -0)</offset>
+          </dataSouth>
+          <dataEast>
+            <offset>(-0.45, 0, -0)</offset>
+          </dataEast>
+          <dataWest>
+            <offset>(0.45, 0, -0)</offset>
+          </dataWest>
+        </drawData>
+      </li>
+    </renderNodeProperties>
+	<comps>
+    </comps>
+	<duplicationAllowed>false</duplicationAllowed>
+	<tags><li>LTS_BionicTail</li></tags>
+  </HediffDef>
+  
+  <ThingDef ParentName="BodyPartBionicBase">
+    <defName>LTS_ManipulationTail</defName>
+    <label>claw tail</label>
+    <description>An advanced artificial tail. Silenced mini-servos give great strength, while a biogel nerve-extension on the Coccyx gives exquisit control. It's extended support structures and enhanced mini-servos give the user unrivaled versatility when it comes to carying and moving objects.</description>
+    <descriptionHyperlinks><RecipeDef>LTS_InstallManipulationTail</RecipeDef></descriptionHyperlinks>
+    <thingSetMakerTags><li>RewardStandardLowFreq</li></thingSetMakerTags>
+    <costList>
+      <Plasteel>30</Plasteel>
+      <ComponentSpacer>5</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+	  <researchPrerequisite>I_BionicTails</researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
+  
+  <RecipeDef ParentName="SurgeryInstallImplantBase">
+    <defName>LTS_InstallManipulationTail</defName>
+    <label>install claw tail</label>
+    <description>Install a claw tail.</description>
+    <descriptionHyperlinks>
+      <ThingDef>LTS_ManipulationTail</ThingDef>
+      <HediffDef>LTS_ManipulationTail</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing claw tail.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>LTS_ManipulationTail</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>LTS_ManipulationTail</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LTS_ManipulationTail</addsHediff>
+	<incompatibleWithHediffTags><li>LTS_BionicTail</li></incompatibleWithHediffTags>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+    <defName>LTS_RemoveManipulationTail</defName>
+    <label>remove claw tail</label>
+    <description>Remove claw tail.</description>
+    <descriptionHyperlinks>
+      <ThingDef>LTS_ManipulationTail</ThingDef>
+      <HediffDef>LTS_ManipulationTail</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing claw tail.</jobString>
+    <removesHediff>LTS_ManipulationTail</removesHediff>
+  </RecipeDef>
+  
+  <!--Lasher Tail (slash)-->
+  <!--Fluffy Tail (warmth, little speed)-->
+  
+  
+  
+</Defs>

@@ -1,0 +1,434 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+<!-- Arasaka corp (continued)--> 
+<!-- AraMantisBlade (left)-->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="Dell.ArasakaCorporation">
+    <defName>LeftExtraAraMantisBlade</defName>
+    <label>extra Arasaka mantis blade (left)</label>
+    <labelNoun>an extra Arasaka mantis blade (left)</labelNoun>
+    <description>An installed extra Arasaka mantis blade. \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>Arasaka_Mantis_AC</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>Arasaka_Mantis_AC</spawnThingOnRemoved>
+	 	<comps>
+			<li Class="HediffCompProperties_VerbGiver">
+				<tools>
+					<li>
+						<label>mantis blade</label>
+						<capacities>
+							<li>Cut</li>
+						</capacities>
+						<power>30</power>
+						<cooldownTime>1.2</cooldownTime>
+						<soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+						<soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+					</li>
+				</tools>
+			</li>
+		</comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <statOffsets>
+			<MeleeDPS>-0.30</MeleeDPS>
+			<MeleeHitChance>-0.30</MeleeHitChance>
+			<MeleeDodgeChance>-0.30</MeleeDodgeChance>
+			<IncomingDamageFactor>0.1</IncomingDamageFactor>
+		</statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statOffsets>
+			<MeleeDPS>-0.15</MeleeDPS>
+			<MeleeHitChance>-0.15</MeleeHitChance>
+			<MeleeDodgeChance>-0.15</MeleeDodgeChance>
+			<IncomingDamageFactor>0.05</IncomingDamageFactor>
+		</statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+		<statOffsets>
+			<MeleeDPS>0.15</MeleeDPS>
+			<MeleeHitChance>0.15</MeleeHitChance>
+			<MeleeDodgeChance>0.15</MeleeDodgeChance>
+			<IncomingDamageFactor>-0.05</IncomingDamageFactor>
+		</statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statOffsets>
+			<MeleeDPS>0.30</MeleeDPS>
+			<MeleeHitChance>0.30</MeleeHitChance>
+			<MeleeDodgeChance>0.30</MeleeDodgeChance>
+			<IncomingDamageFactor>-0.1</IncomingDamageFactor>
+		</statOffsets>
+      </li>
+    </stages>
+	<tags><li>ExtraLeftArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="Dell.ArasakaCorporation">
+    <defName>InstallLeftExtraAraMantisBlade</defName>
+    <label>install extra Arasaka mantis blade (left)</label>
+    <description>Install an extra Arasaka mantis blade (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>Arasaka_Mantis_AC</ThingDef>
+      <HediffDef>LeftExtraAraMantisBlade</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Install an extra Arasaka mantis blade (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Arasaka_Mantis_AC</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Arasaka_Mantis_AC</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraAraMantisBlade</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraLeftArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="Dell.ArasakaCorporation">
+    <defName>RemoveLeftExtraAraMantisBlade</defName>
+    <label>remove extra Arasaka mantis blade (left)</label>
+    <description>Remove extra Arasaka mantis blade (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>Arasaka_Mantis_AC</ThingDef>
+      <HediffDef>LeftExtraAraMantisBlade</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Arasaka mantis blade (left).</jobString>
+    <removesHediff>LeftExtraAraMantisBlade</removesHediff>
+  </RecipeDef>
+  
+  <!-- right -->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="Dell.ArasakaCorporation">
+    <defName>RightExtraAraMantisBlade</defName>
+    <label>extra Arasaka mantis blade (right)</label>
+    <labelNoun>an extra Arasaka mantis blade (right)</labelNoun>
+    <description>An installed extra Hellclaw Arm \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>Arasaka_Mantis_AC</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>Arasaka_Mantis_AC</spawnThingOnRemoved>
+	 <comps>
+			<li Class="HediffCompProperties_VerbGiver">
+				<tools>
+					<li>
+						<label>mantis blade</label>
+						<capacities>
+							<li>Cut</li>
+						</capacities>
+						<power>30</power>
+						<cooldownTime>1.2</cooldownTime>
+						<soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+						<soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+					</li>
+				</tools>
+			</li>
+		</comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <statOffsets>
+			<MeleeDPS>-0.30</MeleeDPS>
+			<MeleeHitChance>-0.30</MeleeHitChance>
+			<MeleeDodgeChance>-0.30</MeleeDodgeChance>
+			<IncomingDamageFactor>0.1</IncomingDamageFactor>
+		</statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statOffsets>
+			<MeleeDPS>-0.15</MeleeDPS>
+			<MeleeHitChance>-0.15</MeleeHitChance>
+			<MeleeDodgeChance>-0.15</MeleeDodgeChance>
+			<IncomingDamageFactor>0.05</IncomingDamageFactor>
+		</statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+		<statOffsets>
+			<MeleeDPS>0.15</MeleeDPS>
+			<MeleeHitChance>0.15</MeleeHitChance>
+			<MeleeDodgeChance>0.15</MeleeDodgeChance>
+			<IncomingDamageFactor>-0.05</IncomingDamageFactor>
+		</statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statOffsets>
+			<MeleeDPS>0.30</MeleeDPS>
+			<MeleeHitChance>0.30</MeleeHitChance>
+			<MeleeDodgeChance>0.30</MeleeDodgeChance>
+			<IncomingDamageFactor>-0.1</IncomingDamageFactor>
+		</statOffsets>
+      </li>
+    </stages>
+	<tags><li>ExtraRightArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="Dell.ArasakaCorporation">
+    <defName>InstallRightExtraAraMantisBlade</defName>
+    <label>install extra Arasaka mantis blade (right)</label>
+    <description>Install an extra Arasaka mantis blade (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>Arasaka_Mantis_AC</ThingDef>
+      <HediffDef>RightExtraAraMantisBlade</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra Arasaka mantis blade (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Arasaka_Mantis_AC</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Arasaka_Mantis_AC</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraAraMantisBlade</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraRightArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="Dell.ArasakaCorporation">
+    <defName>RemoveRightExtraAraMantisBlade</defName>
+    <label>remove extra Arasaka mantis blade (right)</label>
+    <description>Remove extra Arasaka mantis blade (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>Arasaka_Mantis_AC</ThingDef>
+      <HediffDef>RightExtraAraMantisBlade</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Arasaka mantis blade (right).</jobString>
+    <removesHediff>RightExtraAraMantisBlade</removesHediff>
+  </RecipeDef>
+
+<!-- AraArm (left)-->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="Dell.ArasakaCorporation">
+    <defName>LeftExtraAraArm</defName>
+    <label>extra Arasaka cyber arm (left)</label>
+    <labelNoun>an extra Arasaka cyber arm (left)</labelNoun>
+    <description>An installed extra Arasaka cyber arm. \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>Arasaka_Arm_AC</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>Arasaka_Arm_AC</spawnThingOnRemoved>
+	 	<comps>
+			<li Class="HediffCompProperties_VerbGiver">
+				<tools>
+					<li>
+						<label>fist</label>
+						<capacities>
+							<li>Blunt</li>
+						</capacities>
+						<power>13</power>
+						<cooldownTime>1.8</cooldownTime>
+						<soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+						<soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+					</li>
+				</tools>
+			</li>
+		</comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <statOffsets>
+			<IncomingDamageFactor>0.1</IncomingDamageFactor>
+		</statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statOffsets>
+			<IncomingDamageFactor>0.05</IncomingDamageFactor>
+		</statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+		<statOffsets>
+			<IncomingDamageFactor>-0.05</IncomingDamageFactor>
+		</statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statOffsets>
+			<IncomingDamageFactor>-0.1</IncomingDamageFactor>
+		</statOffsets>
+      </li>
+    </stages>
+	<tags><li>ExtraLeftArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="Dell.ArasakaCorporation">
+    <defName>InstallLeftExtraAraArm</defName>
+    <label>install extra Arasaka cyber arm (left)</label>
+    <description>Install an extra Arasaka cyber arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>Arasaka_Arm_AC</ThingDef>
+      <HediffDef>LeftExtraAraArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Install an extra Arasaka cyber arm (left).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Arasaka_Arm_AC</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Arasaka_Arm_AC</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>LeftExtraAraArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraLeftArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="Dell.ArasakaCorporation">
+    <defName>RemoveLeftExtraAraArm</defName>
+    <label>remove extra Arasaka cyber arm (left)</label>
+    <description>Remove extra Arasaka cyber arm (left).</description>
+    <descriptionHyperlinks>
+      <ThingDef>Arasaka_Arm_AC</ThingDef>
+      <HediffDef>LeftExtraAraArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Arasaka cyber arm (left).</jobString>
+    <removesHediff>LeftExtraAraArm</removesHediff>
+  </RecipeDef>
+  
+  <!-- right -->
+
+   <HediffDef ParentName="ImplantAdaptableHediffBase" MayRequire="Dell.ArasakaCorporation">
+    <defName>RightExtraAraArm</defName>
+    <label>extra Arasaka cyber arm (right)</label>
+    <labelNoun>an extra Arasaka cyber arm (right)</labelNoun>
+    <description>An installed extra Hellclaw Arm \n\nAs humans tend to lack experience using more than 2 arms, extra limbs start off as more of a hinderence than anything. They will incrementally improve over time. It takes up to a year to fully master them.</description>
+    <descriptionHyperlinks><ThingDef>Arasaka_Arm_AC</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>Arasaka_Arm_AC</spawnThingOnRemoved>
+	 <comps>
+			<li Class="HediffCompProperties_VerbGiver">
+				<tools>
+					<li>
+						<label>fist</label>
+						<capacities>
+							<li>Blunt</li>
+						</capacities>
+						<power>13</power>
+						<cooldownTime>1.8</cooldownTime>
+						<soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+						<soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+					</li>
+				</tools>
+			</li>
+		</comps>
+	<stages>
+	  <li>
+        <label>unwieldy</label>
+        <statOffsets>
+			<IncomingDamageFactor>0.1</IncomingDamageFactor>
+		</statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>0.333</minSeverity>
+        <label>inconvenient</label>
+        <statOffsets>
+			<IncomingDamageFactor>0.05</IncomingDamageFactor>
+		</statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>0.666</minSeverity>
+        <label>acclimatised</label>
+		<statOffsets>
+			<IncomingDamageFactor>-0.05</IncomingDamageFactor>
+		</statOffsets>
+      </li>
+	  <li>
+	    <minSeverity>1</minSeverity>
+        <label>mastered</label>
+        <statOffsets>
+			<IncomingDamageFactor>-0.1</IncomingDamageFactor>
+		</statOffsets>
+      </li>
+    </stages>
+	<tags><li>ExtraRightArm</li></tags>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="Dell.ArasakaCorporation">
+    <defName>InstallRightExtraAraArm</defName>
+    <label>install extra Arasaka cyber arm (right)</label>
+    <description>Install an extra Arasaka cyber arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>Arasaka_Arm_AC</ThingDef>
+      <HediffDef>RightExtraAraArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra Arasaka cyber arm (right).</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Arasaka_Arm_AC</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Arasaka_Arm_AC</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>RightExtraAraArm</addsHediff>
+	<incompatibleWithHediffTags><li>ExtraRightArm</li></incompatibleWithHediffTags>
+	<researchPrerequisite>I_ExtraArms</researchPrerequisite>
+  </RecipeDef>
+  
+  <RecipeDef ParentName="SurgeryRemoveImplantBase" MayRequire="Dell.ArasakaCorporation">
+    <defName>RemoveRightExtraAraArm</defName>
+    <label>remove extra Arasaka cyber arm (right)</label>
+    <description>Remove extra Arasaka cyber arm (right).</description>
+    <descriptionHyperlinks>
+      <ThingDef>Arasaka_Arm_AC</ThingDef>
+      <HediffDef>RightExtraAraArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra Arasaka cyber arm (right).</jobString>
+    <removesHediff>RightExtraAraArm</removesHediff>
+  </RecipeDef>
+
+</Defs>
+
